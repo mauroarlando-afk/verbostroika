@@ -1,0 +1,3 @@
+VERBOSTROIKA
+Copia del archivo de discursos para el celular.
+Se publica desde la computadora con PUBLICAR_PARA_EL_CELULAR.bat
