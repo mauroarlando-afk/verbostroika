@@ -1317,6 +1317,13 @@
 
   // ------------------------------------------------------------- arranque
   (async function arrancar() {
+    // La portada va PRIMERO, antes de pedir nada. Antes se mostraba recién
+    // después de hablar con el servidor local y de bajar el índice, así que
+    // en el celular aparecía la página y la portada llegaba tarde, cuando ya
+    // no tenía sentido. Puesta acá tapa la espera, que es para lo que sirve.
+    const hayPortada = window.Entrada && Entrada.activa()
+      && !location.hash.startsWith("#/d/");
+    if (hayPortada) Entrada.mostrar();
     try {
       await api("/api/estado");
       E.modo = "local";
@@ -1325,18 +1332,18 @@
       try {
         await Estatica.cargar();
       } catch (err2) {
+        if (hayPortada) Entrada.listo();
         principal.innerHTML = panelError(
           "No encuentro el programa local ni un archivo de datos. " +
           "Abrí VERBOSTROIKA.bat.");
         return;
       }
     }
-    if (window.Entrada && Entrada.activa() && !location.hash.startsWith("#/d/")) {
-      Entrada.mostrar();
-    }
     await cargarEstado();
     enrutar();
     if (rutaActual().vista === "lista") cargarLista();
+    // Los datos ya están: la portada puede irse en cuanto cumpla su tiempo.
+    if (hayPortada) Entrada.listo();
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }

@@ -26,11 +26,24 @@
   };
 
   // ---------------------------------------------------------------- pantalla
+  //
+  // La portada se muestra ANTES de que el programa pida nada, así que
+  // además de presentar, tapa la espera de la carga. Por eso se va cuando
+  // se cumplen las dos cosas: que haya estado el tiempo mínimo, y que los
+  // datos estén listos. Con un tope, para que una conexión mala no deje a
+  // nadie encerrado mirando el sello.
+  let avisarListo = () => {};
+
   function mostrar() {
     const portada = document.getElementById("portada");
     if (!portada) return;
     portada.hidden = false;
     document.body.dataset.entrada = "1";
+
+    const pocoMovimiento =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const MINIMO = pocoMovimiento ? 1200 : 4000;
+    const TOPE = pocoMovimiento ? 4000 : 10000;
 
     let cerrada = false;
     const cerrar = () => {
@@ -56,13 +69,19 @@
     document.addEventListener("keydown", porTecla, true);
 
     // Sin música, seis segundos de sello quieto eran una eternidad.
-    const duracion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? 1200 : 4000;
-    setTimeout(cerrar, duracion);
+    let cumplioMinimo = false;
+    let datosListos = false;
+    const siCorresponde = () => {
+      if (cumplioMinimo && datosListos) cerrar();
+    };
+    avisarListo = () => { datosListos = true; siCorresponde(); };
+    setTimeout(() => { cumplioMinimo = true; siCorresponde(); }, MINIMO);
+    setTimeout(cerrar, TOPE);
   }
 
   window.Entrada = {
     mostrar,
+    listo: () => avisarListo(),
     activa: () => leer(CLAVE_ENTRADA, "si") === "si",
     configurar: (entrada) => {
       guardar(CLAVE_ENTRADA, entrada ? "si" : "no");
