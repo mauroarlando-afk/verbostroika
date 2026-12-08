@@ -159,6 +159,8 @@ jobs:
           PY
 
       - name: Publicar
+        env:
+          VERBOSTROIKA_DATOS: ${{ runner.temp }}/datos
         run: |
           git config user.name "VERBOSTROIKA"
           git config user.email "verbostroika@users.noreply.github.com"
@@ -184,11 +186,26 @@ jobs:
           else
             git commit -q -m "$CUANTOS_NUEVOS discursos nuevos"
           fi
-          # Si alguien publico desde la computadora mientras esto corria, se
-          # traen esos cambios antes de subir, en vez de pisarlos.
-          git pull --rebase --autostash origin main
+          # Si alguien publico mientras esto corria, hay que subirse arriba
+          # de eso. El indice es un archivo generado de una sola linea, asi
+          # que git no puede juntar dos versiones: en vez de intentarlo, se
+          # vuelve a generar sobre lo ultimo que haya.
+          if git push 2>/dev/null; then
+            echo "Listo: $CUANTOS_NUEVOS discursos nuevos."
+            exit 0
+          fi
+          echo "El repositorio cambio mientras esto corria. Rehago la copia."
+          git fetch origin main
+          git reset --hard origin/main
+          (cd programa && python -m verbostroika publicar --destino "$GITHUB_WORKSPACE" | tail -3)
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Ya estaba publicado por la otra corrida: no hace falta nada."
+            exit 0
+          fi
+          git commit -q -m "$CUANTOS_NUEVOS discursos nuevos (segundo intento)"
           git push
-          echo "Listo: $CUANTOS_NUEVOS discursos nuevos."
+          echo "Listo en el segundo intento: $CUANTOS_NUEVOS discursos nuevos."
 
       - name: Avisar por mail y por Telegram
         # Corre siempre: si no hubo discursos nuevos no manda nada, y si el

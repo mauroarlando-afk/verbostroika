@@ -147,7 +147,12 @@ def exportar(destino: Path, avisar=None, solo_putin: bool = True,
 
     paquete = {
         "version": 1,
-        "generado": datetime.now(timezone.utc).astimezone().isoformat(timespec="minutes"),
+        # Va la fecha del discurso mas nuevo y no la hora de ahora: con la
+        # hora, este archivo cambiaba en cada publicacion aunque los datos
+        # fueran identicos. Eso ensuciaba el repositorio con un commit de
+        # 6,5 MB por corrida y, cuando dos corridas se cruzaban, git no
+        # podia juntar las dos versiones porque el indice es una sola linea.
+        "generado": max((d["f"] for d in indice), default=""),
         "atribucion": config.ATRIBUCION,
         "estado": {
             "total": len(indice),
