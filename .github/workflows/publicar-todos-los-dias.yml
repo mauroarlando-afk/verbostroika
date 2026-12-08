@@ -114,9 +114,11 @@ jobs:
       - name: Comprobar que no se perdió nada
         run: |
           # Control antes de publicar: si la cantidad de discursos bajo,
-          # algo salio mal y es mejor no subir nada.
+          # algo salio mal y es mejor no subir nada. Los numeros de los
+          # discursos nuevos se pasan a los pasos siguientes por el entorno,
+          # para no dejar archivos sueltos en el repositorio.
           python - <<'PY'
-          import glob, json, pathlib, subprocess, sys
+          import glob, json, os, subprocess, sys
           def ids(desde_git):
               s = set()
               for f in sorted(glob.glob("datos/d/*.json")):
@@ -138,55 +140,52 @@ jobs:
               sys.exit(1)
           nuevos = sorted(ahora - antes)
           print("discursos nuevos:", len(nuevos), nuevos[:20])
-          pathlib.Path("CUANTOS").write_text(str(len(nuevos)))
-          pathlib.Path("IDS_NUEVOS").write_text(" ".join(nuevos))
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+              f.write(f"IDS_NUEVOS={' '.join(nuevos)}\n")
+              f.write(f"CUANTOS_NUEVOS={len(nuevos)}\n")
           PY
 
       - name: Publicar
         run: |
-          CUANTOS=$(cat CUANTOS); rm -f CUANTOS
           git config user.name "VERBOSTROIKA"
           git config user.email "verbostroika@users.noreply.github.com"
+          git add -A
           # El indice lleva la hora en que se armo, asi que cambia en cada
           # corrida aunque no haya pasado nada. Si es lo unico que cambio,
           # se deja como estaba y no se publica: dos commits por dia de
           # 6,5 MB sin motivo llenarian el repositorio al ano.
-          CAMBIOS=$(git diff --name-only; git ls-files --others --exclude-standard | grep -v '^IDS_NUEVOS$')
-          SOLO_INDICE=$(echo "$CAMBIOS" | grep -v '^datos/indice.json$' | grep -c . || true)
-          if [ "$SOLO_INDICE" = "0" ]; then
+          CAMBIADOS="$(git diff --cached --name-only | tr '\n' ' ')"
+          echo "cambiaron: $CAMBIADOS"
+          if [ -z "$CAMBIADOS" ]; then
+            echo "No cambio nada: no se publica."
+            exit 0
+          fi
+          if [ "$CAMBIADOS" = "datos/indice.json " ]; then
             echo "Sin novedades: lo unico que cambio fue la hora del indice."
-            git checkout -- datos/indice.json 2>/dev/null || true
+            git reset -q
+            git checkout -- datos/indice.json
             exit 0
           fi
-          rm -f IDS_NUEVOS.tmp; cp IDS_NUEVOS IDS_NUEVOS.tmp 2>/dev/null || true
-          rm -f IDS_NUEVOS
-          git add -A
-          if git diff --cached --quiet; then
-            echo "No hubo cambios: no se publica nada."
-            exit 0
-          fi
-          if [ "$CUANTOS" = "0" ]; then
+          if [ "$CUANTOS_NUEVOS" = "0" ]; then
             git commit -q -m "Archivo revisado, sin discursos nuevos"
           else
-            git commit -q -m "$CUANTOS discursos nuevos"
+            git commit -q -m "$CUANTOS_NUEVOS discursos nuevos"
           fi
           # Si alguien publico desde la computadora mientras esto corria, se
           # traen esos cambios antes de subir, en vez de pisarlos.
-          git pull --rebase --autostash origin main || exit 1
+          git pull --rebase --autostash origin main
           git push
-          echo "Listo: $CUANTOS discursos nuevos."
+          echo "Listo: $CUANTOS_NUEVOS discursos nuevos."
 
       - name: Avisar por mail
-        # Corre aunque la publicacion no haya tenido novedades: si no hay
-        # discursos nuevos, el aviso no manda nada. Y si el mail no esta
-        # configurado, lo dice y sigue: nunca hace fallar la publicacion.
+        # Corre siempre: si no hubo discursos nuevos no manda nada, y si el
+        # mail no esta configurado lo dice y sigue. Nunca hace fallar la
+        # publicacion, que ya quedo hecha en el paso anterior.
         if: always()
         env:
           MAIL_USUARIO: ${{ secrets.MAIL_USUARIO }}
           MAIL_CLAVE: ${{ secrets.MAIL_CLAVE }}
           MAIL_PARA: ${{ secrets.MAIL_PARA }}
         run: |
-          IDS=""
-          test -f IDS_NUEVOS.tmp && IDS=$(cat IDS_NUEVOS.tmp)
-          rm -f IDS_NUEVOS.tmp IDS_NUEVOS
-          python programa/herramientas/avisar_por_mail.py --datos ./datos --ids $IDS
+          python programa/herramientas/avisar_por_mail.py \
+            --datos ./datos --ids $IDS_NUEVOS
