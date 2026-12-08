@@ -154,8 +154,16 @@ def avisar_de_nuevos(nuevos: list[dict], cfg: dict | None = None) -> dict:
     resultado: dict = {"cantidad": cantidad}
     puerto = cfg.get("puerto", 7717)
 
+    publico = (cfg.get("sitio_publico") or "").strip().rstrip("/")
+
     def en_la_app(d: dict) -> str:
-        """El enlace que abre ese discurso en el programa, ya en español."""
+        """El enlace que abre ese discurso, ya en español.
+
+        Si hay un sitio publicado (el del celular), se usa ese: sirve en
+        cualquier aparato. Si no, el del programa local, que solo abre en
+        esta computadora."""
+        if publico:
+            return f"{publico}/#/d/{d['id']}"
         return f"http://127.0.0.1:{puerto}/#/d/{d['id']}"
 
     enlace_app = en_la_app(primero)

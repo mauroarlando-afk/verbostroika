@@ -80,6 +80,9 @@ PREDETERMINADO = {
     "pausa_entre_pedidos_seg": 1.2,
     "alerta_telegram_token": "",
     "alerta_telegram_chat": "",
+    # Si está puesto, los avisos enlazan al sitio publicado en vez de al
+    # programa local. Ejemplo: https://mauroarlando-afk.github.io/verbostroika
+    "sitio_publico": "",
     "aviso_escritorio": True,
     "maximo_palabras_traduccion_automatica": 12000,
 }

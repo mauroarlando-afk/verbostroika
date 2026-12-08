@@ -1,4 +1,4 @@
-"""Avisa por mail cuando hay discursos nuevos.
+"""Avisa cuando hay discursos nuevos: por mail y por Telegram.
 
 Por que escrito a mano y no con una herramienta del mercado de GitHub
 ---------------------------------------------------------------------
@@ -17,9 +17,17 @@ Tres datos, guardados como secretos del repositorio (no en el codigo):
 Si falta alguno, no manda nada y no falla: solo lo dice. Asi la
 publicacion automatica sigue andando aunque el mail no este configurado.
 
+Para el aviso al celular por Telegram hacen falta dos datos mas:
+  TELEGRAM_TOKEN  el del bot, el que da BotFather
+  TELEGRAM_CHAT   el canal o la conversacion donde escribe el bot
+
+Cada canal funciona por separado: si esta configurado uno solo, manda por
+ese. Si no hay ninguno, lo dice y no falla.
+
 Uso:
-  python herramientas/avisar_por_mail.py --ids 81481 81490 --datos ./datos
-  python herramientas/avisar_por_mail.py --ids 81481 --probar
+  python herramientas/avisar.py --ids 81481 81490 --datos ./datos
+  python herramientas/avisar.py --ids 81481 --probar
+  python herramientas/avisar.py --el-ultimo
 """
 
 from __future__ import annotations
@@ -31,6 +39,8 @@ import os
 import smtplib
 import ssl
 import sys
+import urllib.parse
+import urllib.request
 from email.message import EmailMessage
 from email.utils import formatdate
 
@@ -213,8 +223,42 @@ def _mas_reciente(carpeta: str) -> str | None:
     return mejor[0] if mejor else None
 
 
+def armar_telegram(discursos: list[dict]) -> str:
+    """El mensaje de Telegram: corto, con un enlace por discurso."""
+    n = len(discursos)
+    piezas = [f"<b>{'1 discurso nuevo de Putin' if n == 1 else f'{n} discursos nuevos de Putin'}</b>"]
+    for d in discursos[:10]:
+        piezas.append(
+            f"{_dia(d['fecha'])}\n"
+            f"<a href=\"{d['enlace']}\">{_escapar(d['titulo'])}</a>"
+        )
+    if n > 10:
+        piezas.append(f"…y {n - 10} más")
+    return "\n\n".join(piezas)
+
+
+def enviar_telegram(discursos: list[dict], token: str, chat: str) -> tuple[bool, str]:
+    """Manda el aviso por Telegram. No usa bibliotecas de terceros."""
+    datos = urllib.parse.urlencode({
+        "chat_id": chat,
+        "text": armar_telegram(discursos),
+        "parse_mode": "HTML",
+        "disable_web_page_preview": "false",
+    }).encode("utf-8")
+    try:
+        pedido = urllib.request.Request(
+            f"https://api.telegram.org/bot{token}/sendMessage", data=datos)
+        with urllib.request.urlopen(pedido, timeout=30) as r:
+            respuesta = json.loads(r.read().decode("utf-8"))
+        if respuesta.get("ok"):
+            return True, "enviado"
+        return False, str(respuesta.get("description") or respuesta)[:200]
+    except Exception as e:
+        return False, f"{type(e).__name__}: {e}"[:200]
+
+
 def principal() -> int:
-    p = argparse.ArgumentParser(description="Avisa por mail de los discursos nuevos")
+    p = argparse.ArgumentParser(description="Avisa de los discursos nuevos")
     p.add_argument("--ids", nargs="*", default=[], help="números de los discursos nuevos")
     p.add_argument("--datos", default="./datos", help="carpeta publicada")
     p.add_argument("--probar", action="store_true",
@@ -250,24 +294,40 @@ def principal() -> int:
         print("(el mail con formato quedó en aviso-de-prueba.html)")
         return 0
 
+    hubo_alguno = False
+
+    # --- mail
     usuario = os.environ.get("MAIL_USUARIO", "").strip()
     clave = os.environ.get("MAIL_CLAVE", "").strip()
     para = [x.strip() for x in os.environ.get("MAIL_PARA", "").split(",") if x.strip()]
-    if not (usuario and clave and para):
+    if usuario and clave and para:
+        hubo_alguno = True
+        try:
+            enviar(discursos, usuario, clave, para)
+            print(f"Mail enviado a {len(para)} destinatario(s): "
+                  f"{', '.join(x.split('@')[0] + '@…' for x in para)}")
+        except Exception as e:
+            # Que no falle la publicacion por un problema del correo.
+            print(f"No pude mandar el mail: {type(e).__name__}: {e}")
+    else:
         faltan = [n for n, v in (("MAIL_USUARIO", usuario), ("MAIL_CLAVE", clave),
                                  ("MAIL_PARA", para)) if not v]
-        print(f"El aviso por mail no está configurado (falta {', '.join(faltan)}).")
-        print("Se publicó igual. Para que avise, hay que cargar esos secretos.")
-        return 0
+        print(f"Mail: sin configurar (falta {', '.join(faltan)}).")
 
-    try:
-        enviar(discursos, usuario, clave, para)
-    except Exception as e:
-        # Que no falle la publicacion por un problema del correo.
-        print(f"No pude mandar el aviso: {type(e).__name__}: {e}")
-        return 0
-    print(f"Aviso enviado a {len(para)} destinatario(s): "
-          f"{', '.join(x.split('@')[0] + '@…' for x in para)}")
+    # --- telegram
+    token = os.environ.get("TELEGRAM_TOKEN", "").strip()
+    chat = os.environ.get("TELEGRAM_CHAT", "").strip()
+    if token and chat:
+        hubo_alguno = True
+        bien, detalle = enviar_telegram(discursos, token, chat)
+        print(f"Telegram: {'enviado' if bien else 'NO se pudo — ' + detalle}")
+    else:
+        faltan = [n for n, v in (("TELEGRAM_TOKEN", token),
+                                 ("TELEGRAM_CHAT", chat)) if not v]
+        print(f"Telegram: sin configurar (falta {', '.join(faltan)}).")
+
+    if not hubo_alguno:
+        print("Se publicó igual. Para que avise, hay que cargar los secretos.")
     return 0
 
 
