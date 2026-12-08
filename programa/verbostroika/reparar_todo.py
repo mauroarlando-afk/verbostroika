@@ -32,6 +32,45 @@ congratulations message speeches chairmanship presidency
 """.split())
 
 
+# Nombres de los programas fijos del Kremlin. El traductor les desarma el
+# orden ("Results of the Year with Vladimir Putin programme" quedaba como
+# "los resultados del año con programa Vladímir Putin") porque son nombres
+# propios con la palabra «programa» atras. Cuando el titulo en ingles es uno
+# de estos, se usa la traduccion de aca y no se llama al traductor.
+import re as _re
+
+TITULOS_FIJOS: list[tuple[str, str]] = [
+    (r"^Direct Line with Vladimir Putin$",
+     "Línea Directa con Vladímir Putin"),
+    (r"^Results of the Year with Vladimir Putin$",
+     "Balance del Año con Vladímir Putin"),
+    (r"^Vladimir Putin[’']s annual news conference$",
+     "Conferencia de prensa anual de Vladímir Putin"),
+    (r"^Answers to journalists[’'] questions following Direct Line$",
+     "Respuestas a las preguntas de los periodistas después de Línea Directa"),
+    (r"^Meeting on preparations for the Results of the Year "
+     r"with Vladimir Putin programme$",
+     "Reunión sobre los preparativos del programa "
+     "«Balance del Año con Vladímir Putin»"),
+    (r"^Meeting on preparations for the Direct Line with Vladimir Putin "
+     r"programme$",
+     "Reunión sobre los preparativos del programa "
+     "«Línea Directa con Vladímir Putin»"),
+]
+
+_FIJOS = [(_re.compile(p, _re.IGNORECASE), v) for p, v in TITULOS_FIJOS]
+
+
+def titulo_fijo(titulo_en: str) -> str | None:
+    """Si el título en inglés es uno de los programas conocidos, devuelve su
+    nombre en castellano. Si no, devuelve None."""
+    t = (titulo_en or "").strip()
+    for patron, valor in _FIJOS:
+        if patron.match(t):
+            return valor
+    return None
+
+
 def _ingles_en_titulo(titulo_es: str, titulo_en: str) -> bool:
     """Un titulo quedo a medio traducir si comparte con el ingles una palabra
     que no es palabra valida del castellano."""
@@ -61,7 +100,11 @@ def reparar_discurso(d: dict, traducir) -> tuple[dict, dict]:
 
     # --- titulo
     t_es, t_en = d.get("titulo_es") or "", d.get("titulo_en") or ""
-    if _ingles_en_titulo(t_es, t_en):
+    fijo = titulo_fijo(t_en)
+    if fijo and fijo != t_es.strip():
+        campos["titulo_es"] = fijo
+        cuenta["titulos"] = 1
+    elif _ingles_en_titulo(t_es, t_en):
         nuevo, como = rep.traducir_con_reintentos(t_en, traducir)
         nuevo = (nuevo or "").strip()
         # El control general de `traducir_con_reintentos` no alcanza para los

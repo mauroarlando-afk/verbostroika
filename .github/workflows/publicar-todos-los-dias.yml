@@ -139,6 +139,7 @@ jobs:
           nuevos = sorted(ahora - antes)
           print("discursos nuevos:", len(nuevos), nuevos[:20])
           pathlib.Path("CUANTOS").write_text(str(len(nuevos)))
+          pathlib.Path("IDS_NUEVOS").write_text(" ".join(nuevos))
           PY
 
       - name: Publicar
@@ -150,13 +151,15 @@ jobs:
           # corrida aunque no haya pasado nada. Si es lo unico que cambio,
           # se deja como estaba y no se publica: dos commits por dia de
           # 6,5 MB sin motivo llenarian el repositorio al ano.
-          CAMBIOS=$(git diff --name-only; git ls-files --others --exclude-standard)
+          CAMBIOS=$(git diff --name-only; git ls-files --others --exclude-standard | grep -v '^IDS_NUEVOS$')
           SOLO_INDICE=$(echo "$CAMBIOS" | grep -v '^datos/indice.json$' | grep -c . || true)
           if [ "$SOLO_INDICE" = "0" ]; then
             echo "Sin novedades: lo unico que cambio fue la hora del indice."
             git checkout -- datos/indice.json 2>/dev/null || true
             exit 0
           fi
+          rm -f IDS_NUEVOS.tmp; cp IDS_NUEVOS IDS_NUEVOS.tmp 2>/dev/null || true
+          rm -f IDS_NUEVOS
           git add -A
           if git diff --cached --quiet; then
             echo "No hubo cambios: no se publica nada."
@@ -172,3 +175,18 @@ jobs:
           git pull --rebase --autostash origin main || exit 1
           git push
           echo "Listo: $CUANTOS discursos nuevos."
+
+      - name: Avisar por mail
+        # Corre aunque la publicacion no haya tenido novedades: si no hay
+        # discursos nuevos, el aviso no manda nada. Y si el mail no esta
+        # configurado, lo dice y sigue: nunca hace fallar la publicacion.
+        if: always()
+        env:
+          MAIL_USUARIO: ${{ secrets.MAIL_USUARIO }}
+          MAIL_CLAVE: ${{ secrets.MAIL_CLAVE }}
+          MAIL_PARA: ${{ secrets.MAIL_PARA }}
+        run: |
+          IDS=""
+          test -f IDS_NUEVOS.tmp && IDS=$(cat IDS_NUEVOS.tmp)
+          rm -f IDS_NUEVOS.tmp IDS_NUEVOS
+          python programa/herramientas/avisar_por_mail.py --datos ./datos --ids $IDS
