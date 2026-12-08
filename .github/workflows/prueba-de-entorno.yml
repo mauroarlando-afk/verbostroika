@@ -1,10 +1,9 @@
 name: Prueba de entorno
 
-# Esta tarea no publica nada. Solo comprueba si desde los servidores de
-# GitHub se puede hacer lo que haria la publicacion automatica:
-#   1. llegar a kremlin.ru
-#   2. instalar el traductor sin internet (Argos) y su modelo
-#   3. escribir en el repositorio
+# No publica nada. Comprueba que desde los servidores de GitHub se pueda:
+#   1. escribir en el repositorio (en una carpeta normal)
+#   2. guardar y recuperar un archivo grande como "release", que es como
+#      va a viajar la base de datos (210 MB, demasiado para el repositorio)
 on:
   push:
     paths:
@@ -20,44 +19,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 1. Llegar a kremlin.ru
+      - name: 1. Escribir en una carpeta normal
         run: |
-          echo "--- pagina de eventos"
-          curl -sS -o /tmp/k.html -w "codigo %{http_code} | %{size_download} bytes | %{time_total}s\n" \
-            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" \
-            "http://en.kremlin.ru/events/president/news" || echo "FALLO el curl"
-          echo "--- cuantos enlaces a discursos trae"
-          grep -o '/events/president/news/[0-9]*' /tmp/k.html | sort -u | wc -l
-          echo "--- primeros enlaces"
-          grep -o '/events/president/news/[0-9]*' /tmp/k.html | sort -u | head -5
-          echo "--- un discurso suelto"
-          curl -sS -o /tmp/d.html -w "codigo %{http_code} | %{size_download} bytes\n" \
-            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" \
-            "http://en.kremlin.ru/events/president/news/80000" || echo "FALLO"
-
-      - name: 2. Instalar el traductor
-        run: |
-          python -V
-          pip install -q argostranslate 2>&1 | tail -3
-          python - <<'PY'
-          import time, argostranslate.package as P, argostranslate.translate as T
-          t0=time.time()
-          P.update_package_index()
-          d=[x for x in P.get_available_packages() if x.from_code=="en" and x.to_code=="es"]
-          print("paquetes en->es encontrados:", len(d))
-          if d:
-              P.install_from_path(d[0].download())
-              print("modelo instalado en %.0f s" % (time.time()-t0))
-              en=[l for l in T.get_installed_languages() if l.code=="en"][0]
-              es=[l for l in T.get_installed_languages() if l.code=="es"][0]
-              print("prueba:", en.get_translation(es).translate("Colleagues, good afternoon."))
-          PY
-
-      - name: 3. Escribir en el repositorio
-        run: |
-          date -u > .github/workflows/ULTIMA_PRUEBA.txt
+          mkdir -p automatico
+          date -u > automatico/ultima-prueba.txt
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add .github/workflows/ULTIMA_PRUEBA.txt
-          git commit -m "Prueba de entorno: escritura" || echo "nada que guardar"
-          git push && echo "PUDO ESCRIBIR" || echo "NO PUDO ESCRIBIR (hay que cambiar el permiso)"
+          git add automatico/ultima-prueba.txt
+          git commit -m "Prueba de entorno: escritura en carpeta normal" || echo "nada que guardar"
+          git push && echo "PUDO ESCRIBIR" || echo "NO PUDO ESCRIBIR"
+
+      - name: 2. Guardar y recuperar un archivo grande
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Se arma un archivo de 60 MB para medir cuanto tarda en subir y
+          # bajar, que es lo que va a hacer con la base todos los dias.
+          head -c 60000000 /dev/urandom > /tmp/grande.bin
+          ls -la /tmp/grande.bin
+          gh release delete prueba-entorno -y --cleanup-tag 2>/dev/null || true
+          echo "--- creando el release"
+          gh release create prueba-entorno --title "Prueba de entorno" \
+            --notes "Archivo de prueba, se borra sola" /tmp/grande.bin \
+            && echo "CREO EL RELEASE" || echo "NO PUDO CREAR EL RELEASE"
+          echo "--- bajandolo de vuelta"
+          mkdir -p /tmp/baja && cd /tmp/baja
+          time gh release download prueba-entorno --clobber \
+            && echo "PUDO BAJAR" || echo "NO PUDO BAJAR"
+          ls -la /tmp/baja
+          cmp /tmp/grande.bin /tmp/baja/grande.bin && echo "LLEGO IGUAL"
+          echo "--- reemplazandolo (como haria con la base cada dia)"
+          time gh release upload prueba-entorno /tmp/grande.bin --clobber \
+            && echo "PUDO REEMPLAZAR" || echo "NO PUDO REEMPLAZAR"
+          echo "--- limpiando"
+          gh release delete prueba-entorno -y --cleanup-tag && echo "LIMPIO"
