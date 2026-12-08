@@ -340,8 +340,10 @@ figcaption b { color: var(--tinta); }
         traducción, hecha por una máquina.</li>
       <li>Cada discurso lleva al pie la línea de la fuente y el enlace a la
         página original. El PDF que arma la app también.</li>
-      <li>Los discursos nuevos guardan además el texto en inglés tal como lo
-        publicó el Kremlin, y se pueden leer en los dos idiomas.</li>
+      <li>La copia publicada lleva el castellano y el título en inglés, pero no
+        el cuerpo en inglés: medido, 0 de los 9.134 discursos publicados lo
+        llevan. Para el original está el enlace a kremlin.ru al pie de cada
+        discurso. El por qué está en <i>Lo que falta</i>, punto 6.</li>
     </ul>
   </div>
 </section>
@@ -417,8 +419,9 @@ figcaption b { color: var(--tinta); }
         misma reunión.</li>
       <li>Las preguntas de los periodistas y las citas tienen su propio
         formato.</li>
-      <li>Botón para pasar del castellano al inglés original y volver, en los
-        discursos que guardaron el inglés.</li>
+      <li>Botón para pasar del castellano al inglés original y volver. Está
+        escrito y funciona con la base local; entrando por el link no aparece,
+        porque la copia publicada no lleva el cuerpo en inglés.</li>
       <li>PDF armado en el momento, con tapa, ficha y la fuente citada, y una
         vista previa antes de mandarlo.</li>
       <li>Compartir con el menú del teléfono cuando el navegador lo permite, y
@@ -622,9 +625,11 @@ figcaption b { color: var(--tinta); }
         <text x="1" y="274">Signos de apertura agregados</text>
         <text x="1" y="288" font-size="10" fill="#6A665E">los de abrir pregunta y exclamación, que el inglés no usa</text>
       </g>
-      <rect x="240" y="264" width="100" height="12" fill="#0039A6"/>
-      <text x="346" y="274" font-size="11" font-weight="700" fill="#0039A6"
-            font-family="'Oswald VB','Arial Narrow',Impact,sans-serif">739</text>
+      <rect x="240" y="264" width="14" height="12" fill="#0039A6"/>
+      <text x="262" y="274" font-size="11" font-weight="700" fill="#0039A6"
+            font-family="'Oswald VB','Arial Narrow',Impact,sans-serif">+739</text>
+      <text x="300" y="274" font-size="10" fill="#6A665E"
+            font-family="Constantia, Cambria, Georgia, serif">sin barra: no hay un «antes» con el que compararlo</text>
     </svg>
     <figcaption>
       <b>Cada fila está a su propia escala:</b> la barra roja es siempre el
@@ -778,15 +783,15 @@ figcaption b { color: var(--tinta); }
   <table class="pruebas">
     <tr><th class="cod" style="width:52mm">Archivo</th><th>Qué comprueba</th></tr>
     <tr><td class="cod">prueba_reparacion.py</td><td>El arreglo del inglés, con 21 pruebas: vocativos, la escalera de reintentos, los cargos con género, los signos de apertura y que un discurso ya bien no se toque.</td></tr>
-    <tr><td class="cod">prueba_clasificador.py</td><td>Que cada discurso caiga en las temáticas que corresponden.</td></tr>
-    <tr><td class="cod">prueba_kremlin.py</td><td>La lectura del sitio del Kremlin.</td></tr>
-    <tr><td class="cod">prueba_lugares.py</td><td>El reconocimiento del lugar de cada discurso.</td></tr>
-    <tr><td class="cod">prueba_presidencia.py</td><td>Que entre lo que Putin dijo como presidente y quede afuera lo demás.</td></tr>
-    <tr><td class="cod">prueba_repesca.py</td><td>Que lo que falló una vez se vuelva a intentar.</td></tr>
+    <tr><td class="cod">prueba_clasificador.py</td><td>Que cada discurso caiga en las temáticas que corresponden, sobre fragmentos reales tomados por posición y no elegidos por tema, para que la prueba no se autoconfirme.</td></tr>
+    <tr><td class="cod">prueba_kremlin.py</td><td>La lectura del feed del Kremlin, contra una muestra real guardada en el repositorio.</td></tr>
+    <tr><td class="cod">prueba_lugares.py</td><td>Que los lugares se traduzcan por tabla y no con un modelo, así el mismo lugar dice siempre lo mismo y el filtro agrupa bien.</td></tr>
+    <tr><td class="cod">prueba_presidencia.py</td><td>Que entre lo que Putin dijo como presidente y quede afuera lo demás, incluidos los cuatro años en que fue primer ministro.</td></tr>
+    <tr><td class="cod">prueba_repesca.py</td><td>Que un discurso que quedó a medio (guardado pero sin lugar, sin etiquetas o sin traducir, porque la corrida se cortó) se complete en la corrida siguiente.</td></tr>
     <tr><td class="cod">prueba_servidor.py</td><td>La app y su servidor local: que conteste lo que tiene que contestar, que nunca devuelva las claves y que no sirva archivos de afuera de su carpeta.</td></tr>
-    <tr><td class="cod">prueba_sin_consola.py</td><td>Que los <code>.bat</code> anden sin ventana de consola.</td></tr>
-    <tr><td class="cod">prueba_taxonomia.py</td><td>Que las 18 temáticas estén bien definidas y sin solapamientos indebidos.</td></tr>
-    <tr><td class="cod">prueba_titulos.py</td><td>La traducción de los títulos y los programas fijos del Kremlin.</td></tr>
+    <tr><td class="cod">prueba_sin_consola.py</td><td>Que el programa no se muera cuando corre sin ventana, como lo corre la tarea programada de Windows.</td></tr>
+    <tr><td class="cod">prueba_taxonomia.py</td><td>Que el léxico de 1.844 términos que asigna las temáticas esté sano: cada tema con términos suficientes y los solapamientos entre temas, controlados uno por uno.</td></tr>
+    <tr><td class="cod">prueba_titulos.py</td><td>La traducción de los títulos por reglas, con pares sacados de títulos reales del archivo e incluyendo a propósito los casos donde el traductor automático se equivocaba.</td></tr>
   </table>
 
   <div class="grupo">
