@@ -1,0 +1,63 @@
+name: Prueba de entorno
+
+# Esta tarea no publica nada. Solo comprueba si desde los servidores de
+# GitHub se puede hacer lo que haria la publicacion automatica:
+#   1. llegar a kremlin.ru
+#   2. instalar el traductor sin internet (Argos) y su modelo
+#   3. escribir en el repositorio
+on:
+  push:
+    paths:
+      - '.github/workflows/prueba-de-entorno.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 1. Llegar a kremlin.ru
+        run: |
+          echo "--- pagina de eventos"
+          curl -sS -o /tmp/k.html -w "codigo %{http_code} | %{size_download} bytes | %{time_total}s\n" \
+            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" \
+            "http://en.kremlin.ru/events/president/news" || echo "FALLO el curl"
+          echo "--- cuantos enlaces a discursos trae"
+          grep -o '/events/president/news/[0-9]*' /tmp/k.html | sort -u | wc -l
+          echo "--- primeros enlaces"
+          grep -o '/events/president/news/[0-9]*' /tmp/k.html | sort -u | head -5
+          echo "--- un discurso suelto"
+          curl -sS -o /tmp/d.html -w "codigo %{http_code} | %{size_download} bytes\n" \
+            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" \
+            "http://en.kremlin.ru/events/president/news/80000" || echo "FALLO"
+
+      - name: 2. Instalar el traductor
+        run: |
+          python -V
+          pip install -q argostranslate 2>&1 | tail -3
+          python - <<'PY'
+          import time, argostranslate.package as P, argostranslate.translate as T
+          t0=time.time()
+          P.update_package_index()
+          d=[x for x in P.get_available_packages() if x.from_code=="en" and x.to_code=="es"]
+          print("paquetes en->es encontrados:", len(d))
+          if d:
+              P.install_from_path(d[0].download())
+              print("modelo instalado en %.0f s" % (time.time()-t0))
+              en=[l for l in T.get_installed_languages() if l.code=="en"][0]
+              es=[l for l in T.get_installed_languages() if l.code=="es"][0]
+              print("prueba:", en.get_translation(es).translate("Colleagues, good afternoon."))
+          PY
+
+      - name: 3. Escribir en el repositorio
+        run: |
+          date -u > .github/workflows/ULTIMA_PRUEBA.txt
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add .github/workflows/ULTIMA_PRUEBA.txt
+          git commit -m "Prueba de entorno: escritura" || echo "nada que guardar"
+          git push && echo "PUDO ESCRIBIR" || echo "NO PUDO ESCRIBIR (hay que cambiar el permiso)"
