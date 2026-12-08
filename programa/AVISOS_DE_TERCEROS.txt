@@ -1,6 +1,8 @@
 VERBOSTROIKA — avisos de terceros
 =================================
 Revisado el 24 de noviembre de 2026.
+Actualizado el 8 de diciembre de 2026, al pasar la publicacion a los
+servidores de GitHub.
 
 1. CÓDIGO DE TERCEROS
 ---------------------
@@ -10,6 +12,37 @@ sin frameworks ni bibliotecas externas (el generador de PDF es propio).
 
 Resultado del análisis de vulnerabilidades (OSV.dev, 19/11/2026):
   0 paquetes, 0 vulnerabilidades conocidas.
+
+1.b. EL TRADUCTOR, QUE SÍ ES DE TERCEROS
+----------------------------------------
+Para traducir hace falta Argos, que es opcional: el programa anda sin él,
+nada más que no traduce. Desde el 8 de diciembre de 2026 Argos se instala
+en los servidores de GitHub, donde corre la publicación automática, y no
+hace falta instalarlo en ninguna computadora.
+
+Licencias comprobadas el 8 de diciembre de 2026, leídas de los paquetes
+instalados:
+
+  argostranslate   1.11.0   MIT
+  ctranslate2      4.9.0    MIT
+  sentencepiece    0.2.3    Apache 2.0
+  stanza           1.10.1   Apache 2.0
+
+Las cuatro son licencias permisivas: dejan usar, modificar y distribuir,
+incluso con fines comerciales, con la única condición de conservar el aviso
+de copyright. Ninguna es copyleft, así que no obligan a liberar el código
+propio ni se contagian al resto del programa.
+
+El modelo de traducción inglés→español se baja del índice de paquetes de
+Argos en cada instalación.
+
+1.c. ENVÍO DE LOS AVISOS
+------------------------
+El aviso por mail y el de Telegram se mandan con código propio (smtplib y
+urllib, las dos de la biblioteca estándar de Python). Se decidió a
+propósito no usar acciones de terceros del mercado de GitHub para mandar
+mails: esas reciben la contraseña del correo como parámetro, y queda en
+manos de código ajeno que se actualiza solo.
 Resultado del análisis de licencias:
   no hay paquetes instalados que analizar.
 

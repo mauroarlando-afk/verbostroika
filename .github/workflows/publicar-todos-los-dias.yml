@@ -80,6 +80,14 @@ jobs:
           assert prueba.strip(), "el traductor no devolvió nada"
           PY
 
+      - name: Limpiar el release de prueba
+        # Linea de un solo uso: borra el release que quedo de las pruebas
+        # del 8 de diciembre. Despues de la primera corrida no hace nada y
+        # se puede sacar.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release delete prueba-entorno -y --cleanup-tag 2>/dev/null || true
+
       - name: Comprobar que esta el programa
         run: |
           test -d programa/verbostroika || { echo "Falta programa/"; exit 1; }
