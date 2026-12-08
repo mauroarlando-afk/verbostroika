@@ -105,9 +105,24 @@ if not errorlevel 1 (
     gh repo create %USUARIO%/%REPO% --public --source=. --remote=origin
   )
 )
+rem Ahora hay dos que publican: esta computadora y la tarea automatica de
+rem GitHub. Si la tarea publico algo despues de la ultima vez que corriste
+rem esto, GitHub rechaza el envio. Asi que primero se traen esos cambios y
+rem los tuyos se ponen arriba.
+echo       Trayendo lo que haya publicado la tarea automatica...
+git pull --rebase --autostash origin main
+if errorlevel 1 goto choque
 git push -u origin main
 if errorlevel 1 goto no_subio
 goto subio
+
+:choque
+echo.
+echo   No pude juntar lo tuyo con lo que publico la tarea automatica.
+echo   No se subio nada y no se perdio nada. Avisame y lo resuelvo.
+echo.
+pause
+exit /b 1
 
 :no_subio
 echo.
