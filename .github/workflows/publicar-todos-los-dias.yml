@@ -146,6 +146,17 @@ jobs:
           CUANTOS=$(cat CUANTOS); rm -f CUANTOS
           git config user.name "VERBOSTROIKA"
           git config user.email "verbostroika@users.noreply.github.com"
+          # El indice lleva la hora en que se armo, asi que cambia en cada
+          # corrida aunque no haya pasado nada. Si es lo unico que cambio,
+          # se deja como estaba y no se publica: dos commits por dia de
+          # 6,5 MB sin motivo llenarian el repositorio al ano.
+          CAMBIOS=$(git diff --name-only; git ls-files --others --exclude-standard)
+          SOLO_INDICE=$(echo "$CAMBIOS" | grep -v '^datos/indice.json$' | grep -c . || true)
+          if [ "$SOLO_INDICE" = "0" ]; then
+            echo "Sin novedades: lo unico que cambio fue la hora del indice."
+            git checkout -- datos/indice.json 2>/dev/null || true
+            exit 0
+          fi
           git add -A
           if git diff --cached --quiet; then
             echo "No hubo cambios: no se publica nada."
