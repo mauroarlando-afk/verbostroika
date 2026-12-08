@@ -35,8 +35,11 @@ from email.message import EmailMessage
 from email.utils import formatdate
 
 SITIO = "https://mauroarlando-afk.github.io/verbostroika"
-SERVIDOR = "smtp.gmail.com"
-PUERTO = 465
+# Por defecto Gmail. Se puede cambiar con los secretos MAIL_SERVIDOR y
+# MAIL_PUERTO, por ejemplo para mandar desde una cuenta de Outlook
+# (smtp.office365.com, puerto 587).
+SERVIDOR = os.environ.get("MAIL_SERVIDOR", "").strip() or "smtp.gmail.com"
+PUERTO = int(os.environ.get("MAIL_PUERTO", "").strip() or 465)
 
 
 def buscar(ids: list[str], carpeta: str) -> list[dict]:
@@ -185,9 +188,29 @@ def enviar(discursos: list[dict], usuario: str, clave: str,
     m["Date"] = formatdate(localtime=True)
     m.set_content(texto)
     m.add_alternative(html, subtype="html")
-    with smtplib.SMTP_SSL(SERVIDOR, PUERTO, context=ssl.create_default_context()) as s:
-        s.login(usuario, clave)
-        s.send_message(m)
+    contexto = ssl.create_default_context()
+    if PUERTO == 587:
+        # Outlook y la mayoria de los servidores de empresa: se abre sin
+        # cifrar y se cifra despues con STARTTLS.
+        with smtplib.SMTP(SERVIDOR, PUERTO, timeout=60) as s:
+            s.starttls(context=contexto)
+            s.login(usuario, clave)
+            s.send_message(m)
+    else:
+        with smtplib.SMTP_SSL(SERVIDOR, PUERTO, context=contexto, timeout=60) as s:
+            s.login(usuario, clave)
+            s.send_message(m)
+
+
+def _mas_reciente(carpeta: str) -> str | None:
+    """El número del discurso con fecha más alta, para la prueba del aviso."""
+    mejor = None
+    for ruta in sorted(glob.glob(os.path.join(carpeta, "d", "*.json")), reverse=True)[:2]:
+        with open(ruta, encoding="utf-8") as f:
+            for clave, d in json.load(f).items():
+                if mejor is None or (d.get("fecha") or "") > mejor[1]:
+                    mejor = (clave, d.get("fecha") or "")
+    return mejor[0] if mejor else None
 
 
 def principal() -> int:
@@ -196,7 +219,17 @@ def principal() -> int:
     p.add_argument("--datos", default="./datos", help="carpeta publicada")
     p.add_argument("--probar", action="store_true",
                    help="armar el mail y mostrarlo, sin enviarlo")
+    p.add_argument("--el-ultimo", action="store_true",
+                   help="mandar el aviso del discurso más reciente, para probar")
     a = p.parse_args()
+
+    if a.el_ultimo and not a.ids:
+        ultimo = _mas_reciente(a.datos)
+        if not ultimo:
+            print("No encontré ningún discurso en", a.datos)
+            return 0
+        a.ids = [ultimo]
+        print("Prueba con el discurso más reciente:", ultimo)
 
     if not a.ids:
         print("No hay discursos nuevos: no se manda nada.")

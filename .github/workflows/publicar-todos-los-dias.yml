@@ -16,6 +16,11 @@ on:
   schedule:
     - cron: '17 11,23 * * *'
   workflow_dispatch:
+    inputs:
+      mandar_prueba:
+        description: 'Mandar un aviso de prueba por mail con el último discurso'
+        type: boolean
+        default: false
   push:
     paths:
       - '.github/workflows/publicar-todos-los-dias.yml'
@@ -187,5 +192,10 @@ jobs:
           MAIL_CLAVE: ${{ secrets.MAIL_CLAVE }}
           MAIL_PARA: ${{ secrets.MAIL_PARA }}
         run: |
-          python programa/herramientas/avisar_por_mail.py \
-            --datos ./datos --ids $IDS_NUEVOS
+          if [ "${{ inputs.mandar_prueba }}" = "true" ]; then
+            python programa/herramientas/avisar_por_mail.py \
+              --datos ./datos --el-ultimo
+          else
+            python programa/herramientas/avisar_por_mail.py \
+              --datos ./datos --ids $IDS_NUEVOS
+          fi

@@ -43,6 +43,7 @@ def armar(carpeta: str, destino: pathlib.Path, avisar=print) -> dict:
     config.ARCHIVO_BD = destino
     from verbostroika.db import Base
     from verbostroika.texto import copete
+    from verbostroika.reparar_todo import titulo_fijo
 
     archivos = sorted(glob.glob(os.path.join(carpeta, "d", "*.json")))
     if not archivos:
@@ -68,6 +69,11 @@ def armar(carpeta: str, destino: pathlib.Path, avisar=print) -> dict:
                 # original se hizo sobre el texto en ingles, que la copia
                 # no lleva, asi que recalcularla daria otro numero y
                 # haria que se reescriban los 278 archivos cada vez.
+                # Los nombres de los programas fijos del Kremlin se ponen
+                # aca y no en la reparacion: la reparacion solo mira los
+                # discursos nuevos, asi que los titulos ya publicados nunca
+                # se arreglarian. Aca se aplican a todo el archivo, cada vez.
+                titulo_es = titulo_fijo(s.get("titulo_en") or "") or s.get("titulo_es")
                 palabras = s.get("palabras")
                 if palabras is None:
                     from verbostroika.texto import bloques_a_texto, contar_palabras
@@ -81,7 +87,7 @@ def armar(carpeta: str, destino: pathlib.Path, avisar=print) -> dict:
                         version_temas, etiquetas, nuevo, creado, modificado)
                        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (i, s.get("fuente") or "kremlin", s.get("url"),
-                     s.get("titulo_en"), s.get("titulo_es"), s.get("fecha"),
+                     s.get("titulo_en"), titulo_es, s.get("fecha"),
                      s.get("hora") or "00:00", s.get("fecha"), s.get("lugar"),
                      s.get("tipo"), orador,
                      # es_putin va en 1 para todos, y no se adivina del

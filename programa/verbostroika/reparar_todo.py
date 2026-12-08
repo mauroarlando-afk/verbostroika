@@ -63,8 +63,14 @@ _FIJOS = [(_re.compile(p, _re.IGNORECASE), v) for p, v in TITULOS_FIJOS]
 
 def titulo_fijo(titulo_en: str) -> str | None:
     """Si el título en inglés es uno de los programas conocidos, devuelve su
-    nombre en castellano. Si no, devuelve None."""
-    t = (titulo_en or "").strip()
+    nombre en castellano. Si no, devuelve None.
+
+    Los títulos de kremlin.ru traen espacios duros (los que no cortan
+    renglón) en lugar de espacios normales, así que primero se normalizan:
+    sin esto la tabla no reconocía ningún título.
+    """
+    t = (titulo_en or "").replace("\u00a0", " ").replace("\u2009", " ")
+    t = _re.sub(r"\s+", " ", t).strip()
     for patron, valor in _FIJOS:
         if patron.match(t):
             return valor
