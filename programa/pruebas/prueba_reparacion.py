@@ -137,6 +137,18 @@ def prueba_cargos_con_genero():
         "Viceprimer ministro Marat Khusnullin"
 
 
+def prueba_cargos_que_se_escriben_igual_en_los_dos_idiomas():
+    # "Director", "General", "Federal", "Rector" y "Mayor" existen igual en
+    # castellano: el control no puede rechazarlas.
+    assert cargos.traducir_cargo("Gazprom CEO Alexei Miller")[0] == \
+        "Director Ejecutivo de Gazprom Alexei Miller"
+    assert cargos.traducir_cargo("Chief of the General Staff Valery Gerasimov")[0] == \
+        "Jefe del Estado Mayor Valery Gerasimov"
+    assert cargos.traducir_cargo(
+        "Rector of Moscow State University Viktor Sadovnichy")[0].startswith(
+        "Rector de la Universidad Estatal de Moscú")
+
+
 def prueba_cargos_con_lugar():
     assert cargos.traducir_cargo("President of Kazakhstan Kassym-Jomart Tokayev")[0] == \
         "Presidente de Kazajistán Kassym-Jomart Tokayev"
@@ -153,7 +165,7 @@ def prueba_cargo_a_medias_no_se_escribe():
     # Si queda una palabra inglesa adentro, se deja el original entero.
     entra = "Chief Information Officer at Interrao Ues Dmitry Altukhov"
     assert cargos.traducir_cargo(entra) == (entra, False)
-    entra2 = "President of the Republic of South Sudan Salva Kiir"
+    entra2 = "Chairman of the Board of the Interregional Distribution Grid Company Pavel Livinsky"
     assert cargos.traducir_cargo(entra2)[1] is False
 
 

@@ -44,6 +44,7 @@ def armar(carpeta: str, destino: pathlib.Path, avisar=print) -> dict:
     from verbostroika.db import Base
     from verbostroika.texto import copete
     from verbostroika.reparar_todo import titulo_fijo
+    from verbostroika.cargos import traducir_cargo
 
     archivos = sorted(glob.glob(os.path.join(carpeta, "d", "*.json")))
     if not archivos:
@@ -64,7 +65,7 @@ def armar(carpeta: str, destino: pathlib.Path, avisar=print) -> dict:
                     saltados += 1
                     continue
                 bloques_es = s.get("bloques_es") or []
-                orador = (s.get("orador") or "")
+                orador = (s.get("orador") or "").strip()
                 # La cuenta de palabras viene de la copia publicada: la
                 # original se hizo sobre el texto en ingles, que la copia
                 # no lleva, asi que recalcularla daria otro numero y
@@ -74,6 +75,17 @@ def armar(carpeta: str, destino: pathlib.Path, avisar=print) -> dict:
                 # discursos nuevos, asi que los titulos ya publicados nunca
                 # se arreglarian. Aca se aplican a todo el archivo, cada vez.
                 titulo_es = titulo_fijo(s.get("titulo_en") or "") or s.get("titulo_es")
+                # Los cargos tambien se arreglan aca, por lo mismo: la
+                # reparacion solo mira los discursos nuevos, asi que un
+                # agregado al diccionario de cargos no llegaria nunca a los
+                # 9.000 que ya estan. Aca se aplica a todo el archivo.
+                orador = traducir_cargo(orador)[0] if orador else orador
+                for b in bloques_es:
+                    o2 = (b.get("orador") or "").strip()
+                    if o2:
+                        nuevo_o = traducir_cargo(o2)[0]
+                        if nuevo_o != o2:
+                            b["orador"] = nuevo_o
                 palabras = s.get("palabras")
                 if palabras is None:
                     from verbostroika.texto import bloques_a_texto, contar_palabras

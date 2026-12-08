@@ -102,6 +102,81 @@ LUGARES = {
     "the world health organisation": "la Organización Mundial de la Salud",
     "the united nations": "las Naciones Unidas",
     "the international olympic committee": "el Comité Olímpico Internacional",
+    # Organismos federales rusos que aparecen seguido
+    "the federal service for financial monitoring":
+        "el Servicio Federal de Supervisión Financiera",
+    "the federal medical-biological agency":
+        "la Agencia Federal Médico-Biológica",
+    "the federal agency for tourism": "la Agencia Federal de Turismo",
+    "the federal agency for fishery": "la Agencia Federal de Pesca",
+    "the federal agency for youth affairs":
+        "la Agencia Federal de Asuntos de la Juventud",
+    "the federal service for supervision of natural resources":
+        "el Servicio Federal de Supervisión de Recursos Naturales",
+    "the federal penitentiary service":
+        "el Servicio Federal Penitenciario",
+    "the federal bailiff service": "el Servicio Federal de Alguaciles",
+    "the federal guard service": "el Servicio Federal de Protección",
+    "the foreign intelligence service":
+        "el Servicio de Inteligencia Exterior",
+    "the national guard": "la Guardia Nacional",
+    "the federation of independent trade unions of russia":
+        "la Federación de Sindicatos Independientes de Rusia",
+    "the agency for strategic initiatives":
+        "la Agencia de Iniciativas Estratégicas",
+    "the national research centre kurchatov institute":
+        "el Centro Nacional de Investigación Instituto Kurchatov",
+    "moscow state university": "la Universidad Estatal de Moscú",
+    "the russian olympic committee": "el Comité Olímpico de Rusia",
+    "the european commission": "la Comisión Europea",
+    "the european council": "el Consejo Europeo",
+    "the european union": "la Unión Europea",
+    "the world bank": "el Banco Mundial",
+    "the eurasian development bank":
+        "el Banco Euroasiático de Desarrollo",
+    "vtb bank": "el banco VTB",
+    "sberbank": "Sberbank",
+    "the republic of crimea": "la República de Crimea",
+    "the chechen republic": "la República de Chechenia",
+    "the republic of tatarstan": "la República de Tartaristán",
+    "the republic of bashkortostan": "la República de Baskortostán",
+    "the republic of dagestan": "la República de Daguestán",
+    "the republic of sakha": "la República de Sajá",
+    "the republic of buryatia": "la República de Buriatia",
+    "the republic of karelia": "la República de Carelia",
+    "the republic of mordovia": "la República de Mordovia",
+    "the udmurt republic": "la República de Udmurtia",
+    "the republic of kalmykia": "la República de Kalmukia",
+    "the republic of ingushetia": "la República de Ingusetia",
+    "north ossetia": "Osetia del Norte",
+    "the republic of adygea": "la República de Adiguesia",
+    # Paises que faltaban
+    "malaysia": "Malasia", "eritrea": "Eritrea", "ethiopia": "Etiopía",
+    "the philippines": "Filipinas", "thailand": "Tailandia",
+    "singapore": "Singapur", "myanmar": "Myanmar", "nepal": "Nepal",
+    "sri lanka": "Sri Lanka", "jordan": "Jordania", "lebanon": "Líbano",
+    "libya": "Libia", "sudan": "Sudán", "south sudan": "Sudán del Sur",
+    "nigeria": "Nigeria", "kenya": "Kenia", "tanzania": "Tanzania",
+    "uganda": "Uganda", "ghana": "Ghana", "senegal": "Senegal",
+    "morocco": "Marruecos", "tunisia": "Túnez", "mozambique": "Mozambique",
+    "namibia": "Namibia", "botswana": "Botsuana", "zambia": "Zambia",
+    "congo": "el Congo", "guinea": "Guinea", "mauritania": "Mauritania",
+    "chile": "Chile", "peru": "Perú", "colombia": "Colombia",
+    "ecuador": "Ecuador", "uruguay": "Uruguay", "paraguay": "Paraguay",
+    "mexico": "México", "panama": "Panamá", "honduras": "Honduras",
+    "guatemala": "Guatemala", "el salvador": "El Salvador",
+    "costa rica": "Costa Rica", "haiti": "Haití",
+    "the dominican republic": "la República Dominicana",
+    "denmark": "Dinamarca", "ireland": "Irlanda", "luxembourg": "Luxemburgo",
+    "albania": "Albania", "macedonia": "Macedonia",
+    "north macedonia": "Macedonia del Norte",
+    "bosnia and herzegovina": "Bosnia y Herzegovina",
+    "montenegro": "Montenegro", "new zealand": "Nueva Zelanda",
+    "australia": "Australia", "canada": "Canadá", "bahrain": "Baréin",
+    "kuwait": "Kuwait", "oman": "Omán", "yemen": "Yemen",
+    "afghanistan": "Afganistán", "bangladesh": "Bangladés",
+    "the maldives": "las Maldivas", "brunei": "Brunéi",
+    "the vatican": "el Vaticano", "san marino": "San Marino",
 }
 
 # Empresas y entes que no se traducen: son razon social o marca.
@@ -210,6 +285,17 @@ CARGOS = {
     "deputy mayor": ("Vicealcalde", "Vicealcaldesa"),
     "deputy secretary": ("Subsecretario", "Subsecretaria"),
     "co-chairman": ("Copresidente", "Copresidenta"),
+    "deputy president": ("Vicepresidente", "Vicepresidenta"),
+    "deputy foreign minister":
+        ("Viceministro de Asuntos Exteriores", "Viceministra de Asuntos Exteriores"),
+    "deputy defence minister":
+        ("Viceministro de Defensa", "Viceministra de Defensa"),
+    "deputy finance minister":
+        ("Viceministro de Finanzas", "Viceministra de Finanzas"),
+    "chief of the general staff": ("Jefe del Estado Mayor", "Jefa del Estado Mayor"),
+    "first deputy prime minister and finance minister":
+        ("Primer viceprimer ministro y ministro de Finanzas",
+         "Primera viceprimera ministra y ministra de Finanzas"),
     "acting president": ("Presidente en funciones", "Presidenta en funciones"),
     "deputy chief": ("Subjefe", "Subjefa"),
     "chief executive": ("Director Ejecutivo", "Directora Ejecutiva"),
@@ -252,15 +338,22 @@ _SOLO_LETRAS = re.compile(r"^[A-Za-z'’\-]+$")
 # Palabras que no pueden quedar en el resultado. Si sobrevive alguna, el
 # cargo quedo a medio traducir y es mejor no tocarlo: en ingles entero se
 # entiende, mezclado parece un error del archivo.
+# Ojo: aca NO pueden ir palabras que se escriban igual en ingles y en
+# castellano. "director", "general", "federal", "rector" y "mayor" estaban
+# en esta lista y hacian que se rechazara toda traduccion correcta que las
+# contuviera: "Director Ejecutivo de Gazprom" y "Jefe del Estado Mayor"
+# quedaban sin traducir. Las que quedan no existen en castellano con la
+# misma grafia, asi que si sobrevive una es porque el cargo quedo a medio
+# traducir.
 _RECHAZO = re.compile(
     r"\b(of|the|and|for|at|to|in|on|with|officer|information|minister|"
     r"ministry|president|deputy|prime|chairman|chairperson|head|governor|"
-    r"director|secretary|ambassador|mayor|chief|acting|vice|rector|ceo|"
+    r"secretary|ambassador|chief|acting|ceo|city|town|"
     r"commander|adviser|advisor|envoy|speaker|aide|assistant|prosecutor|"
-    r"south|north|west|east|new|first|general|state|federal|affairs|"
+    r"south|north|west|east|new|first|state|affairs|"
     r"development|service|agency|committee|council|board|management|"
-    r"corporation|company|republic|region|territory|university|institute|"
-    r"centre|center|commission|chamber|court|academy|union|association)\b",
+    r"corporation|company|republic|territory|university|institute|"
+    r"centre|center|commission|chamber|court|academy|association)\b",
     re.IGNORECASE)
 
 
