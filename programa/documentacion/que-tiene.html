@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>VERBOSTROIKA — Lo que tiene</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+
+@font-face {
+  font-family: "Oswald VB";
+  src: url("../web/tipografias/oswald-latin-500-normal.woff2") format("woff2");
+  font-weight: 500; font-style: normal;
+}
+@font-face {
+  font-family: "Oswald VB";
+  src: url("../web/tipografias/oswald-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal;
+}
+
+:root { --tinta: #0E0E0E; --rojo: #D52B1E; --gris: #6A665E; --linea: #C9C4BA; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  margin: 0; background: #fff; color: var(--tinta);
+  font-family: Constantia, Cambria, Georgia, serif;
+  font-size: 11pt; line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  font-weight: 700; text-transform: uppercase; line-height: 1.04;
+  letter-spacing: 0.012em; margin: 0;
+}
+
+p { margin: 0 0 9pt; }
+
+.portada { height: 245mm; display: flex; flex-direction: column; }
+.portada-marca { display: flex; align-items: flex-end; gap: 10mm; }
+.portada-marca svg { width: 30mm; height: 30mm; }
+.portada-sello {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  font-weight: 500; text-transform: uppercase; font-size: 10pt;
+  letter-spacing: 0.22em; color: var(--gris);
+}
+.barra-roja { height: 11mm; background: var(--rojo); margin: 9mm 0 0; }
+.barra-negra { height: 2.6mm; background: var(--tinta); }
+.portada h1 { font-size: 46pt; margin: 14mm 0 0; }
+.portada-bajada { font-size: 15pt; line-height: 1.35; margin: 7mm 0 0; max-width: 135mm; }
+.portada-pie { margin-top: auto; border-top: 2.6mm solid var(--tinta); padding-top: 4mm; }
+.portada-pie .dato {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase; font-size: 10.5pt; letter-spacing: 0.08em;
+}
+.portada-pie .dato span { color: var(--gris); }
+
+.bloque { break-before: page; }
+.bloque > h2 {
+  font-size: 21pt; border-top: 2.6mm solid var(--tinta);
+  padding-top: 3.5mm; margin-bottom: 5mm;
+}
+.entrada { font-size: 12.5pt; line-height: 1.45; margin-bottom: 7mm; }
+
+.grupo { break-inside: avoid; margin-bottom: 7mm; }
+.grupo h3 {
+  font-size: 13pt; border-top: 1.2mm solid var(--tinta);
+  padding-top: 2.2mm; margin-bottom: 2.5mm;
+}
+.grupo h3 .cant {
+  float: right; color: var(--gris); font-size: 9.5pt; font-weight: 500;
+  letter-spacing: 0.06em;
+}
+ul.f { list-style: none; margin: 0; padding: 0; column-count: 2; column-gap: 8mm; }
+ul.f li {
+  padding-left: 5.5mm; position: relative; margin-bottom: 1.8mm;
+  font-size: 10.2pt; line-height: 1.36; break-inside: avoid;
+}
+ul.f li::before {
+  content: ""; position: absolute; left: 0; top: 2mm;
+  width: 3mm; height: 0.8mm; background: var(--rojo);
+}
+
+code {
+  font-family: Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 9.2pt; background: #F2F0EB; padding: 0.3mm 1mm;
+}
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 9pt; font-size: 10.2pt; }
+th {
+  text-align: left; font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase; font-weight: 700; font-size: 9.5pt;
+  letter-spacing: 0.05em; border-bottom: 1.2mm solid var(--tinta);
+  padding: 2mm 3mm 1.6mm 0;
+}
+td { padding: 2.4mm 3mm 2.4mm 0; border-bottom: 0.3mm solid var(--linea); vertical-align: top; }
+td:last-child, th:last-child { padding-right: 0; }
+td.cifra {
+  width: 34mm; font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  font-weight: 700; font-size: 15pt; line-height: 1; color: var(--tinta);
+  white-space: nowrap;
+}
+tr { break-inside: avoid; }
+
+.nota {
+  border-top: 1.2mm solid var(--tinta); border-bottom: 0.3mm solid var(--linea);
+  padding: 3mm 0; margin: 0 0 9pt; break-inside: avoid;
+}
+.nota .rotulo {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase; font-weight: 700; font-size: 9.5pt;
+  letter-spacing: 0.08em; color: var(--rojo); display: block; margin-bottom: 1.4mm;
+}
+.nota p:last-child { margin-bottom: 0; }
+
+.pie-doc {
+  margin-top: 10mm; border-top: 2.6mm solid var(--tinta); padding-top: 3mm;
+  font-size: 9.5pt; color: var(--gris);
+}
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div class="portada-marca">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"
+     role="img" aria-label="Sello de VERBOSTROIKA: una matrioska">
+  <defs>
+    <path id="pz1-arriba" d="M 100 100 m -70 0 a 70 70 0 0 1 140 0" fill="none"/>
+    <path id="pz1-abajo" d="M 100 100 m -70 0 a 70 70 0 0 0 140 0" fill="none"/>
+  </defs>
+
+  <circle cx="100" cy="100" r="98" fill="#0039A6"/>
+  <circle cx="100" cy="100" r="92" fill="none" stroke="#F2F2F2" stroke-width="2.5"/>
+  <circle cx="100" cy="100" r="62" fill="#F2F2F2"/>
+  <circle cx="100" cy="100" r="62" fill="none" stroke="#D52B1E" stroke-width="2"/>
+
+  <!-- los rombos que separan los dos arcos del anillo -->
+  <g fill="#D52B1E">
+    <path d="M20 94 L26 100 L20 106 L14 100 Z"/>
+    <path d="M180 94 L186 100 L180 106 L174 100 Z"/>
+  </g>
+
+  <g transform="translate(100 100) scale(1.0) translate(-50 -50)">
+    <path d="M50 14 C57 14 62 20 62 28 C62 32 60 36 58 38 C71 44 78 57 78 69 C78 80 65 87 50 87 C35 87 22 80 22 69 C22 57 29 44 42 38 C40 36 38 32 38 28 C38 20 43 14 50 14 Z" fill="#0039A6"/>
+  <g transform="translate(50 58) scale(0.62) translate(-50 -58)">
+    <path d="M50 14 C57 14 62 20 62 28 C62 32 60 36 58 38 C71 44 78 57 78 69 C78 80 65 87 50 87 C35 87 22 80 22 69 C22 57 29 44 42 38 C40 36 38 32 38 28 C38 20 43 14 50 14 Z" fill="#F2F2F2"/>
+    <rect x="31" y="59" width="38" height="9" fill="#D52B1E"/>
+  </g>
+  </g>
+
+  <g fill="#F2F2F2" font-family="Oswald VB, Arial Narrow, Impact, sans-serif"
+     font-size="15" font-weight="500" letter-spacing="3.2">
+    <text><textPath href="#pz1-arriba" startOffset="50%" text-anchor="middle">
+      ВЕРБОСТРОЙКА</textPath></text>
+    <text font-size="11" letter-spacing="2.2"><textPath href="#pz1-abajo"
+      startOffset="50%" text-anchor="middle">ARCHIVO DE DISCURSOS</textPath></text>
+  </g>
+</svg>
+    <div class="portada-sello">Inventario · Versión 1.0</div>
+  </div>
+
+  <div class="barra-roja"></div>
+  <div class="barra-negra"></div>
+
+  <h1>Lo que tiene</h1>
+  <p class="portada-bajada">
+    Todo lo que VERBOSTROIKA hace, de un vistazo, agrupado por bloques. Al final,
+    los números, y cómo se verificó cada uno.
+  </p>
+
+  <div class="portada-pie">
+    <p class="dato">3 de diciembre de 2026 &nbsp;·&nbsp; <span>10 bloques · 164 funciones</span></p>
+  </div>
+</section>
+
+<!-- ============================================ FUNCIONES -->
+<section class="bloque">
+  <h2>El inventario</h2>
+
+  <p class="entrada">
+    Una línea por función. Si algo no está en esta lista, el programa no lo hace:
+    lo que falta está en el otro documento.
+  </p>
+
+  <div class="grupo">
+    <h3>Archivo y descarga <span class="cant">21 funciones</span></h3>
+    <ul class="f">
+      <li>Baja el archivo completo de transcripciones del sitio oficial del Kremlin.</li>
+      <li>Usa el feed Atom oficial, que entrega el texto completo: no raspa páginas HTML.</li>
+      <li>Recorre las 555 páginas del feed, de las más nuevas a las más viejas.</li>
+      <li>Se puede cortar en cualquier momento y retoma exactamente donde quedó.</li>
+      <li>Se puede bajar solo las últimas páginas, para probar.</li>
+      <li>Puede pedir hasta seis páginas a la vez, para conexiones lentas.</li>
+      <li>Se entrega comprimido y se descomprime solo la primera vez que abre.</li>
+      <li>Al volver a leer una página no pisa lo que el feed no trae.</li>
+      <li>Separa el texto en párrafos y conserva citas y subtítulos.</li>
+      <li>Identifica al orador de cada párrafo y mantiene el turno hasta el que sigue.</li>
+      <li>Distingue las preguntas de los periodistas de las respuestas.</li>
+      <li>Marca los cortes del original, cuando el Kremlin publica un fragmento.</li>
+      <li>Atribuye el discurso a quien más habló, no a quien habló primero.</li>
+      <li>Si no hay rótulos, lo atribuye al presidente en ejercicio ese día.</li>
+      <li>Cuenta por separado las palabras del discurso y las que dijo Putin.</li>
+      <li>Guarda la fecha, la hora, el enlace original y la foto que publica el sitio.</li>
+      <li>Etiqueta el tipo de transcripción recorriendo las 8 subsecciones del sitio.</li>
+      <li>Espera entre pedido y pedido para no castigar al servidor, y reintenta si falla.</li>
+      <li>Si una transcripción viene rota, la anota y sigue: no corta la bajada.</li>
+      <li>Cada actualización, antes de terminar, vuelve sobre los últimos 45 días y completa lo que haya quedado a medio: hasta 8 lugares y 10 traducciones por corrida.</li>
+      <li>Guarda todo en un solo archivo SQLite, sin servidor ni instalación.</li>
+    </ul>
+  </div>
+
+  <div class="grupo">
+    <h3>Clasificación por temas <span class="cant">10 funciones</span></h3>
+    <ul class="f">
+      <li>Reparte cada discurso en 18 temas definidos para el discurso político ruso.</li>
+      <li>Usa un léxico de 1.844 términos, cada uno con su peso del 1 al 10.</li>
+      <li>Asigna hasta 4 temas por discurso y marca cuál es el principal.</li>
+      <li>Normaliza el puntaje por el largo del texto: un discurso corto no se infla.</li>
+      <li>Exige varios términos distintos y repetidos: una mención al pasar no cuenta.</li>
+      <li>Descarta el tema marginal cuando hay uno claramente dominante.</li>
+      <li>Deja el discurso <i>sin clasificar</i> antes que etiquetarlo mal.</li>
+      <li>Guarda qué términos dispararon cada tema, así la decisión es explicable.</li>
+      <li>Reconoce el posesivo del inglés, que si no se perdía media coincidencia.</li>
+      <li>Se puede ampliar el léxico y reclasificar el archivo entero en segundos.</li>
+    </ul>
+  </div>
+
+  <div class="grupo">
+    <h3>Traducción al español <span class="cant">32 funciones</span></h3>
+    <ul class="f">
+      <li>Tres motores a elección: Claude, DeepL o Argos sin internet.</li>
+      <li>Se cambia de motor cuando se quiera, sin perder lo ya traducido.</li>
+      <li>Dos motores que se eligen por separado, uno por trabajo: el del fondo de archivo y el de los discursos nuevos.</li>
+      <li>Vienen puestos Argos para el archivo —79.377.360 caracteres, sin internet, sin límite y sin costo— y DeepL para lo nuevo, que traduce mejor.</li>
+      <li>Si el motor de los nuevos no está configurado, esos discursos se traducen con el del archivo antes que quedar en inglés.</li>
+      <li>Dos selectores en Ajustes, «Traductor del archivo» y «Traductor de los discursos nuevos»; la clave que se pega sirve para el que la necesite.</li>
+      <li><code>configurar --motor</code> y <code>configurar --motor-nuevos</code> hacen lo mismo desde la consola.</li>
+      <li>DeepL: detecta sola la clave gratuita y le habla al servidor correcto.</li>
+      <li>Claude: traduce con instrucciones de registro, ironía y citas.</li>
+      <li>Argos: traduce sin internet, sin límite y sin que el texto salga de la máquina.</li>
+      <li>Traduce el archivo entero, del más nuevo al más viejo, en una sola corrida.</li>
+      <li><code>TRADUCIR_DE_NOCHE.bat</code> traduce el discurso completo de cada uno, del más nuevo al más viejo: unas 52 horas, unas seis noches de nueve.</li>
+      <li>Atajo opcional con el comando <code>copetes</code>: traduce solo los resúmenes y en menos de dos horas todo el archivo se mira y se busca en español.</li>
+      <li>La corrida larga se corta sola a las horas que le digas.</li>
+      <li>Se puede cortar a mano y seguir: cada discurso se guarda apenas termina.</li>
+      <li>Muestra el ritmo real y recalcula cuántas horas faltan.</li>
+      <li>Si un discurso falla, lo marca para no repetirlo, y corta a los 5 errores.</li>
+      <li>Traductor de títulos propio, por reglas: 241 construcciones y 2.365 entradas.</li>
+      <li>Traduce los 9.106 títulos en menos de dos segundos, sin internet ni modelos.</li>
+      <li>Da una confianza por título y manda al motor solo los que no resuelve.</li>
+      <li>Con <code>--solo-reglas</code> ni siquiera recurre al motor.</li>
+      <li>Lo que no reconoce lo deja en inglés en vez de inventarlo.</li>
+      <li>Botón «Rehacer mejor»: vuelve a traducir con el motor de los nuevos un discurso ya traducido, para el que se va a citar.</li>
+      <li>Ese botón aparece solo si ese motor está configurado y no es el que ya tradujo ese discurso.</li>
+      <li>Traduce los discursos nuevos solo, sin que se lo pidas, con el motor de los nuevos.</li>
+      <li>El discurso que se pasa del tope de palabras queda anotado en el registro como <code>traduccion_pendiente</code>, con las palabras que tiene y el tope, en vez de saltearse sin dejar rastro.</li>
+      <li>Cartel de una sola vez que invita a crear la cuenta gratuita de DeepL, con tres botones: crearla, «ya la tengo» —que abre Ajustes en el campo de la clave— y «más tarde».</li>
+      <li>Glosario político fijo: 72 equivalencias obligatorias para todo el archivo.</li>
+      <li>15 correcciones automáticas sobre el español, para que no haya variantes.</li>
+      <li>Nunca guarda una traducción incompleta: entra entera o no entra.</li>
+      <li>Guarda qué motor y qué fecha, y lo aclara al pie del discurso y del PDF.</li>
+      <li>Avisa en negrita cuándo conviene rehacer antes de citar.</li>
+    </ul>
+  </div>
+
+  <div class="grupo">
+    <h3>Búsqueda y filtros <span class="cant">13 funciones</span></h3>
+    <ul class="f">
+      <li>Índice de texto completo sobre las nueve mil transcripciones: responde al instante.</li>
+      <li>Busca a la vez en el título, en el texto en inglés y en la traducción.</li>
+      <li>Frase exacta entre comillas.</li>
+      <li>Exclusión de una palabra con el guión adelante.</li>
+      <li>La exclusión también funciona sola: todo el archivo menos eso.</li>
+      <li>Varias palabras se exigen todas en el mismo discurso.</li>
+      <li>Ignora tildes y mayúsculas, y encuentra las palabras que empiezan igual.</li>
+      <li>Devuelve y resalta el fragmento donde apareció lo buscado.</li>
+      <li>El orden se decide solo: del más nuevo al más viejo, y por lo que mejor coincide apenas escribís algo en el buscador.</li>
+      <li>Filtro de solo los traducidos al español.</li>
+      <li>Filtros por tema, por año y por tipo de transcripción, que se suman a la búsqueda.</li>
+      <li>Filtro de los que todavía no leíste.</li>
+      <li>Si el índice avanzado no está disponible, usa una búsqueda simple y avisa.</li>
+    </ul>
+  </div>
+
+  <div class="grupo">
+    <h3>La pantalla y la lectura <span class="cant">20 funciones</span></h3>
+    <ul class="f">
+      <li>App web local con los colores de la bandera rusa: riel azul, acento rojo, lectura en blanco roto.</li>
+      <li>Entrada de cuatro segundos con el sello y el nombre en cirílico. <b>Es muda</b>: el programa no reproduce ni genera ningún sonido, y no hay botón de sonido.</li>
+      <li>La entrada se saltea con un clic y se apaga en Ajustes.</li>
+      <li>Respeta «reducir movimiento» del sistema: entrada corta y sin sonido.</li>
+      <li>Tres tipografías incluidas, cada una con su licencia.</li>
+      <li>Columna angosta y tipografía con serifas para el texto largo.</li>
+      <li>Cada orador rotulado: Putin en rojo, los demás en gris.</li>
+      <li>Preguntas de los periodistas en bastardilla y con sangría.</li>
+      <li>Ficha del discurso: orador, lugar, tipo y extensión.</li>
+      <li>Un clic para pasar del español al original y volver.</li>
+      <li>Botones al anterior y al siguiente por fecha, para leer una serie seguida.</li>
+      <li>Barras de avance bajo el título «Lo que falta»: solo aparecen las que todavía no llegaron al 100%.</li>
+      <li>Punto rojo en los discursos que no leíste.</li>
+      <li>Al pie del riel, cuántos discursos hay, de qué año a qué año, y el aviso de que entre 2008 y 2012 no hay ninguno porque Putin fue primer ministro.</li>
+      <li>Fuente y enlace original al pie de cada discurso, siempre.</li>
+      <li>Atajos de teclado: barra para buscar, Esc para cerrar la hoja o el PDF y para volver del discurso a la lista.</li>
+      <li>El texto de los discursos va justificado, con partición de palabras.</li>
+      <li>Ver el PDF y Compartir, los dos que más se usan, van más grandes y arriba del todo.</li>
+      <li>Funciona también en el celular, con el panel lateral plegable.</li>
+      <li>Abre sin internet una vez que la usaste.</li>
+    </ul>
+  </div>
+
+  <div class="grupo">
+    <h3>PDF y compartir <span class="cant">12 funciones</span></h3>
+    <ul class="f">
+      <li>Genera el PDF en tu navegador: no manda nada a ningún convertidor.</li>
+      <li>Generador de PDF escrito a mano, sin ninguna biblioteca.</li>
+      <li>Tapa con el sello, la fecha, el título en grande, la ficha y los temas.</li>
+      <li>Texto completo con los oradores marcados y las preguntas diferenciadas.</li>
+      <li>Fuente, enlace y número de página al pie de cada hoja.</li>
+      <li>Aclara en la tapa si el texto es una traducción automática y de qué motor.</li>
+      <li>Vista previa antes de mandarlo.</li>
+      <li>Usa la hoja de compartir del sistema cuando el navegador lo permite.</li>
+      <li>Si no, guarda el PDF y abre WhatsApp, Telegram o el correo con el texto puesto.</li>
+      <li>Copia el discurso entero al portapapeles, con la fuente al pie.</li>
+      <li>Nombre de archivo con fecha y título: ordenados por nombre quedan por fecha.</li>
+      <li>Exporta a texto plano desde la consola, en español o en inglés.</li>
+    </ul>
+  </div>
+
+  <div class="grupo">
+    <h3>La copia para el celular <span class="cant">10 funciones</span></h3>
+    <ul class="f">
+      <li>Arma una copia estática del archivo que no necesita el programa corriendo.</li>
+      <li>Un índice liviano más un archivo por discurso: el teléfono baja solo el que abrís.</li>
+      <li>Se publica en GitHub Pages con un doble clic.</li>
+      <li>Crea el repositorio si no existe y lo sube.</li>
+      <li>Avisa antes de publicar que el repositorio va a quedar público.</li>
+      <li>Se instala en la pantalla de inicio y abre sin barra de navegador.</li>
+      <li>En el teléfono se lee, se filtra, se arma el PDF y se comparte.</li>
+      <li>Se puede publicar solo de un año en adelante, para que pese menos.</li>
+      <li>Se vuelve a publicar cuando quieras y se actualiza sola en el teléfono.</li>
+      <li>Lleva la fuente citada y un LEEME propio con la autorización del Kremlin.</li>
+    </ul>
+  </div>
+
+  <div class="grupo">
+    <h3>Alertas <span class="cant">13 funciones</span></h3>
+    <ul class="f">
+      <li>Tarea programada de Windows que revisa el feed cada dos horas.</li>
+      <li>Funciona con la app cerrada: solo hace falta la computadora prendida.</li>
+      <li>La frecuencia se cambia, y la tarea se borra, con un comando.</li>
+      <li>Revisa hasta seis páginas y corta en cuanto ya conoce todo.</li>
+      <li>Notificación de Windows que al hacerle clic abre el discurso en la app.</li>
+      <li>Si la notificación moderna falla, muestra un aviso de respaldo.</li>
+      <li>Mensaje al celular por Telegram, con título y enlace.</li>
+      <li>Cada discurso avisado lleva dos enlaces: el que lo abre en la app, ya en español, y el del original en kremlin.ru.</li>
+      <li>El aviso aclara «(todavía sin traducir)» cuando el cuerpo todavía está en inglés, así nadie abre esperando español.</li>
+      <li>Archivo de novedades en <code>datos\NOVEDADES.txt</code>, con la fuente citada.</li>
+      <li>Estrella de «sin leer» y filtro de no leídos en la pantalla.</li>
+      <li>Aviso de prueba para verificar los canales sin esperar un discurso.</li>
+      <li>Un canal que falla no impide que los otros avisen.</li>
+    </ul>
+  </div>
+
+  <div class="grupo">
+    <h3>Línea de comandos y diagnóstico <span class="cant">17 funciones</span></h3>
+    <ul class="f">
+      <li>17 comandos, todos en español.</li>
+      <li>14 archivos <code>.bat</code> para hacer lo habitual con doble clic.</li>
+      <li>Instalador que busca Python y lo instala si falta.</li>
+      <li>Resumen del archivo: cuántos hay, traducidos, sin leer, período y palabras.</li>
+      <li>Diagnóstico de siete puntos que prueba hasta el feed del Kremlin en vivo.</li>
+      <li>El diagnóstico avisa si el sitio cambió de formato, no solo si no responde.</li>
+      <li>Pedido de traducción para hacerla afuera, y carga de la traducción hecha.</li>
+      <li>Rechaza una traducción importada con distinta cantidad de párrafos.</li>
+      <li>El puerto y la escucha en la red local se configuran.</li>
+      <li>Todos los mensajes de error dicen qué pasó y qué hacer.</li>
+      <li>Rehace solo el índice de búsqueda si la base viene de una versión vieja.</li>
+      <li>Cuando corre sin consola —la tarea programada usa el Python sin ventana— toda la salida va a <code>datos\CORRIDAS.txt</code>: cuándo arrancó, qué hizo y, si se corta, el error completo.</li>
+      <li>Ese archivo se recorta solo cuando pasa 1 MB y conserva el final, así que no crece para siempre.</li>
+      <li><code>VER_EL_REGISTRO.bat</code> escribe en <code>datos\REGISTRO.txt</code> los ajustes de traducción, las últimas 40 anotaciones del registro, lo que quedó sin traducir y el final de <code>CORRIDAS.txt</code>. Solo lee y tarda segundos.</li>
+      <li><code>QUE_PASO.bat</code> junta en <code>datos\QUE_PASO.txt</code> el diagnóstico y el registro interno, y mira ese registro antes y después de actualizar.</li>
+      <li>De las claves de los traductores, los dos informes dicen solo si están puestas o vacías: nunca el valor.</li>
+      <li><code>ARREGLAR_TITULOS.bat</code> rehace los títulos ya guardados con las reglas nuevas: primero una pasada de prueba, y recién si escribís <b>SI</b> los cambia.</li>
+    </ul>
+  </div>
+
+  <div class="grupo">
+    <h3>Seguridad y licencias <span class="cant">16 funciones</span></h3>
+    <ul class="f">
+      <li>Cero dependencias externas: solo la biblioteca estándar de Python.</li>
+      <li>La app web no usa frameworks ni pide nada a servidores de afuera.</li>
+      <li>No recolecta datos, no tiene analítica ni telemetría.</li>
+      <li>Todo queda en la carpeta del programa: no escribe nada afuera.</li>
+      <li>El servidor escucha solo en tu computadora, salvo que lo habilites.</li>
+      <li>Rechaza los pedidos que llegan con otro nombre de equipo.</li>
+      <li>No sirve archivos de fuera de la carpeta <code>web</code>.</li>
+      <li>La configuración nunca devuelve las claves, ni al propio navegador.</li>
+      <li>Las claves se pueden poner como variables de entorno, sin tocar el disco.</li>
+      <li>Cita la fuente en cada PDF, en cada página, en pantalla y al copiar el texto.</li>
+      <li>Respeta el <code>robots.txt</code> del sitio y espera entre pedidos.</li>
+      <li>Licencia MIT, y las tres tipografías con su licencia y su aviso.</li>
+      <li>Documento de avisos de terceros con el origen de los textos y su autorización.</li>
+      <li>Las dependencias del traductor opcional, listadas una por una con su licencia verificada sobre el paquete instalado, incluida una AGPL que no se distribuye con el programa.</li>
+      <li>Aviso sobre los países que restringen la exhibición de símbolos comunistas.</li>
+      <li>Revisión de licencias y de vulnerabilidades repetida el 02/12/2026: el programa sigue sin dependencias y el análisis volvió a dar 0 paquetes y 0 vulnerabilidades.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================ NÚMEROS -->
+<section class="bloque">
+  <h2>Los números</h2>
+
+  <p class="entrada">
+    Cada cifra de esta tabla salió del código del programa o de correr algo y
+    mirar el resultado. Las que no se pudieron verificar no están.
+  </p>
+
+  <table>
+    <tr><th>Cifra</th><th>Qué es y de dónde sale</th></tr>
+
+    <tr>
+      <td class="cifra">9.124</td>
+      <td><b>Transcripciones en el archivo</b>, contadas el 3 de diciembre de
+        2026. La bajada completa, el 19 de noviembre, dejó 9.106: las 555 páginas
+        del feed recorridas hasta el final, del 31 de diciembre de 1999 al 19 de
+        noviembre de 2026, <b>13.269.915 palabras</b>, de las cuales
+        <b>9.548.473</b> las dijo Putin. Las que hay de más entraron solas, por
+        las actualizaciones de todos los días. En todas habla Putin como
+        presidente: el archivo es solo de eso.</td>
+    </tr>
+    <tr>
+      <td class="cifra">0</td>
+      <td><b>Lo que quedó pendiente, contado el 3 de diciembre de 2026.</b>
+        Ninguna de las 9.124 está sin traducir, ninguna tiene el título en
+        inglés, y ninguna de las recientes quedó sin lugar ni tipo. Los tres
+        números se leen con <code>VER_EL_REGISTRO.bat</code>, que los saca de la
+        base y los escribe en <code>datos\REGISTRO.txt</code>.</td>
+    </tr>
+    <tr>
+      <td class="cifra">9.124</td>
+      <td><b>Títulos en español.</b> Todos: no queda ninguno en inglés. No los
+        tradujo ningún motor automático: los tradujo el módulo propio de reglas,
+        con 241 construcciones y 2.365 entradas de vocabulario. Sobre los 8.413
+        títulos distintos que tenía el archivo el 19 de noviembre, la confianza
+        promedio es de <b>0,982</b>, el 99,1% pasa de 0,8 y el 84,9% llega a 1,0;
+        ninguno queda en cero. La versión 1.2 de las reglas rehízo <b>394</b>
+        títulos ya guardados en la computadora de Mauro.</td>
+    </tr>
+    <tr>
+      <td class="cifra">79,4 M</td>
+      <td><b>Caracteres de los cuerpos completos.</b> Es lo que hay que traducir:
+        79.377.360. A los <b>424 caracteres por segundo</b> que midió Argos en una
+        máquina de escritorio son <b>52 horas</b>, unas seis noches de nueve. Es
+        también la razón por la que el archivo lo hace Argos y no DeepL: con los
+        500.000 caracteres gratis por mes de DeepL, llevaría más de trece años.
+        El atajo de los resúmenes es mucho más liviano —3.609.870 caracteres— y
+        se hace en menos de dos horas.</td>
+    </tr>
+    <tr>
+      <td class="cifra">18</td>
+      <td><b>Temas.</b> Desde Ucrania y la guerra hasta clima y medio ambiente.
+        Cada uno con nombre, descripción, color y su propia exigencia de corte.
+        En la descarga de prueba se usaron los 18.</td>
+    </tr>
+    <tr>
+      <td class="cifra">1.844</td>
+      <td><b>Términos del léxico que clasifica.</b> Repartidos en los 18 temas,
+        entre 92 y 118 por tema, cada uno con un peso del 1 al 10. Son 1.810
+        términos distintos: 34 figuran en más de un tema, con peso propio en cada
+        uno.</td>
+    </tr>
+    <tr>
+      <td class="cifra">72</td>
+      <td><b>Equivalencias fijas del glosario político.</b> Más 15 correcciones
+        automáticas sobre el español ya traducido, para que una misma cosa se
+        llame siempre igual en todo el archivo y sea buscable por un solo
+        término.</td>
+    </tr>
+    <tr>
+      <td class="cifra">0</td>
+      <td><b>Dependencias externas.</b> Ni una. El programa corre con la
+        biblioteca estándar de Python 3.10 o más nuevo, y la app web está escrita
+        sin frameworks ni bibliotecas, generador de PDF incluido. El análisis de
+        vulnerabilidades dio 0 paquetes y 0 vulnerabilidades conocidas, porque no
+        hay paquetes que analizar: así el 19/11/2026 y así otra vez el
+        02/12/2026, cuando se repitió la revisión. Argos, que sí trae
+        dependencias, es opcional y se instala aparte.</td>
+    </tr>
+    <tr>
+      <td class="cifra">3</td>
+      <td><b>Tipografías incluidas</b>, las tres con licencia SIL Open Font
+        License 1.1 y su texto completo en <code>web\tipografias\</code>: Russo
+        One para la interfaz, Stalinist One para el logotipo de la entrada y
+        Oswald para los titulares. La serif del cuerpo no se incluye: se usa la
+        que ya tengas.</td>
+    </tr>
+    <tr>
+      <td class="cifra">17</td>
+      <td><b>Comandos</b> de la línea de comandos, más 14 archivos
+        <code>.bat</code> para el uso con doble clic.</td>
+    </tr>
+    <tr>
+      <td class="cifra">5.567</td>
+      <td><b>Transcripciones con tipo.</b> La pasada por las ocho subsecciones
+        del sitio las reparte en reuniones de trabajo, discursos, encuentros con
+        la gente, declaraciones, conferencias de prensa, entrevistas, artículos de
+        autor y mensajes a la Asamblea Federal. Las 3.539 restantes de ese día no
+        están en ninguna de las ocho subsecciones, así que quedan sin tipo.</td>
+    </tr>
+    <tr>
+      <td class="cifra">3</td>
+      <td><b>Motores de traducción</b> a elección, más la opción de no traducir y
+        leer el original, y el traductor de títulos por reglas, que no es un
+        motor y no se elige: trabaja siempre. Se eligen dos a la vez, uno para el
+        fondo de archivo y otro para los discursos nuevos.</td>
+    </tr>
+    <tr>
+      <td class="cifra">233 MB</td>
+      <td><b>Lo que pesa la base <code>datos\verbostroika.db</code></b> con todo
+        adentro: los discursos, los temas, los títulos en español y el índice de
+        búsqueda. Se entrega comprimida, y la primera vez que abrís el programa la
+        descomprime solo y borra el comprimido.</td>
+    </tr>
+  </table>
+
+  <h3 style="margin-top:9mm">Qué se probó, y qué no</h3>
+
+  <p>
+    El programa trae nueve pruebas automáticas en la carpeta
+    <code>pruebas</code>. No necesitan internet ni nada instalado: se corren con
+    <code>py -3 -I pruebas\prueba_kremlin.py</code> y así con cada una. Las
+    nueve pasan, sin una sola falla. Entre ocho de ellas hacen <b>171
+    comprobaciones</b> con resultado explícito, y la novena revisa la integridad
+    completa del léxico.
+  </p>
+
+  <table>
+    <tr><th>Prueba</th><th>Qué cubre de verdad</th></tr>
+    <tr>
+      <td><code>prueba_kremlin.py</code><br><span style="color:#6A665E">30 comprobaciones</span></td>
+      <td>El lector del feed, contra una <b>muestra real</b> del feed del Kremlin
+        guardada en el programa. Verifica que saque el identificador, el título y
+        la fecha; que en una conferencia de prensa con varios oradores separe a
+        Putin de Lavrov y de las preguntas de los periodistas; que un rótulo
+        partido en dos renglones igual se reconozca; que un discurso de 2009 sin
+        rótulos se le atribuya a Medvédev y no a Putin; que cuente aparte las
+        palabras de Putin; y que lea la cantidad de páginas del feed.</td>
+    </tr>
+    <tr>
+      <td><code>prueba_clasificador.py</code><br><span style="color:#6A665E">16 comprobaciones</span></td>
+      <td>La clasificación, contra <b>fragmentos reales</b> de discursos de
+        kremlin.ru tomados por posición —principio, medio y final— y no elegidos
+        por tema, para que la prueba no se autoconfirme. Verifica que un texto de
+        pura cortesía quede sin clasificar; que una mención al pasar en un texto
+        largo no se lleve el tema; que el artículo sobre la unidad histórica con
+        Ucrania reciba Ucrania, la idea rusa e historia y memoria; que el
+        aniversario de la Victoria sea historia y memoria; y que el Mensaje de
+        2008 sea política interna. La propia prueba declara su límite: son
+        fragmentos, no documentos completos.</td>
+    </tr>
+    <tr>
+      <td><code>prueba_servidor.py</code><br><span style="color:#6A665E">49 comprobaciones</span></td>
+      <td>La base, la búsqueda y la API, sembrando una base aparte con las
+        transcripciones de la muestra y levantando el servidor en un puerto
+        libre. Verifica la búsqueda por palabra, la frase exacta entre comillas,
+        la exclusión con guión, la exclusión sola —«todo menos esto»—, los
+        filtros por año y por tipo, los discursos vecinos, y el camino completo
+        de importar una traducción hecha afuera. Comprueba además que volver a
+        leer una página del feed <b>no borre</b> el título en español, el tipo,
+        el lugar, las etiquetas ni la traducción del cuerpo. Del lado de la
+        seguridad: que la configuración nunca devuelva las claves, que un pedido
+        con otro nombre de equipo reciba un rechazo, y que no se puedan pedir
+        archivos de fuera de la carpeta <code>web</code>.</td>
+    </tr>
+    <tr>
+      <td><code>prueba_titulos.py</code><br><span style="color:#6A665E">12 comprobaciones</span></td>
+      <td>El traductor de títulos por reglas, contra pares esperados que salen
+        de títulos reales del archivo —no de ejemplos inventados— y que incluyen
+        a propósito los casos donde el traductor automático se equivocaba:
+        <i>following</i> (tras) frente a <i>ahead of</i> (antes de), los
+        gentilicios compuestos, las contracciones «del» y «al», los títulos que
+        son solo el nombre de un acto y los largos con varios cargos encadenados.
+        Controla además que no queden costuras rotas del español ni mezcla de
+        idiomas dentro de una frase. Al final pasa el traductor por todos los
+        títulos distintos del archivo e informa las estadísticas y los quince de
+        menor confianza, que son la lista de trabajo para seguir ampliando las
+        tablas: esa parte informa, no falla.</td>
+    </tr>
+    <tr>
+      <td><code>prueba_repesca.py</code><br><span style="color:#6A665E">24 comprobaciones</span></td>
+      <td>La repesca de lo que quedó a medio, sin tocar internet: el traductor y
+        el lector de páginas del Kremlin son de juguete y cada bloque arranca con
+        una base vacía. Verifica que el discurso que quedó sin traducir se
+        complete en la corrida siguiente; que lo ya traducido no se vuelva a
+        tocar; que los que entraron en esa misma corrida queden afuera; que uno
+        larguísimo no entre; que si apagaste la traducción automática la repesca
+        no traduzca; que no se coma la base entera de una vez; que se le traiga
+        el lugar al reciente al que le falta todo; y que si la página del Kremlin
+        falla quede anotado el motivo y la corrida siga.</td>
+    </tr>
+    <tr>
+      <td><code>prueba_sin_consola.py</code><br><span style="color:#6A665E">13 comprobaciones</span></td>
+      <td>Las corridas sin ventana, simulando la situación: pone las dos salidas
+        en <code>None</code>, como las deja el Python sin consola que usa la
+        tarea programada. Verifica que un comando normal termine bien y deje
+        rastro en <code>datos\CORRIDAS.txt</code>; que si algo revienta quede
+        anotado el error completo; que con consola no cambie nada; y que el
+        archivo de corridas se recorte al pasar el tope conservando el final y
+        avisando que se recortó.</td>
+    </tr>
+    <tr>
+      <td><code>prueba_presidencia.py</code><br><span style="color:#6A665E">16 comprobaciones</span></td>
+      <td>Que el archivo guarde a Putin <b>presidente</b> y a nadie más: que los
+        dos mandatos entren, que los cuatro años de Medvédev no entren, los casos
+        raros de los días de asunción, qué orador corresponde a cada fecha, y que
+        el hueco que la pantalla muestra al pie del riel salga de esa misma
+        tabla y no de un texto escrito aparte.</td>
+    </tr>
+    <tr>
+      <td><code>prueba_lugares.py</code><br><span style="color:#6A665E">11 comprobaciones</span></td>
+      <td>El traductor de lugares, que traduce por tabla y no con un motor,
+        justamente para que el mismo lugar diga siempre lo mismo y el filtro
+        agrupe bien. Verifica los lugares que más se repiten, que
+        <i>Moscow Region</i> no quede partido en «Moscú Region», que lo que no
+        está en la tabla se deje como vino, que los vacíos y los nulos no rompan,
+        y que traducir dos veces no cambie nada.</td>
+    </tr>
+    <tr>
+      <td><code>prueba_taxonomia.py</code></td>
+      <td>La integridad del léxico, término por término: que los 18 temas tengan
+        todos sus campos, que no haya identificadores ni nombres repetidos, que
+        cada tema tenga entre 60 y 130 términos, que los 1.844 términos estén en
+        minúsculas, sin duplicados y con pesos entre 1 y 10, y que ningún término
+        fuerte esté repartido en cuatro temas o más. Informa además los 14
+        términos fuertes que comparten dos o tres temas, que son solapamientos
+        aceptados a propósito —«zaporozhye nuclear power plant» pesa igual en
+        energía y en Ucrania, y está bien que sea así—.</td>
+    </tr>
+  </table>
+
+  <div class="nota">
+    <span class="rotulo">Qué se probó contra el sitio real</span>
+    <p>
+      Las nueve pruebas de arriba corren sin internet, contra muestras reales
+      guardadas. Pero el programa también se probó contra kremlin.ru en vivo, y
+      de la manera más completa posible: <b>se bajó el archivo entero</b>. Las
+      555 páginas del feed, hasta la última. De todo eso quedaron en el archivo
+      las <b>9.106</b> transcripciones en las que habla Putin como presidente, que
+      van del 31 de diciembre de 1999 al 19 de noviembre de 2026 y suman
+      13.269.915 palabras. Después corrió la pasada por las ocho subsecciones,
+      que etiquetó 5.567 con su tipo, y la traducción de los 9.106 títulos. El
+      clasificador le puso tema a 7.506 y dejó 1.600 sin clasificar, que es lo
+      que tiene que hacer cuando no hay un tema dominante; el índice de
+      búsqueda quedó armado para las 9.106.
+    </p>
+    <p>
+      En esa bajada ninguna traía el lugar ni las etiquetas oficiales, porque el
+      feed del Kremlin no los incluye: hay que ir a buscar la página de cada
+      discurso. Esa pasada se hizo después, con el botón
+      <code>TRAER_LUGARES_Y_ETIQUETAS.bat</code>, y al 1 de diciembre de 2026
+      <b>8.457 de los 9.121</b> discursos tienen el lugar cargado. Los 660 que
+      siguen sin lugar son el punto 3.1 de <i>Lo que falta</i>.
+    </p>
+    <p>
+      La copia para el celular también se armó de verdad, con el archivo
+      completo: <b>9.106 discursos y 107 MB</b>, un archivo JSON por
+      discurso y un índice de 6 MB. Entra sin problema en el límite de 1 GB que
+      pone GitHub Pages.
+    </p>
+  </div>
+
+  <div class="nota">
+    <span class="rotulo">Qué no se probó</span>
+    <p>
+      Hay partes que no se pueden probar sin la computadora de destino y sin
+      claves propias, y conviene saber cuáles son: los archivos <code>.bat</code>,
+      la notificación de Windows y la tarea programada (hacen falta Windows y
+      PowerShell); la traducción con Claude y con DeepL (hacen falta claves pagas
+      o registradas); la instalación de Argos y su velocidad real en tu máquina
+      —las 52 horas que dice el manual salen de los 424 caracteres por segundo
+      medidos en una máquina de escritorio, y en la tuya puede dar otra cosa—; la
+      generación del PDF y la hoja de
+      compartir, que ocurren dentro del navegador; y la subida a GitHub, que
+      necesita tu cuenta.
+      Nada de eso quiere decir que no funcione: quiere decir que la primera vez
+      que lo uses, lo estás probando vos. Para eso está
+      <code>DIAGNOSTICO.bat</code>, que revisa en vivo los siete puntos que
+      pueden fallar, incluida la conexión con el feed del Kremlin.
+    </p>
+    <p>
+      De la tarea programada hay ahora una forma de salir de dudas sin estar
+      delante de la máquina: cuando corre, deja escrito
+      <code>datos\CORRIDAS.txt</code>. Si ese archivo no existe, la tarea no
+      llegó a arrancar nunca. Al 3 de diciembre de 2026, en la computadora de
+      Mauro no existe: está anotado en <i>Lo que falta</i>.
+    </p>
+  </div>
+
+  <p class="pie-doc">
+    VERBOSTROIKA 1.0 · Lo que tiene · 3 de diciembre de 2026<br>
+    Los textos de los discursos son del Sitio oficial del Presidente de Rusia
+    (kremlin.ru) y se reproducen citando la fuente, que es la única condición que
+    ese sitio pone.
+  </p>
+</section>
+
+</body>
+</html>

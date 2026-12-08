@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>VERBOSTROIKA — Manual de uso</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+
+@font-face {
+  font-family: "Oswald VB";
+  src: url("../web/tipografias/oswald-latin-500-normal.woff2") format("woff2");
+  font-weight: 500; font-style: normal;
+}
+@font-face {
+  font-family: "Oswald VB";
+  src: url("../web/tipografias/oswald-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal;
+}
+
+:root {
+  --tinta: #0E0E0E;
+  --rojo: #D52B1E;
+  --rojo-fondo: #0039A6;
+  --gris: #6A665E;
+  --linea: #C9C4BA;
+}
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--tinta);
+  font-family: Constantia, Cambria, Georgia, serif;
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, .tit {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.04;
+  letter-spacing: 0.012em;
+  margin: 0;
+}
+
+p { margin: 0 0 9pt; }
+
+/* ------------------------------------------------------------- portada */
+.portada { height: 245mm; display: flex; flex-direction: column; }
+.portada-marca { display: flex; align-items: flex-end; gap: 10mm; }
+.portada-marca svg { width: 30mm; height: 30mm; }
+.portada-sello {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  font-weight: 500; text-transform: uppercase; font-size: 10pt;
+  letter-spacing: 0.22em; color: var(--gris);
+}
+.barra-roja { height: 11mm; background: var(--rojo); margin: 9mm 0 0; }
+.barra-negra { height: 2.6mm; background: var(--tinta); }
+.portada h1 { font-size: 46pt; margin: 14mm 0 0; letter-spacing: 0.005em; }
+.portada-bajada {
+  font-size: 15pt; line-height: 1.35; margin: 7mm 0 0; max-width: 135mm;
+}
+.portada-pie { margin-top: auto; border-top: 2.6mm solid var(--tinta); padding-top: 4mm; }
+.portada-pie .dato {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase; font-size: 10.5pt; letter-spacing: 0.08em;
+}
+.portada-pie .dato span { color: var(--gris); }
+
+/* --------------------------------------------------------------- índice */
+.indice { break-before: page; }
+.indice ol { list-style: none; margin: 8mm 0 0; padding: 0; }
+.indice li { border-bottom: 0.3mm solid var(--linea); padding: 2.4mm 0; }
+.indice a { color: var(--tinta); text-decoration: none; display: flex; gap: 5mm; }
+.indice .n {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  font-weight: 700; color: var(--rojo); min-width: 10mm;
+}
+.indice .t { flex: 1; }
+.indice .d { color: var(--gris); font-size: 9.5pt; max-width: 86mm; text-align: right; }
+
+/* ------------------------------------------------------------ secciones */
+.seccion { break-before: page; }
+.seccion > h2 {
+  font-size: 21pt;
+  border-top: 2.6mm solid var(--tinta);
+  padding-top: 3.5mm;
+  margin-bottom: 6mm;
+}
+.seccion > h2 .n { color: var(--rojo); margin-right: 3mm; }
+h3 {
+  font-size: 13.5pt; margin: 8mm 0 3mm;
+  border-top: 0.6mm solid var(--tinta); padding-top: 2.2mm;
+}
+h4 { font-size: 11pt; margin: 6mm 0 2mm; letter-spacing: 0.04em; }
+
+.entrada { font-size: 12.5pt; line-height: 1.45; margin-bottom: 7mm; }
+
+/* ---------------------------------------------------------------- pasos */
+ol.pasos { counter-reset: paso; list-style: none; margin: 0; padding: 0; }
+ol.pasos > li {
+  counter-increment: paso; position: relative;
+  padding: 0 0 5mm 14mm; break-inside: avoid;
+}
+ol.pasos > li::before {
+  content: counter(paso);
+  position: absolute; left: 0; top: -0.6mm;
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  font-weight: 700; font-size: 17pt; color: var(--rojo);
+  width: 10mm; text-align: right;
+}
+ol.pasos > li > b:first-child { display: block; }
+
+ul.lista { margin: 0 0 9pt; padding-left: 6mm; }
+ul.sin { list-style: none; margin: 0 0 9pt; padding: 0; }
+ul.sin li { padding-left: 6mm; position: relative; margin-bottom: 2mm; }
+ul.sin li::before {
+  content: ""; position: absolute; left: 0; top: 2.2mm;
+  width: 3mm; height: 0.9mm; background: var(--rojo);
+}
+
+code, .cmd {
+  font-family: Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 9.5pt; background: #F2F0EB; padding: 0.4mm 1.2mm;
+}
+pre {
+  font-family: Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 9.5pt; background: #F2F0EB; padding: 3mm 4mm; margin: 0 0 9pt;
+  border-top: 0.6mm solid var(--tinta); white-space: pre-wrap;
+  break-inside: avoid;
+}
+
+/* ---------------------------------------------------------------- tablas */
+table { width: 100%; border-collapse: collapse; margin: 0 0 9pt; font-size: 9.8pt; }
+th {
+  text-align: left; font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase; font-weight: 700; font-size: 9.5pt;
+  letter-spacing: 0.05em; border-bottom: 1.2mm solid var(--tinta);
+  padding: 2mm 3mm 1.6mm 0; vertical-align: bottom;
+}
+td { padding: 2.2mm 3mm 2.2mm 0; border-bottom: 0.3mm solid var(--linea); vertical-align: top; }
+tr { break-inside: avoid; }
+td:last-child, th:last-child { padding-right: 0; }
+td.cod { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 9pt; white-space: nowrap; }
+table.temas td:first-child { width: 52mm; font-weight: bold; }
+table.comandos td:nth-child(1) { width: 38mm; }
+table.comandos td:nth-child(3) { width: 56mm; }
+table.problemas td:first-child { width: 58mm; font-weight: bold; }
+table.carpetas td:first-child { width: 48mm; font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 9pt; }
+
+/* ----------------------------------------------------------------- notas */
+.nota {
+  border-top: 1.2mm solid var(--tinta);
+  border-bottom: 0.3mm solid var(--linea);
+  padding: 3mm 0; margin: 0 0 9pt; break-inside: avoid;
+}
+.nota .rotulo {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase; font-weight: 700; font-size: 9.5pt;
+  letter-spacing: 0.08em; color: var(--rojo); display: block; margin-bottom: 1.4mm;
+}
+.nota p:last-child { margin-bottom: 0; }
+
+/* --------------------------------------------------------------- figuras */
+figure { margin: 7mm 0; break-inside: avoid; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption {
+  font-size: 9.5pt; color: var(--gris); margin-top: 2.5mm;
+  border-top: 0.3mm solid var(--linea); padding-top: 1.8mm;
+}
+figcaption b { color: var(--tinta); }
+
+.pie-doc {
+  margin-top: 10mm; border-top: 2.6mm solid var(--tinta); padding-top: 3mm;
+  font-size: 9.5pt; color: var(--gris);
+}
+</style>
+</head>
+<body>
+
+<!-- ===================================================== PORTADA -->
+<section class="portada">
+  <div class="portada-marca">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"
+     role="img" aria-label="Sello de VERBOSTROIKA: una matrioska">
+  <defs>
+    <path id="pm1-arriba" d="M 100 100 m -70 0 a 70 70 0 0 1 140 0" fill="none"/>
+    <path id="pm1-abajo" d="M 100 100 m -70 0 a 70 70 0 0 0 140 0" fill="none"/>
+  </defs>
+
+  <circle cx="100" cy="100" r="98" fill="#0039A6"/>
+  <circle cx="100" cy="100" r="92" fill="none" stroke="#F2F2F2" stroke-width="2.5"/>
+  <circle cx="100" cy="100" r="62" fill="#F2F2F2"/>
+  <circle cx="100" cy="100" r="62" fill="none" stroke="#D52B1E" stroke-width="2"/>
+
+  <!-- los rombos que separan los dos arcos del anillo -->
+  <g fill="#D52B1E">
+    <path d="M20 94 L26 100 L20 106 L14 100 Z"/>
+    <path d="M180 94 L186 100 L180 106 L174 100 Z"/>
+  </g>
+
+  <g transform="translate(100 100) scale(1.0) translate(-50 -50)">
+    <path d="M50 14 C57 14 62 20 62 28 C62 32 60 36 58 38 C71 44 78 57 78 69 C78 80 65 87 50 87 C35 87 22 80 22 69 C22 57 29 44 42 38 C40 36 38 32 38 28 C38 20 43 14 50 14 Z" fill="#0039A6"/>
+  <g transform="translate(50 58) scale(0.62) translate(-50 -58)">
+    <path d="M50 14 C57 14 62 20 62 28 C62 32 60 36 58 38 C71 44 78 57 78 69 C78 80 65 87 50 87 C35 87 22 80 22 69 C22 57 29 44 42 38 C40 36 38 32 38 28 C38 20 43 14 50 14 Z" fill="#F2F2F2"/>
+    <rect x="31" y="59" width="38" height="9" fill="#D52B1E"/>
+  </g>
+  </g>
+
+  <g fill="#F2F2F2" font-family="Oswald VB, Arial Narrow, Impact, sans-serif"
+     font-size="15" font-weight="500" letter-spacing="3.2">
+    <text><textPath href="#pm1-arriba" startOffset="50%" text-anchor="middle">
+      ВЕРБОСТРОЙКА</textPath></text>
+    <text font-size="11" letter-spacing="2.2"><textPath href="#pm1-abajo"
+      startOffset="50%" text-anchor="middle">ARCHIVO DE DISCURSOS</textPath></text>
+  </g>
+</svg>
+    <div class="portada-sello">Manual de uso · Versión 1.0</div>
+  </div>
+
+  <div class="barra-roja"></div>
+  <div class="barra-negra"></div>
+
+  <h1>Verbostroika</h1>
+  <p class="portada-bajada">
+    El archivo completo de los discursos de Vladímir Putin, bajado de kremlin.ru,
+    traducido al español y ordenado por temática. En tu computadora y en tu
+    teléfono.
+  </p>
+
+  <div class="portada-pie">
+    <p class="dato">3 de diciembre de 2026 &nbsp;·&nbsp; <span>Mauro Damián Arlando</span></p>
+    <p class="dato"><span>Fuente de los textos: Sitio oficial del Presidente de Rusia (kremlin.ru)</span></p>
+  </div>
+</section>
+
+<!-- ===================================================== RESUMEN -->
+<section class="seccion" id="resumen">
+  <h2>Resumen</h2>
+
+  <p class="entrada">
+    VERBOSTROIKA baja a tu computadora todas las transcripciones que el Kremlin
+    publica en su sitio oficial, las clasifica en dieciocho temas, las traduce al
+    español y las deja buscables para siempre. Después las podés llevar al
+    teléfono. No hay servidores ajenos, ni cuentas, ni suscripciones: el archivo
+    es tuyo y queda en una carpeta.
+  </p>
+
+  <p>
+    El problema que resuelve es concreto. Lo que dijo Putin está publicado y es
+    gratis, pero está en inglés, repartido en más de quinientas páginas de un
+    sitio que no se deja buscar bien, sin ninguna organización temática y sin
+    ningún modo de enterarse de que apareció algo nuevo. Para un periodista eso
+    significa que la cita que necesita existe pero no la puede encontrar en el
+    momento en que la necesita.
+  </p>
+
+  <p>
+    Con el programa, en cambio: el archivo ya está bajado y completo —9.124
+    transcripciones en las que habla Putin como presidente al 3 de diciembre de
+    2026, desde el 31 de diciembre de 1999, con todos los títulos en español—; lo
+    dejás traduciendo de noche, el discurso completo, del más nuevo al más
+    viejo; y de ahí en
+    adelante buscás por frase
+    exacta como en un
+    buscador serio, filtrás por tema, por año y por tipo, y ordenás por lo que
+    mejor coincide. Lo que encontrás lo abrís con el orador identificado párrafo
+    por párrafo. Cuando llegó la hora de citar, un botón rehace esa traducción
+    con DeepL o con Claude, que son mejores. El programa arma un PDF con tapa,
+    ficha y la fuente citada en cada página, y lo compartís por WhatsApp,
+    Telegram o correo. Cuando el Kremlin publica algo nuevo, una tarea de Windows
+    lo detecta sola y te avisa en la pantalla y en el celular. Y con un doble
+    clic más, todo el archivo queda publicado como una aplicación que se instala
+    en el teléfono.
+  </p>
+
+  <p>
+    Nada de esto necesita internet salvo en tres momentos: cuando buscás
+    novedades, cuando traducís con DeepL o con Claude y cuando publicás la copia
+    para el celular. El resto —leer, buscar, filtrar, traducir con Argos, traducir
+    los títulos, armar el PDF— funciona con el cable desenchufado.
+  </p>
+
+  <h3>Qué tenés que saber antes de empezar</h3>
+  <ul class="sin">
+    <li>Es para Windows. El programa anda en cualquier sistema, pero los
+      archivos <code>.bat</code> y las alertas automáticas son de Windows.</li>
+    <li>Necesita Python 3.10 o más nuevo. Si no lo tenés,
+      <code>INSTALAR.bat</code> se ofrece a instalarlo.</li>
+    <li>No instala ninguna biblioteca de terceros. Cero dependencias: todo lo
+      hace la biblioteca estándar de Python y la app web está escrita sin
+      frameworks.</li>
+    <li>No manda datos tuyos a ninguna parte. Lo único que sale de tu máquina son
+      los pedidos a kremlin.ru, el texto que le mandás al traductor que elegiste,
+      el aviso a Telegram si lo configurás y la copia para el celular si decidís
+      publicarla.</li>
+  </ul>
+</section>
+
+<!-- ===================================================== ÍNDICE -->
+<section class="indice" id="indice">
+  <h2 style="font-size:21pt;border-top:2.6mm solid #0E0E0E;padding-top:3.5mm">Índice</h2>
+  <ol>
+    <li><a href="#empezar"><span class="n">1</span><span class="t">Cómo empezar</span><span class="d">De descomprimir la carpeta a tener el archivo bajado</span></a></li>
+    <li><a href="#entrada"><span class="n">2</span><span class="t">La entrada</span><span class="d">Los tres segundos del principio, por qué es muda y cómo apagarla</span></a></li>
+    <li><a href="#traductor"><span class="n">3</span><span class="t">Elegir los traductores</span><span class="d">Argos, DeepL y Claude: para qué sirve cada uno</span></a></li>
+    <li><a href="#denoche"><span class="n">4</span><span class="t">Traducir todo el archivo</span><span class="d">Las noches que lleva y cómo se deja corriendo</span></a></li>
+    <li><a href="#buscar"><span class="n">5</span><span class="t">Buscar</span><span class="d">Frase exacta, exclusiones, orden y filtros</span></a></li>
+    <li><a href="#leer"><span class="n">6</span><span class="t">Leer, traducir y rehacer</span><span class="d">La pantalla de lectura</span></a></li>
+    <li><a href="#pdf"><span class="n">7</span><span class="t">Hacer el PDF y compartirlo</span><span class="d">Qué pasa cuando el navegador no deja mandar el archivo</span></a></li>
+    <li><a href="#celular"><span class="n">8</span><span class="t">Llevarlo al celular</span><span class="d">Publicar en GitHub Pages e instalar la app</span></a></li>
+    <li><a href="#alertas"><span class="n">9</span><span class="t">Las alertas</span><span class="d">La tarea de Windows y el aviso por Telegram</span></a></li>
+    <li><a href="#temas"><span class="n">10</span><span class="t">Los 18 temas</span><span class="d">Qué entra en cada uno</span></a></li>
+    <li><a href="#afuera"><span class="n">11</span><span class="t">Traducciones hechas afuera</span><span class="d">Los comandos <i>pedido</i> e <i>importar</i></span></a></li>
+    <li><a href="#comandos"><span class="n">12</span><span class="t">Todos los comandos</span><span class="d">La línea de comandos y los botones</span></a></li>
+    <li><a href="#problemas"><span class="n">13</span><span class="t">Si algo no anda</span><span class="d">Síntoma y qué hacer</span></a></li>
+    <li><a href="#carpetas"><span class="n">14</span><span class="t">Dónde está cada cosa</span><span class="d">Carpeta por carpeta</span></a></li>
+    <li><a href="#registro"><span class="n">15</span><span class="t">Ver qué pasó por dentro</span><span class="d">El registro, las corridas automáticas y los dos informes de texto</span></a></li>
+  </ol>
+
+  <figure>
+    <svg viewBox="0 0 680 500" xmlns="http://www.w3.org/2000/svg">
+      <g font-family="'Oswald VB','Arial Narrow',Impact,sans-serif" font-size="11" fill="#6A665E">
+        <text x="1" y="12">EL RECORRIDO DE UN DISCURSO</text>
+      </g>
+
+      <g fill="none" stroke="#0E0E0E" stroke-width="1.6">
+        <rect x="1" y="26" width="205" height="106"/>
+        <rect x="237" y="26" width="205" height="106"/>
+        <rect x="473" y="26" width="205" height="106"/>
+        <rect x="1" y="196" width="205" height="106"/>
+        <rect x="237" y="196" width="205" height="106"/>
+        <rect x="473" y="196" width="205" height="106"/>
+        <rect x="119" y="366" width="205" height="106"/>
+        <rect x="355" y="366" width="205" height="106" stroke-width="3.2"/>
+      </g>
+      <g fill="#D52B1E">
+        <rect x="1" y="18" width="205" height="8"/>
+        <rect x="237" y="18" width="205" height="8"/>
+        <rect x="473" y="18" width="205" height="8"/>
+        <rect x="1" y="188" width="205" height="8"/>
+        <rect x="237" y="188" width="205" height="8"/>
+        <rect x="473" y="188" width="205" height="8"/>
+        <rect x="119" y="358" width="205" height="8"/>
+        <rect x="355" y="358" width="205" height="8"/>
+      </g>
+
+      <g stroke="#0E0E0E" stroke-width="2.4" fill="none">
+        <path d="M206 79 h20"/><path d="M442 79 h20"/>
+        <path d="M206 249 h20"/><path d="M442 249 h20"/>
+        <path d="M324 419 h20"/>
+        <path d="M575 132 v26 H103 v26"/>
+        <path d="M575 302 v26 H221 v26"/>
+      </g>
+      <g fill="#0E0E0E">
+        <path d="M226 79 l-9 -5 v10 z"/><path d="M462 79 l-9 -5 v10 z"/>
+        <path d="M226 249 l-9 -5 v10 z"/><path d="M462 249 l-9 -5 v10 z"/>
+        <path d="M344 419 l-9 -5 v10 z"/>
+        <path d="M103 184 l-5 -9 h10 z"/>
+        <path d="M221 354 l-5 -9 h10 z"/>
+      </g>
+
+      <g font-family="'Oswald VB','Arial Narrow',Impact,sans-serif" font-size="14" font-weight="700" fill="#0E0E0E">
+        <text x="12" y="52">1 · EL FEED DEL KREMLIN</text>
+        <text x="248" y="52">2 · LECTURA DEL TEXTO</text>
+        <text x="484" y="52">3 · CLASIFICACIÓN</text>
+        <text x="12" y="222">4 · EL ARCHIVO</text>
+        <text x="248" y="222">5 · TRADUCCIÓN</text>
+        <text x="484" y="222">6 · AL CITARLO</text>
+        <text x="130" y="392">7 · PANTALLA Y PDF</text>
+        <text x="366" y="392">8 · EL CELULAR</text>
+      </g>
+      <g font-family="Georgia,serif" font-size="12" fill="#0E0E0E">
+        <text x="12" y="74">555 páginas de feed Atom,</text>
+        <text x="12" y="92">20 transcripciones por página,</text>
+        <text x="12" y="110">con el texto completo ya</text>
+        <text x="12" y="128">adentro.</text>
+
+        <text x="248" y="74">Separa los párrafos, saca el</text>
+        <text x="248" y="92">rótulo del orador, marca las</text>
+        <text x="248" y="110">preguntas de los periodistas</text>
+        <text x="248" y="128">y los cortes del original.</text>
+
+        <text x="484" y="74">Un léxico de 1.844 términos</text>
+        <text x="484" y="92">con peso propio reparte cada</text>
+        <text x="484" y="110">discurso en hasta 4 temas de</text>
+        <text x="484" y="128">los 18 disponibles.</text>
+
+        <text x="12" y="244">Las 9.124 de Putin presidente</text>
+        <text x="12" y="262">van a datos/verbostroika.db</text>
+        <text x="12" y="280">con el índice. Una vez bajado,</text>
+        <text x="12" y="298">no se vuelve a pedir.</text>
+
+        <text x="248" y="244">Los títulos, por reglas, al</text>
+        <text x="248" y="262">instante. El discurso entero,</text>
+        <text x="248" y="280">de noche con Argos: son unas</text>
+        <text x="248" y="298">52 horas.</text>
+
+        <text x="484" y="244">El botón «Rehacer mejor»</text>
+        <text x="484" y="262">traduce de nuevo ese discurso</text>
+        <text x="484" y="280">con DeepL o Claude, que son</text>
+        <text x="484" y="298">mejores para publicar.</text>
+
+        <text x="130" y="414">La app local muestra el</text>
+        <text x="130" y="432">discurso con los oradores. El</text>
+        <text x="130" y="450">PDF se arma en el navegador</text>
+        <text x="130" y="468">y se comparte o se guarda.</text>
+
+        <text x="366" y="414">Una copia estática a GitHub</text>
+        <text x="366" y="432">Pages, que se instala en el</text>
+        <text x="366" y="450">teléfono y funciona sin la</text>
+        <text x="366" y="468">computadora prendida.</text>
+      </g>
+    </svg>
+    <figcaption>
+      <b>El recorrido de un discurso.</b> Los pasos 1 a 4 se hacen una sola vez,
+      cuando bajás el archivo, y después solo para los discursos nuevos. El 5 es
+      una tanda de noches. El 6, el 7 y el 8 se hacen cuando vos los pedís.
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===================================================== 1. EMPEZAR -->
+<section class="seccion" id="empezar">
+  <h2><span class="n">1</span>Cómo empezar</h2>
+
+  <p class="entrada">
+    De la carpeta comprimida a tener el archivo completo en tu computadora hay
+    ocho pasos. La primera vez lleva alrededor de una hora, casi toda de espera.
+  </p>
+
+  <ol class="pasos">
+    <li>
+      <b>Descomprimí la carpeta.</b>
+      Hacé clic derecho sobre el archivo <code>verbostroika.zip</code> y elegí
+      <b>Extraer todo…</b>. Windows te propone una carpeta; aceptala o elegí otra.
+      Importante: sacala de la carpeta <i>Descargas</i> y ponela en un lugar
+      estable, por ejemplo <code>C:\VERBOSTROIKA</code> o en <i>Documentos</i>.
+      Ahí van a quedar los discursos, así que tiene que ser un lugar que no vayas
+      a vaciar.
+    </li>
+    <li>
+      <b>Abrí la carpeta y mirá qué hay.</b>
+      Vas a ver catorce archivos con nombre en mayúsculas y extensión
+      <code>.bat</code> —son los botones del programa— más las carpetas del
+      programa (<code>verbostroika</code>, <code>web</code>,
+      <code>pruebas</code>, <code>herramientas</code>,
+      <code>documentacion</code>) y unos archivos de texto con la licencia y los
+      avisos legales. De los catorce
+      <code>.bat</code>, el que te importa ahora es <code>INSTALAR.bat</code>.
+    </li>
+    <li>
+      <b>Ejecutá <code>INSTALAR.bat</code> con doble clic.</b>
+      Se abre una ventana negra de consola con el título del programa y una lista
+      de las tres cosas que va a hacer. Abajo dice <i>Presione una tecla para
+      continuar</i>: apretá cualquier tecla.
+      <div class="nota" style="margin-top:3mm">
+        <span class="rotulo">Si aparece "Windows protegió su PC"</span>
+        <p>
+          Es una pantalla azul que dice que Windows impidió el inicio de una
+          aplicación no reconocida. Pasa con cualquier archivo <code>.bat</code>
+          que vino de internet y no significa que haya algo mal. Hacé clic en
+          <b>Más información</b> —el texto chico que está debajo del mensaje— y
+          abajo va a aparecer un botón nuevo: <b>Ejecutar de todas formas</b>.
+          Hacé clic ahí y sigue normal.
+        </p>
+        <p>
+          Si querés que no vuelva a preguntar nunca más: clic derecho sobre el
+          <code>.bat</code> → <b>Propiedades</b> → abajo, donde dice
+          <i>Seguridad</i>, marcá la casilla <b>Desbloquear</b> → <b>Aceptar</b>.
+          Hacelo con todos los archivos <code>.bat</code> y listo.
+        </p>
+      </div>
+    </li>
+    <li>
+      <b>Esperá a que encuentre Python.</b>
+      En la consola va a aparecer <i>[1/3] Buscando Python…</i> y, si lo tenés, la
+      versión que encontró. Si no lo tenés, el programa te avisa que lo va a
+      instalar con <i>winget</i> (el instalador que viene con Windows) y lo hace
+      solo; cuando termina te pide que <b>cierres la ventana y vuelvas a ejecutar
+      <code>INSTALAR.bat</code></b>, porque Windows necesita eso para reconocer el
+      Python nuevo. Hacelo: cerrá la ventana y doble clic otra vez.
+      Si tampoco tenés <i>winget</i>, la consola te da la dirección de
+      <code>python.org</code> y una instrucción clave: cuando corras el
+      instalador de Python, <b>marcá la casilla «Add python.exe to PATH»</b>
+      antes de apretar <i>Install</i>. Sin esa casilla, el programa no lo
+      encuentra.
+    </li>
+    <li>
+      <b>Dejá que prepare la carpeta de datos.</b>
+      Aparece <i>[2/3] Preparando la carpeta de datos…</i> y después
+      <i>Listo</i>. Tarda un segundo: crea la carpeta <code>datos</code> y la
+      base vacía adentro.
+    </li>
+    <li>
+      <b>La app se abre en el navegador.</b>
+      Antes de abrir nada, la primera vez el programa <b>descomprime el
+      archivo</b>. En la ventana negra vas a leer <i>Descomprimiendo el archivo
+      por primera vez. Tarda un minuto…</i> y después <i>Listo</i>. Pasa
+      una sola vez: el archivo se entrega comprimido para que el traspaso sea
+      liviano y, una vez descomprimido, ocupa 233 MB y el <code>.gz</code> se
+      borra solo.
+    </li>
+    <li>
+      <b>Se abre la app, con el archivo completo adentro.</b>
+      En <i>[3/3]</i> el programa abre solo tu navegador en la dirección
+      <code>http://127.0.0.1:7717/</code>. Lo primero que vas a ver es la entrada:
+      el sello rojo sobre fondo negro con el nombre en cirílico y en latino. Dura
+      seis segundos y se saltea con un clic (la sección siguiente explica cómo
+      apagarla). Después aparece la pantalla principal, con el panel rojo a la
+      izquierda y la lista de discursos, <b>con los títulos en español</b>. En el
+      panel izquierdo, el bloque <b>El plan</b> muestra las dos barras: la de
+      archivo bajado, llena, y la de traducido al español, que es la que vas a ir
+      llenando de noche.
+      <br>
+      <b>No cierres la ventana negra de consola</b>: esa ventana es el programa.
+      Si la cerrás, la app se queda sin datos.
+      <br>
+      Si alguna vez arrancás con el archivo vacío —otra computadora, otra
+      copia—, en el centro aparece un cartel que lo dice y dos botones:
+      <b>Bajar el archivo</b>, que trae las 9.124 transcripciones en veinte o
+      cuarenta minutos según tu conexión, y <b>Bajar solo lo último</b>, que
+      trae las diez páginas más recientes para probar. Se puede cortar y
+      retomar: el programa se acuerda por qué página iba.
+    </li>
+    <li>
+      <b>Listo. De ahora en más se abre con <code>VERBOSTROIKA.bat</code>.</b>
+      <code>INSTALAR.bat</code> era para la primera vez. Para el uso de todos los
+      días, doble clic en <code>VERBOSTROIKA.bat</code>: abre la consola y el
+      navegador en un segundo. Hacete un acceso directo en el escritorio (clic
+      derecho sobre el <code>.bat</code> → <b>Mostrar más opciones</b> →
+      <b>Enviar a</b> → <b>Escritorio (crear acceso directo)</b>).
+    </li>
+  </ol>
+
+  <div class="nota">
+    <span class="rotulo">Lo que sigue, en orden</span>
+    <p>
+      Con el archivo ya cargado, el camino natural es: elegir los traductores
+      (sección 3), dejarlo traduciendo de noche —el discurso completo, del más
+      nuevo al más viejo (sección 4)— y recién después activar las alertas
+      (sección 9) y
+      publicar la copia para el celular (sección 8), que conviene hacer cuando el
+      archivo ya está traducido. Los títulos no hay que traducirlos: ya están.
+    </p>
+  </div>
+</section>
+
+<!-- ===================================================== 2. ENTRADA -->
+<section class="seccion" id="entrada">
+  <h2><span class="n">2</span>La entrada</h2>
+
+  <p class="entrada">
+    Cada vez que abrís la app, antes de la pantalla principal hay cuatro
+    segundos de entrada: el sello —una matrioska con otra adentro, con
+    ВЕРБОСТРОЙКА en el anillo— y el nombre en cirílico y en latino, sobre el
+    azul profundo de la paleta. La matrioska dice lo que es el programa: un
+    archivo que contiene archivos. <b>Es muda</b>: no suena nada.
+  </p>
+
+  <h3>Cómo salir antes</h3>
+  <p>
+    Un clic en cualquier parte, o cualquier tecla. No hace falta esperar los tres
+    segundos ni buscar un botón de saltar: tocás y entrás. Cuando la entrada se
+    va, el cursor queda puesto en el buscador, así que podés empezar a escribir
+    directamente.
+  </p>
+
+  <h3>Por qué no suena nada</h3>
+  <p>
+    La entrada es muda a propósito. Antes tocaba los primeros compases de
+    La Internacional, sintetizados en el momento. Se sacó todo: la música y
+    también el botón para prenderla. Dos razones, y las dos valen. Un programa
+    que arranca haciendo ruido es un problema en una oficina, y no hay forma de
+    que la app sepa si el volumen está alto o si hay alguien al lado. Y esa
+    melodía es un símbolo político que no tiene nada que ver con lo que el
+    programa guarda, que son discursos del presidente ruso actual.
+  </p>
+
+  <h3>Apagarla del todo</h3>
+  <p>
+    En la app, arriba a la derecha, <b>Ajustes</b>. Abajo del todo hay un bloque
+    que dice <b>La entrada</b> con un interruptor: <b>Mostrar la entrada al
+    abrir</b>. Apagalo y la app arranca directo en la lista de discursos.
+    Después, <b>Guardar los ajustes</b>.
+  </p>
+
+  <div class="nota">
+    <span class="rotulo">Si tenés activado «reducir movimiento» en Windows</span>
+    <p>
+      La entrada se acorta a poco más de un segundo. Es a propósito:
+      la app respeta esa preferencia del sistema sin que tengas que configurar
+      nada.
+    </p>
+  </div>
+</section>
+
+<!-- ===================================================== 3. TRADUCTOR -->
+<section class="seccion" id="traductor">
+  <h2><span class="n">3</span>Elegir los traductores</h2>
+
+  <p class="entrada">
+    El programa no trae traductor propio: usa el que vos elijas. Son tres
+    motores, y no se trata de elegir el mejor sino de usar cada uno para lo que
+    sirve. Tampoco se elige uno solo: se eligen dos, uno para cada trabajo.
+    <b>Argos traduce el fondo de archivo, gratis y de noche, para que las nueve
+    mil transcripciones sean buscables en español; DeepL traduce los discursos
+    que entran de ahora en adelante y rehace el que vas a citar.</b> Así vienen
+    puestos de fábrica, y es la combinación que conviene dejar como está.
+  </p>
+
+  <h3>Los dos traductores, uno por trabajo</h3>
+
+  <table>
+    <tr><th>Qué traduce</th><th>Cuál viene puesto</th><th>Por qué ese</th></tr>
+    <tr>
+      <td><b>El fondo de archivo</b><br><span style="color:#6A665E">(los 9.124
+        discursos que ya están bajados)</span></td>
+      <td><b>Argos</b>, que traduce en tu propia computadora, sin internet, sin
+        límite y sin costo.</td>
+      <td>Son <b>79.377.360 caracteres</b>. Es el único motor que puede con eso:
+        DeepL gratis da 500.000 caracteres por mes, así que el archivo entero le
+        llevaría más de trece años.</td>
+    </tr>
+    <tr>
+      <td><b>Los discursos nuevos</b><br><span style="color:#6A665E">(los que
+        entran de ahora en adelante, y el botón «Rehacer mejor»)</span></td>
+      <td><b>DeepL</b>, que traduce bastante mejor.</td>
+      <td>Son pocos discursos por día: entran holgados en los 500.000 caracteres
+        gratis por mes. Y son justamente los que vas a leer y citar el día que
+        aparecen.</td>
+    </tr>
+  </table>
+
+  <p>
+    Si el traductor de los nuevos no está configurado —porque todavía no
+    cargaste la clave—, los discursos nuevos se traducen igual, con el del
+    archivo: mejor una traducción tosca que dejarlos en inglés.
+  </p>
+
+  <h3>Las tres opciones</h3>
+
+  <table>
+    <tr><th>Motor</th><th>Qué cuesta</th><th>Cómo traduce</th><th>El límite real</th></tr>
+    <tr>
+      <td><b>Argos</b><br><span style="color:#6A665E">(sin internet)</span></td>
+      <td>Gratis y sin límite de cantidad.</td>
+      <td>Tosca pero entendible. Sirve para leer, buscar y decidir; no para
+        publicar sin revisar.</td>
+      <td>Ocupa alrededor de 2 GB en el disco, hay que instalarlo una vez y es
+        lento: traduce con el procesador de tu máquina. A cambio, el texto no
+        sale nunca de tu computadora.</td>
+    </tr>
+    <tr>
+      <td><b>DeepL</b></td>
+      <td>Gratis hasta 500.000 caracteres por mes.</td>
+      <td>Muy buena para texto corrido. Es traducción automática: no distingue
+        tonos ni sarcasmo, y a veces aplana una frase filosa.</td>
+      <td>Los 500.000 caracteres. Un discurso promedio son unos diez mil
+        caracteres, así que da para <b>unos 50 discursos por mes</b>. Cuando se
+        agotan, el programa te lo dice y te ofrece esperar o cambiar de motor; el
+        contador se repone solo.</td>
+    </tr>
+    <tr>
+      <td><b>Claude</b><br><span style="color:#6A665E">(API de Anthropic)</span></td>
+      <td>Se paga por uso. No hay plan gratuito.</td>
+      <td>La mejor de las tres para discurso político: mantiene el registro del
+        orador, la ironía y la dureza, y respeta el glosario que el programa le
+        pasa como instrucción.</td>
+      <td>Que pagás cada discurso. Para el archivo entero no es una opción
+        razonable; para el discurso que vas a citar, es la mejor.</td>
+    </tr>
+  </table>
+
+  <p>
+    Hay una cuarta posibilidad, que es la que viene de fábrica:
+    <b>sin traductor</b>. Con eso la app funciona igual pero muestra los
+    discursos en inglés, tal como los publica el Kremlin.
+  </p>
+
+  <h3>Qué tan tosco es Argos, con ejemplos</h3>
+  <p>
+    Conviene saberlo antes de confiar en una frase. En las pruebas que hicimos,
+    Argos tradujo <i>statehood</i> como «estadidad» —que en español rioplatense no
+    significa nada— y <i>shaky foundation</i> como «base muy sombría», cuando lo
+    que dice el original es que la base es endeble, no sombría. Son errores de
+    ese tipo: casi nunca te hacen entender lo contrario, pero arruinan cualquier
+    cita textual.
+  </p>
+  <p>
+    Por eso el flujo correcto es el de dos pasos. Primero Argos, para que las
+    nueve mil transcripciones estén en español y la búsqueda funcione en tu
+    idioma. Después, cuando encontraste el discurso que te interesa y lo vas a
+    citar, el botón <b>Rehacer mejor</b> de la pantalla de lectura lo vuelve a
+    traducir con el motor de los nuevos —DeepL o Claude— y reemplaza la versión
+    tosca. Son dos clics y cuesta una fracción de la cuota mensual.
+  </p>
+
+  <div class="nota">
+    <span class="rotulo">La regla, en una línea</span>
+    <p>
+      Argos es para encontrar. DeepL y Claude son para publicar. Nunca cites
+      una traducción de Argos sin rehacerla; la app te lo recuerda, en negrita,
+      al pie de todo discurso traducido con ese motor.
+    </p>
+  </div>
+
+  <h3>Instalar Argos</h3>
+  <p>
+    Doble clic en <code>INSTALAR_TRADUCTOR_SIN_INTERNET.bat</code>. Te avisa que
+    ocupa alrededor de 2 GB y que tarda un rato, y espera que aprietes una tecla.
+    Después baja el paquete inglés→español y, cuando termina, deja elegido Argos
+    como traductor del archivo. Esto se hace una sola vez y necesita internet
+    solo durante la
+    instalación: después traduce para siempre sin conexión.
+  </p>
+
+  <h3>El cartel que te lo recuerda</h3>
+  <p>
+    Mientras no haya una clave cargada, arriba de la lista aparece un cartel que
+    dice que los discursos nuevos pueden entrar mejor traducidos, y explica por
+    qué: hoy los traduce Argos, que trabaja en tu computadora y trastabilla con
+    los títulos y los nombres propios, mientras DeepL regala 500.000 caracteres
+    por mes, de sobra para los pocos que entran por día. Es una cuenta gratuita,
+    se hace una sola vez y después el programa traduce solo.
+  </p>
+  <p>
+    Tiene tres botones. <b>Crear la cuenta gratis</b> abre la página de DeepL en
+    otra pestaña. <b>Ya la tengo: pegar la clave</b> te lleva derecho a Ajustes,
+    al campo de la clave. <b>Más tarde</b> lo calla hasta la próxima vez que
+    abras el programa. Y cuando la clave queda cargada, el cartel no vuelve a
+    aparecer nunca: está arriba de todo, y no escondido en Ajustes, justamente
+    porque es un trámite de una sola vez que mejora todo lo que entre de ahí en
+    adelante.
+  </p>
+
+  <h3>Sacar la clave gratuita de DeepL, paso a paso</h3>
+
+  <ol class="pasos">
+    <li>
+      <b>Entrá a <code>deepl.com/pro-api</code>.</b>
+      Es la página de la API, no la del traductor común. Buscá el plan que dice
+      <b>DeepL API Free</b> —gratis, 500.000 caracteres por mes— y hacé clic en
+      el botón para registrarte en ese plan.
+    </li>
+    <li>
+      <b>Registrate.</b>
+      Pide nombre, correo y contraseña. También te va a pedir una tarjeta: es
+      para verificar que sos una persona, no para cobrarte; el plan Free no
+      cobra. Si eso te molesta, quedate con Argos, que no pide nada.
+    </li>
+    <li>
+      <b>Entrá a tu cuenta y buscá la clave.</b>
+      Una vez adentro, en la configuración de la cuenta hay una sección de claves
+      de la API (<i>API keys</i> o <i>claves de autenticación</i>). Ahí figura una
+      cadena larga de letras, números y guiones. Copiala completa con el botón de
+      copiar.
+    </li>
+    <li>
+      <b>Fijate que termine en <code>:fx</code>.</b>
+      Las claves del plan gratuito terminan con esos tres caracteres: dos puntos,
+      efe, equis. El programa los usa para saber a qué servidor de DeepL
+      hablarle: con <code>:fx</code> va al del plan gratuito, sin <code>:fx</code>
+      al del plan pago. Si se te corta el final, la traducción falla con un error
+      de clave rechazada.
+    </li>
+    <li>
+      <b>Pegala en Ajustes.</b>
+      En la app, arriba a la derecha, <b>Ajustes</b>. En el desplegable
+      <b>Traductor de los discursos nuevos</b> elegí DeepL —el de arriba,
+      <b>Traductor del archivo</b>, dejalo en Argos—. En el campo <b>Clave del
+      traductor</b> pegá la clave (se muestra con puntitos, como una
+      contraseña). Hacé clic en <b>Guardar los ajustes</b>. Si todo está bien,
+      aparece un cartel que dice <i>Guardado. El traductor quedó listo</i>.
+    </li>
+  </ol>
+
+  <h3>Los dos desplegables de Ajustes</h3>
+  <p>
+    En <b>Ajustes</b> hay dos selectores, uno para cada trabajo.
+    <b>Traductor del archivo</b> es el que traduce los discursos viejos:
+    ahí va Argos, y es lo que usa <code>TRADUCIR_DE_NOCHE.bat</code>.
+    <b>Traductor de los discursos nuevos</b> es el que traduce lo que entra de
+    ahora en adelante y el que usa el botón <b>Rehacer mejor</b>: ahí va DeepL.
+    La clave que pegás abajo sirve para el que la necesite, así que no hay que
+    cargarla dos veces.
+  </p>
+
+  <p>Lo mismo se puede hacer desde la consola, sin abrir la app:</p>
+<pre>py -3 -m verbostroika configurar --motor argos
+py -3 -m verbostroika configurar --motor-nuevos deepl --clave TU_CLAVE_ACA:fx</pre>
+
+  <h3>Dónde queda la clave</h3>
+  <p>
+    En <code>datos\configuracion.json</code>, en tu computadora, en texto plano.
+    Si compartís o respaldás esa carpeta, acordate de que la clave está ahí. Si
+    preferís que no quede escrita en el disco, el programa también lee las
+    variables de entorno <code>DEEPL_API_KEY</code> y
+    <code>ANTHROPIC_API_KEY</code>, y esas le ganan al archivo.
+  </p>
+</section>
+
+<!-- ===================================================== 4. DE NOCHE -->
+<section class="seccion" id="denoche">
+  <h2><span class="n">4</span>Traducir todo el archivo</h2>
+
+  <p class="entrada">
+    Los títulos ya están en español; lo que falta es el texto de los discursos.
+    Esta es la tarea más larga del programa y la que más conviene hacer: con los textos
+    completos traducidos, la búsqueda deja de ser en inglés y encontrás
+    escribiendo como pensás. Se hace con Argos, es gratis, y son unas cuantas
+    noches.
+  </p>
+
+  <h3>El discurso completo, del más nuevo al más viejo</h3>
+  <p>
+    Lo que se traduce es el <b>discurso completo</b>, uno por uno, empezando por
+    los más recientes y bajando hacia 1999. No hay pasadas parciales ni un orden
+    que elegir: cada discurso que el programa toca queda entero en español,
+    título, copete y cuerpo.
+  </p>
+  <p>
+    Es el trabajo largo: <b>79.377.360 caracteres</b>. Argos hizo <b>424
+    caracteres por segundo</b> en la máquina de escritorio donde se midió, así
+    que son unas <b>52 horas</b>: <b>seis noches</b> de nueve horas. No hay forma
+    de saberlo con precisión hasta que lo largues, porque depende de tu máquina:
+    el programa te muestra el ritmo real y recalcula cuánto falta mientras
+    trabaja.
+  </p>
+  <p>
+    Eso es exactamente lo que hace <code>TRADUCIR_DE_NOCHE.bat</code>: no hay
+    que elegir nada ni correr dos cosas distintas. Y se puede cortar con
+    <code>Ctrl+C</code> en cualquier momento sin perder lo hecho. Los discursos
+    que entran de ahora en adelante no pasan por acá: van por DeepL, apenas
+    aparecen.
+  </p>
+
+  <h3>Cómo se larga</h3>
+  <ol class="pasos">
+    <li>
+      <b>Asegurate de tener Argos instalado y elegido.</b>
+      Si no lo hiciste, doble clic en
+      <code>INSTALAR_TRADUCTOR_SIN_INTERNET.bat</code>, que lo instala y lo deja
+      elegido. En <b>Ajustes</b>, el desplegable <b>Traductor del archivo</b>
+      tiene que decir Argos.
+    </li>
+    <li>
+      <b>Doble clic en <code>TRADUCIR_DE_NOCHE.bat</code>.</b>
+      Te explica qué va a hacer y espera una tecla. Después arranca por el
+      discurso más nuevo que falte y va bajando, y muestra una línea que se
+      actualiza sola: cuántos discursos lleva, cuántas palabras, a qué ritmo va,
+      cuántas horas faltan y el título del que está traduciendo en ese momento.
+    </li>
+    <li>
+      <b>Dejá la computadora prendida y andate a dormir.</b>
+      Para que no quede corriendo todo el día siguiente, el programa <b>corta
+      solo a las nueve horas</b>. Si querés otro límite, arrastrá el número:
+      abrí una consola y escribí <code>TRADUCIR_DE_NOCHE.bat 5</code> para que
+      corte a las cinco.
+    </li>
+    <li>
+      <b>A la mañana, mirá el resumen y repetí a la noche siguiente.</b>
+      Al terminar la tanda te dice cuántos tradujo, cuántas palabras, en cuántos
+      minutos, cuántos quedan pendientes y por qué cortó. Volvés a hacer doble
+      clic la noche siguiente y sigue exactamente donde quedó: con seis noches de
+      nueve horas, el archivo entero queda en español. En el panel
+      izquierdo de la app, la barra <b>Traducido al español</b> de <i>El plan</i>
+      te muestra cuánto llevás.
+    </li>
+  </ol>
+
+  <p>
+    Si preferís la consola, es un solo comando, el mismo que corre el
+    <code>.bat</code>, y acepta dos límites útiles:
+  </p>
+<pre>py -3 -m verbostroika traducir --todo --horas 9
+py -3 -m verbostroika traducir --todo --desde-anio 2012</pre>
+  <p>
+    Con <code>--desde-anio</code> traduce solo de ese año en adelante, que es una
+    buena manera de tener primero lo que más vas a usar. Se puede cortar en
+    cualquier momento con <code>Ctrl+C</code>: cada discurso se guarda apenas
+    termina, así que no se pierde nada.
+  </p>
+
+  <div class="nota">
+    <span class="rotulo">El atajo de los resúmenes, si no querés esperar</span>
+    <p>
+      Hay un comando opcional que traduce solo los resúmenes de arranque —el
+      copete que se ve en la lista y en los resultados de la búsqueda—: son
+      3.609.870 caracteres en todo el archivo y llevan <b>menos de dos horas</b>.
+      Sirve para una cosa puntual: dejar el archivo entero navegable y buscable
+      en español la misma tarde, sin esperar las 52 horas. Los cuerpos siguen en
+      inglés hasta que se traduzcan o hasta que abras uno. No se ejecuta solo y
+      no es el camino recomendado; el camino es el discurso completo. Si lo
+      querés igual, el comando es
+      <code>py -3 -m verbostroika copetes</code>.
+    </p>
+  </div>
+
+  <div class="nota">
+    <span class="rotulo">Si una noche corta antes de tiempo</span>
+    <p>
+      Puede terminar diciendo <i>demasiados errores seguidos</i>. Eso significa
+      que hubo cinco discursos que el traductor no pudo traducir —suelen ser los
+      enormes—. Esos cinco quedan marcados y el programa no los vuelve a
+      intentar, así que la noche siguiente sigue con los demás sin volver a
+      chocar con ellos. El resumen te muestra cuáles fueron.
+    </p>
+  </div>
+
+  <h3>Los títulos ya están en español, y no los tradujo Argos</h3>
+  <p>
+    Los títulos del archivo están todos traducidos. No los hizo Argos ni ningún
+    traductor automático: los hizo un módulo propio del programa que traduce
+    <b>por reglas</b>. La razón es concreta y vale la pena entenderla, porque
+    explica por qué los títulos se leen tan bien y los cuerpos no tanto.
+  </p>
+  <p>
+    Los títulos de kremlin.ru son formulaicos: casi todos empiezan con una de un
+    puñado de construcciones fijas («Meeting with President of…», «Press
+    statements following…», «Greetings on…») y siguen con cargos, instituciones,
+    países y efemérides. Un traductor automático general los arruina justamente
+    porque no reconoce la fórmula y le falta contexto: a <i>Press conference
+    following visit to China</i> le salía «conferencia de prensa <b>previa</b>
+    visita a China» —al revés, porque <i>following</i> es «tras» y no
+    «previa»— y a <i>Russian-Chinese talks</i>, «ruso-chino habla».
+  </p>
+  <p>
+    El módulo de reglas, en cambio, reconoce primero la construcción inicial, de
+    la más larga a la más corta; después traduce el resto con una tabla de
+    frases; y al final aplica las reglas del español que hacen falta para que no
+    quede un engendro: artículo antes de los cargos, contracciones «del» y «al»,
+    adjetivos después del sustantivo y concordando, gentilicios compuestos
+    («ruso-chinas») y mayúsculas al estilo español. Son <b>241 construcciones</b>
+    y <b>2.365 entradas de vocabulario</b> repartidas en nueve tablas. Lo que no
+    reconoce lo deja en inglés y baja la confianza, porque es mejor dejar un
+    nombre propio en inglés que inventarle una traducción.
+  </p>
+  <p>
+    El resultado, medido sobre los 8.413 títulos distintos del archivo:
+    <b>confianza promedio 0,982</b>, el <b>99,1%</b> por encima de 0,8 y el
+    <b>84,9%</b> en 1,0 —el máximo—, ninguno en cero. Y es instantáneo: traducir
+    los nueve mil y pico de títulos lleva menos de dos segundos, sin internet,
+    sin modelos y
+    sin gastar un centavo de ninguna cuota.
+  </p>
+  <p>
+    No tenés que hacer nada: ya están hechos. Si alguna vez hiciera falta
+    rehacerlos —porque se amplió el vocabulario o porque entraron discursos
+    nuevos—, el comando es este, y el agregado <code>--solo-reglas</code> le
+    prohíbe recurrir al traductor automático para los dudosos:
+  </p>
+<pre>py -3 -m verbostroika titulos --todos --solo-reglas</pre>
+  <p>
+    Sin <code>--solo-reglas</code>, los títulos que las reglas resuelven con
+    confianza menor a 0,75 se le mandan al motor que tengas puesto; si no hay
+    ninguno, se queda con lo que dieron las reglas.
+  </p>
+
+  <h3>Rehacer los títulos viejos con las reglas nuevas</h3>
+  <p>
+    El comando de arriba traduce los títulos que <b>falten</b>. Cuando las
+    reglas mejoran, los que ya estaban guardados quedan con la traducción
+    vieja, y para esos está <code>ARREGLAR_TITULOS.bat</code>. Hace tres cosas,
+    en este orden:
+  </p>
+  <ol class="pasos">
+    <li>
+      <b>Una pasada de prueba.</b>
+      Te muestra cuántos títulos cambiarían y cómo quedarían, sin tocar nada.
+    </li>
+    <li>
+      <b>Te pregunta.</b>
+      En la consola aparece <i>Lo hacemos? Escribi SI y apreta Enter</i>. Si
+      escribís cualquier otra cosa, no se cambia nada.
+    </li>
+    <li>
+      <b>Recién entonces los rehace.</b>
+      Con la versión <b>1.2</b> de las reglas de títulos, que es la que trae el
+      programa. En la computadora de Mauro rehizo <b>394</b> títulos.
+    </li>
+  </ol>
+  <p>
+    El mismo trabajo desde la consola, por si querés ver primero y decidir
+    después:
+  </p>
+<pre>py -3 -m verbostroika titulos --rehacer --probar
+py -3 -m verbostroika titulos --rehacer</pre>
+  <p>
+    Una advertencia que el propio <code>.bat</code> te da antes de arrancar: no
+    lo corras al mismo tiempo que <code>TRAER_LUGARES_Y_ETIQUETAS.bat</code> ni
+    que <code>ACTUALIZAR_AHORA.bat</code>. Los tres escriben en la misma base y
+    se pisan. Cuando termina, si querés ver los títulos nuevos en el teléfono,
+    hay que volver a publicar la copia.
+  </p>
+
+  <div class="nota">
+    <span class="rotulo">Qué no hacer</span>
+    <p>
+      No pongas Claude ni DeepL en <b>Traductor del archivo</b> antes de lanzar
+      <code>TRADUCIR_DE_NOCHE.bat</code>. Con DeepL vas a agotar la cuota del mes
+      en la primera media hora, y con Claude vas a pagar el archivo entero. El
+      traductor masivo es Argos; los otros dos van en el otro desplegable, el de
+      los discursos nuevos.
+    </p>
+  </div>
+</section>
+
+<!-- ===================================================== 5. BUSCAR -->
+<section class="seccion" id="buscar">
+  <h2><span class="n">5</span>Buscar</h2>
+
+  <p class="entrada">
+    La búsqueda es lo que hace que el archivo sirva. Está hecha sobre el índice de
+    texto completo de SQLite, así que busca en el título, en el texto en inglés y
+    en la traducción al español al mismo tiempo, y sobre las nueve mil
+    transcripciones responde al instante.
+  </p>
+
+  <h3>Cómo se escribe una búsqueda</h3>
+  <table>
+    <tr><th>Qué escribís</th><th>Qué hace</th></tr>
+    <tr>
+      <td class="cod">Donbass</td>
+      <td>Busca esa palabra y también las que empiezan igual
+        (<i>Donbas</i>, <i>Donbass</i>). No le importan las tildes ni las
+        mayúsculas.</td>
+    </tr>
+    <tr>
+      <td class="cod">"security guarantees"</td>
+      <td>Entre comillas, la <b>frase exacta</b>: esas palabras, en ese orden,
+        pegadas. Es la herramienta más útil que tiene el programa.</td>
+    </tr>
+    <tr>
+      <td class="cod">sanctions -oil</td>
+      <td>El guión adelante de una palabra la <b>excluye</b>: discursos que
+        hablen de sanciones pero no digan «oil».</td>
+    </tr>
+    <tr>
+      <td class="cod">-Ucrania</td>
+      <td>La exclusión también funciona sola: devuelve todo el archivo menos los
+        discursos donde aparece esa palabra.</td>
+    </tr>
+    <tr>
+      <td class="cod">NATO expansion</td>
+      <td>Dos palabras sueltas se buscan juntas: tienen que aparecer las dos en
+        el mismo discurso, no necesariamente una al lado de la otra.</td>
+    </tr>
+    <tr>
+      <td class="cod">"red line" -Ukraine</td>
+      <td>Se pueden combinar: frase exacta más exclusión.</td>
+    </tr>
+  </table>
+
+  <h3>Los filtros del panel rojo</h3>
+  <p>
+    Todo lo del panel izquierdo se suma a lo que escribiste en el buscador, y
+    todo funciona como interruptor: si hacés clic de nuevo en lo que ya está
+    puesto, lo saca.
+  </p>
+  <ul class="sin">
+    <li><b>El plan.</b> Arriba de todo, dos barras: cuánto del archivo está
+      bajado y cuánto traducido al español. No es un filtro, es el estado de la
+      obra.</li>
+    <li><b>El orden no se elige.</b> La lista va siempre del más nuevo al más
+      viejo, y apenas escribís algo en el buscador se reordena sola para
+      poner arriba los discursos donde eso más aparece. Había una persiana
+      con cinco criterios y se sacó: ordenar no es filtrar, así que no tenía
+      por qué vivir entre los filtros, y el único criterio que se usaba de
+      verdad ahora se aplica solo.</li>
+    <li><b>Solo en español.</b> Esconde los que todavía están en inglés. Útil
+      mientras la traducción masiva va por la mitad.</li>
+    <li><b>Temas, Tipo y Año.</b> Los dieciocho temas con la cantidad de
+      discursos de cada uno, los ocho tipos de transcripción y los años, uno por
+      botón.</li>
+  </ul>
+
+  <h3>Cuatro búsquedas que sirven de verdad</h3>
+
+  <h4>«Cuándo empezó a decir que la OTAN lo engañó»</h4>
+  <p>
+    Escribí <code>"not an inch"</code> y después apretá los años uno por uno
+    desde 2007 hasta hoy. La promesa de que la OTAN no se iba a expandir «ni una
+    pulgada» es una de las frases que Putin repite, y así ves en qué años la usó
+    y en cuáles no.
+  </p>
+
+  <h4>«Qué dijo de Argentina o de América Latina»</h4>
+  <p>
+    Hacé clic en el tema <b>Medio Oriente, África y América Latina</b> y, con el
+    tema puesto, escribí <code>Argentina</code>. El filtro de tema y la búsqueda
+    se suman: te devuelve solo los discursos de ese tema donde además aparece la
+    palabra. Sin el tema puesto, la misma búsqueda te trae todas las menciones
+    sueltas, que para rastrear una mención son mejor; poné el orden en <b>por lo
+    que mejor coincide</b> y las más relevantes quedan arriba.
+  </p>
+
+  <h4>«La definición exacta de "operación militar especial", en sus palabras»</h4>
+  <p>
+    <code>"special military operation"</code> entre comillas, filtrado por 2022.
+    Lo mismo en español, <code>"operación militar especial"</code>, te devuelve
+    los que ya estén traducidos. Como el programa aplica un glosario fijo, la
+    frase está escrita siempre igual en todo el archivo: no se te va a perder la
+    mitad de los casos porque un día el traductor escribió «operación especial
+    militar».
+  </p>
+
+  <h4>«Habló de Chechenia sin hablar de terrorismo»</h4>
+  <p>
+    <code>Chechnya -terrorism</code>. Sirve para separar los discursos de
+    reconstrucción y de política regional de los de la guerra, que son los que
+    van a aparecer si buscás Chechenia sin excluir nada.
+  </p>
+
+  <div class="nota">
+    <span class="rotulo">Dos atajos</span>
+    <p>
+      Apretando la tecla <code>/</code> en cualquier momento, el cursor salta al
+      buscador. La tecla <code>Esc</code> cierra el panel que esté abierto.
+    </p>
+  </div>
+
+  <h3>Lo que ves en los resultados</h3>
+  <p>
+    Cada resultado es una ficha con el año grande a la izquierda, el título en
+    español —todos ya lo están— y, abajo, los temas que le tocaron, la cantidad
+    de palabras y el lugar si el programa lo tiene. Cuando buscaste algo, en vez
+    del copete la ficha te muestra <b>el fragmento donde apareció lo que
+    buscaste</b>, con las palabras resaltadas. Los que todavía no leíste llevan
+    un punto rojo. Arriba, al medio, el contador te dice cuántos coinciden y
+    en qué página de resultados estás.
+  </p>
+
+  <figure>
+    <svg viewBox="0 0 680 440" xmlns="http://www.w3.org/2000/svg">
+      <!-- marco -->
+      <rect x="1" y="14" width="430" height="412" fill="none" stroke="#0E0E0E" stroke-width="3.2"/>
+      <!-- riel azul -->
+      <rect x="1" y="14" width="139" height="412" fill="#0039A6"/>
+      <line x1="140" y1="14" x2="140" y2="426" stroke="#0E0E0E" stroke-width="3"/>
+      <!-- cabecera -->
+      <rect x="140" y="14" width="291" height="8" fill="#D52B1E"/>
+      <line x1="140" y1="64" x2="431" y2="64" stroke="#0E0E0E" stroke-width="1.6"/>
+
+      <!-- marca -->
+      <circle cx="24" cy="40" r="9" fill="#fff"/>
+      <rect x="40" y="33" width="74" height="6" fill="#fff"/>
+      <rect x="40" y="44" width="52" height="4" fill="#fff" opacity="0.7"/>
+
+      <!-- buscador -->
+      <rect x="12" y="62" width="116" height="22" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <circle cx="24" cy="73" r="5" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <rect x="36" y="71" width="56" height="4" fill="#fff" opacity="0.7"/>
+
+      <!-- EL PLAN -->
+      <rect x="12" y="96" width="32" height="5" fill="#fff"/>
+      <rect x="12" y="108" width="80" height="4" fill="#fff" opacity="0.8"/>
+      <rect x="12" y="116" width="116" height="8" fill="none" stroke="#fff" stroke-width="1.2"/>
+      <rect x="13" y="117" width="92" height="6" fill="#fff"/>
+      <rect x="12" y="130" width="92" height="4" fill="#fff" opacity="0.8"/>
+      <rect x="12" y="138" width="116" height="8" fill="none" stroke="#fff" stroke-width="1.2"/>
+      <rect x="13" y="139" width="44" height="6" fill="#fff"/>
+
+      <!-- orden -->
+      <rect x="12" y="160" width="26" height="5" fill="#fff"/>
+      <rect x="12" y="170" width="116" height="18" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <rect x="18" y="177" width="72" height="4" fill="#fff" opacity="0.8"/>
+      <path d="M116 177 l5 6 l5 -6" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <rect x="12" y="194" width="56" height="14" fill="none" stroke="#fff" stroke-width="1.3"/>
+      <rect x="72" y="194" width="56" height="14" fill="none" stroke="#fff" stroke-width="1.3"/>
+
+      <!-- temas -->
+      <rect x="12" y="222" width="30" height="5" fill="#fff"/>
+      <g>
+        <rect x="12" y="234" width="8" height="8" fill="#fff"/>
+        <rect x="26" y="236" width="70" height="4" fill="#fff" opacity="0.85"/>
+        <rect x="112" y="236" width="16" height="4" fill="#fff" opacity="0.6"/>
+        <rect x="12" y="250" width="8" height="8" fill="#fff" opacity="0.7"/>
+        <rect x="26" y="252" width="62" height="4" fill="#fff" opacity="0.85"/>
+        <rect x="112" y="252" width="16" height="4" fill="#fff" opacity="0.6"/>
+        <rect x="12" y="266" width="8" height="8" fill="#fff" opacity="0.7"/>
+        <rect x="26" y="268" width="76" height="4" fill="#fff" opacity="0.85"/>
+        <rect x="112" y="268" width="16" height="4" fill="#fff" opacity="0.6"/>
+      </g>
+
+      <!-- año -->
+      <rect x="12" y="294" width="22" height="5" fill="#fff"/>
+      <g fill="none" stroke="#fff" stroke-width="1.3">
+        <rect x="12" y="304" width="34" height="16"/><rect x="50" y="304" width="34" height="16"/>
+        <rect x="88" y="304" width="34" height="16"/>
+        <rect x="12" y="324" width="34" height="16"/><rect x="50" y="324" width="34" height="16"/>
+        <rect x="88" y="324" width="34" height="16"/>
+      </g>
+
+      <!-- pie del riel -->
+      <line x1="12" y1="364" x2="128" y2="364" stroke="#fff" stroke-width="1.6"/>
+      <rect x="12" y="374" width="100" height="4" fill="#fff" opacity="0.85"/>
+      <rect x="12" y="384" width="86" height="4" fill="#fff" opacity="0.85"/>
+      <rect x="12" y="394" width="60" height="4" fill="#fff" opacity="0.6"/>
+
+      <!-- cabecera derecha -->
+      <rect x="152" y="34" width="70" height="5" fill="#0E0E0E"/>
+      <g fill="none" stroke="#0E0E0E" stroke-width="1.6">
+        <rect x="286" y="28" width="62" height="20"/>
+        <rect x="356" y="28" width="62" height="20"/>
+      </g>
+
+      <!-- fichas -->
+      <g>
+        <rect x="152" y="80" width="266" height="62" fill="none" stroke="#0E0E0E" stroke-width="1.6"/>
+        <rect x="160" y="90" width="26" height="9" fill="#D52B1E"/>
+        <rect x="160" y="104" width="20" height="4" fill="#6A665E"/>
+        <rect x="200" y="90" width="166" height="6" fill="#0E0E0E"/>
+        <g transform="translate(-22,0)">
+          <circle cx="400" cy="95.6" r="5" fill="#D52B1E"/>
+        </g>
+        <rect x="200" y="102" width="210" height="4" fill="#6A665E"/>
+        <rect x="200" y="111" width="186" height="4" fill="#6A665E"/>
+        <rect x="200" y="126" width="46" height="8" fill="none" stroke="#0E0E0E" stroke-width="1.2"/>
+        <rect x="252" y="126" width="46" height="8" fill="none" stroke="#0E0E0E" stroke-width="1.2"/>
+        <rect x="306" y="128" width="54" height="4" fill="#6A665E"/>
+
+        <rect x="152" y="152" width="266" height="62" fill="none" stroke="#0E0E0E" stroke-width="1.6"/>
+        <rect x="160" y="162" width="26" height="9" fill="#D52B1E"/>
+        <rect x="160" y="176" width="20" height="4" fill="#6A665E"/>
+        <rect x="200" y="162" width="172" height="6" fill="#0E0E0E"/>
+        <rect x="200" y="174" width="210" height="4" fill="#6A665E"/>
+        <rect x="200" y="183" width="160" height="4" fill="#6A665E"/>
+        <rect x="200" y="198" width="46" height="8" fill="none" stroke="#0E0E0E" stroke-width="1.2"/>
+        <rect x="252" y="200" width="54" height="4" fill="#6A665E"/>
+
+        <rect x="152" y="224" width="266" height="62" fill="none" stroke="#0E0E0E" stroke-width="1.6"/>
+        <rect x="160" y="234" width="26" height="9" fill="#D52B1E"/>
+        <rect x="160" y="248" width="20" height="4" fill="#6A665E"/>
+        <rect x="200" y="234" width="190" height="6" fill="#0E0E0E"/>
+        <rect x="200" y="246" width="206" height="4" fill="#6A665E"/>
+        <rect x="200" y="255" width="178" height="4" fill="#6A665E"/>
+        <rect x="200" y="270" width="46" height="8" fill="none" stroke="#0E0E0E" stroke-width="1.2"/>
+        <rect x="252" y="272" width="54" height="4" fill="#6A665E"/>
+      </g>
+
+      <!-- tarea -->
+      <rect x="276" y="384" width="142" height="30" fill="none" stroke="#0E0E0E" stroke-width="1.6"/>
+      <rect x="284" y="392" width="6" height="14" fill="#D52B1E"/>
+      <rect x="296" y="393" width="80" height="4" fill="#0E0E0E"/>
+      <rect x="296" y="401" width="60" height="4" fill="#6A665E"/>
+
+      <!-- números -->
+      <g font-family="'Oswald VB','Arial Narrow',Impact,sans-serif" font-size="13" font-weight="700" fill="#fff">
+        <circle cx="124" cy="40" r="10" fill="#0E0E0E"/><text x="124" y="45" text-anchor="middle">1</text>
+        <circle cx="124" cy="73" r="10" fill="#0E0E0E"/><text x="124" y="78" text-anchor="middle">2</text>
+        <circle cx="124" cy="100" r="10" fill="#0E0E0E"/><text x="124" y="105" text-anchor="middle">3</text>
+        <circle cx="124" cy="164" r="10" fill="#0E0E0E"/><text x="124" y="169" text-anchor="middle">4</text>
+        <circle cx="124" cy="201" r="10" fill="#0E0E0E"/><text x="124" y="206" text-anchor="middle">5</text>
+        <circle cx="124" cy="226" r="10" fill="#0E0E0E"/><text x="124" y="231" text-anchor="middle">6</text>
+        <circle cx="124" cy="298" r="10" fill="#0E0E0E"/><text x="124" y="303" text-anchor="middle">7</text>
+        <circle cx="166" cy="36" r="10" fill="#D52B1E"/><text x="166" y="41" text-anchor="middle">8</text>
+        <circle cx="404" cy="18" r="10" fill="#D52B1E"/><text x="404" y="23" text-anchor="middle">9</text>
+        <circle cx="166" cy="112" r="10" fill="#D52B1E"/><text x="166" y="117" text-anchor="middle">10</text>
+        <circle cx="414" cy="86" r="10" fill="#D52B1E"/><text x="414" y="91" text-anchor="middle">11</text>
+      </g>
+
+      <!-- referencia -->
+      <line x1="452" y1="14" x2="452" y2="426" stroke="#0E0E0E" stroke-width="1.6"/>
+      <g font-family="'Oswald VB','Arial Narrow',Impact,sans-serif" font-size="12" font-weight="700" fill="#0E0E0E">
+        <text x="466" y="26">REFERENCIA</text>
+      </g>
+      <g font-family="Georgia,serif" font-size="12" fill="#0E0E0E">
+        <text x="466" y="52"><tspan fill="#D52B1E" font-weight="bold">1</tspan>  La marca: vuelve al inicio</text>
+        <text x="466" y="70">   y limpia todo.</text>
+        <text x="466" y="94"><tspan fill="#D52B1E" font-weight="bold">2</tspan>  El buscador. Atajo: la</text>
+        <text x="466" y="112">   tecla barra.</text>
+        <text x="466" y="136"><tspan fill="#D52B1E" font-weight="bold">3</tspan>  El plan: cuánto está bajado</text>
+        <text x="466" y="154">   y cuánto traducido.</text>
+        <text x="466" y="178"><tspan fill="#D52B1E" font-weight="bold">4</tspan>  Solo en espanol.</text>
+        <text x="466" y="202"><tspan fill="#D52B1E" font-weight="bold">5</tspan>  Solo en español: esconde</text>
+        <text x="466" y="220">   los que siguen en inglés.</text>
+        <text x="466" y="244"><tspan fill="#D52B1E" font-weight="bold">6</tspan>  Los 18 temas y los 8 tipos,</text>
+        <text x="466" y="262">   con su cantidad.</text>
+        <text x="466" y="286"><tspan fill="#D52B1E" font-weight="bold">7</tspan>  Los años, uno por botón.</text>
+        <text x="466" y="310"><tspan fill="#D52B1E" font-weight="bold">8</tspan>  Cuántos coinciden y en qué</text>
+        <text x="466" y="328">   página estás.</text>
+        <text x="466" y="352"><tspan fill="#D52B1E" font-weight="bold">9</tspan>  Buscar nuevos · Ajustes.</text>
+        <text x="466" y="376"><tspan fill="#D52B1E" font-weight="bold">10</tspan> Las fichas: año, título,</text>
+        <text x="466" y="394">   fragmento, temas, palabras.</text>
+        <text x="466" y="418"><tspan fill="#D52B1E" font-weight="bold">11</tspan> El punto: sin leer.</text>
+      </g>
+    </svg>
+    <figcaption>
+      <b>La pantalla principal.</b> El panel de la izquierda es rojo bandera y el
+      área de lectura, negra. En una ventana angosta o en el celular el panel se
+      esconde y aparece arriba un botón <b>Filtros</b> que lo abre y lo cierra.
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===================================================== 6. LEER -->
+<section class="seccion" id="leer">
+  <h2><span class="n">6</span>Leer, traducir y rehacer</h2>
+
+  <p class="entrada">
+    Hacé clic en cualquier ficha de la lista y se abre el discurso. La lectura es
+    lo que más cuidado tiene el programa: el texto va sobre papel claro, en
+    columna angosta y con tipografía de serifas, y cada orador está identificado.
+  </p>
+
+  <h3>Qué tenés en la pantalla</h3>
+  <ul class="sin">
+    <li><b>La barra de arriba.</b> <i>Volver</i> a la lista;
+      <i>Traducir al español</i> o, si ya está traducido,
+      <i>Ver el original</i> / <i>Ver en español</i>; <i>Rehacer mejor</i>
+      cuando corresponde; <i>Ver el PDF</i>; y <i>Compartir</i>.</li>
+    <li><b>La ficha del discurso.</b> Fecha completa y hora si la tiene, el
+      título, y abajo cuatro datos: orador, lugar, tipo y extensión en palabras.
+      Después, los temas que le tocaron.</li>
+    <li><b>El cuerpo.</b> Cada vez que cambia el orador aparece su nombre en rojo
+      si es Putin y en gris si es otro. Las preguntas de los periodistas van en
+      bastardilla y con sangría. Los cortes del original —cuando el Kremlin
+      publica un fragmento y no el texto completo— aparecen como tres puntos
+      centrados.</li>
+    <li><b>El pie.</b> La fuente, el enlace a la página original de kremlin.ru y,
+      si estás leyendo la traducción, con qué motor se hizo. Si la hizo Argos, el
+      pie te lo dice en negrita y te recuerda rehacerla antes de citar.</li>
+    <li><b>Los vecinos.</b> Al final, dos botones que te llevan al discurso
+      anterior y al siguiente por fecha. Sirve para leer una semana entera
+      seguida.</li>
+  </ul>
+
+  <h3>Traducir</h3>
+  <p>
+    Si el discurso está en inglés y tenés traductor configurado, en la barra de
+    arriba aparece el botón rojo <b>Traducir al español</b>, que usa el traductor
+    del archivo. Al apretarlo, abajo a la derecha se muestra el progreso, párrafo
+    por párrafo. Con Argos, un discurso de 841 palabras llevó <b>77 segundos</b>
+    en la máquina donde se midió; un Mensaje a la Asamblea Federal tarda bastante
+    más. Cuando termina, la pantalla se recarga sola en español.
+  </p>
+  <p>
+    La traducción <b>queda guardada en el archivo</b>: la próxima vez que abras
+    ese discurso ya está, y no se vuelve a pagar ni a esperar. El botón pasa a
+    ser <i>Ver el original</i>, y podés ir y volver cuando quieras —útil para
+    chequear una cita contra el inglés antes de publicarla.
+  </p>
+  <p>
+    Si la traducción se corta a la mitad, el programa <b>no guarda nada</b>: o
+    entra el discurso completo o no entra, para que no te quede un texto mezclado
+    en dos idiomas sin que te des cuenta.
+  </p>
+
+  <h3>Rehacer mejor: el botón para cuando vas a citar</h3>
+  <p>
+    Este es el botón que convierte el archivo en material publicable. Cuando un
+    discurso ya está traducido con un motor distinto del que tenés puesto en
+    <b>Traductor de los discursos nuevos</b>, en la barra de arriba aparece
+    <b>Rehacer mejor, con DeepL</b> (o con Claude, según lo que tengas ahí). Lo
+    apretás y el programa vuelve a traducir ese discurso entero, título
+    incluido, con ese motor, y pisa la versión anterior.
+  </p>
+  <p>
+    El uso típico es exactamente este: tenés todo el archivo traducido con Argos
+    de noche; encontrás el discurso que te interesa; apretás <b>Rehacer mejor,
+    con DeepL</b>. En un minuto tenés una versión publicable de ese discurso, y
+    gastaste unos diez mil caracteres de los quinientos mil que DeepL te da por
+    mes. Si dejaste los ajustes como vienen de fábrica no hay nada que cambiar
+    antes: el botón ya usa DeepL.
+  </p>
+  <p>
+    El botón aparece solo cuando tiene sentido: si el traductor de los nuevos no
+    está configurado, o si es el mismo que ya tradujo ese discurso, no hay nada
+    que mejorar y el botón no se muestra.
+  </p>
+
+  <h3>Traducir varios de una vez</h3>
+  <p>
+    Desde la consola, <code>py -3 -m verbostroika traducir --lote 10</code>
+    traduce los diez discursos de Putin más recientes que todavía estén en
+    inglés. Para el archivo completo está la sección 4. Si fallan tres seguidos,
+    el programa se detiene en vez de insistir y gastar.
+  </p>
+</section>
+
+<!-- ===================================================== 7. PDF -->
+<section class="seccion" id="pdf">
+  <h2><span class="n">7</span>Hacer el PDF y compartirlo</h2>
+
+  <p class="entrada">
+    El PDF lo arma el programa en tu navegador, sin mandar nada a ningún
+    convertidor online. Tiene tapa con el sello, la fecha y el título en grande;
+    después la ficha del discurso con los temas; y el texto completo con los
+    oradores marcados, con la fuente y el enlace al pie de cada página.
+  </p>
+
+  <h3>Verlo antes de mandarlo</h3>
+  <p>
+    En la barra de arriba, <b>Ver el PDF</b>. Se abre un panel con el documento
+    adentro y dos botones: <b>Compartir</b> y <b>Guardar el PDF</b>. Está pensado
+    para que lo mires antes de mandarlo, porque el PDF sale en el idioma que
+    estés leyendo: si estás viendo el original, el PDF sale en inglés.
+  </p>
+  <p>
+    El archivo se llama con la fecha y el título, así:
+    <code>putin-2026-11-19-conferencia-de-prensa-tras-la-visita-a-china.pdf</code>.
+    Ordenados por nombre en una carpeta, quedan ordenados por fecha.
+  </p>
+
+  <h3>Compartir: cómo funciona de verdad</h3>
+  <p>
+    Acá hay que ser honesto, porque depende del navegador y no del programa.
+  </p>
+  <p>
+    <b>Si tu navegador lo permite</b> —Edge y Chrome en Windows 11 al día
+    normalmente lo permiten— al apretar <b>Compartir</b> se abre la hoja de
+    compartir del sistema, la misma que usás desde cualquier aplicación de
+    Windows, y el PDF va adjunto directo: elegís WhatsApp, Telegram, Outlook o lo
+    que tengas instalado y el archivo viaja. No tenés que guardar nada ni buscar
+    nada.
+  </p>
+  <p>
+    <b>Si tu navegador no lo permite</b>, el programa no te deja a mitad de
+    camino: abre su propio panel que te dice, con esas palabras, que el navegador
+    no deja mandar el archivo directo y que el PDF se guarda para que vos lo
+    adjuntes. Ahí tenés seis opciones:
+  </p>
+  <ul class="sin">
+    <li><b>Guardar el PDF.</b> Queda en tu carpeta de descargas, con el nombre
+      que el panel te muestra.</li>
+    <li><b>WhatsApp.</b> Guarda el PDF y abre WhatsApp Web con el título y el
+      enlace ya escritos. El archivo lo adjuntás vos con el clip.</li>
+    <li><b>Telegram.</b> Igual: guarda el PDF y abre Telegram con el enlace
+      puesto.</li>
+    <li><b>Correo.</b> Guarda el PDF y abre tu programa de correo con el asunto y
+      el cuerpo armados. Adjuntás a mano.</li>
+    <li><b>Copiar el texto.</b> El discurso entero al portapapeles, con los
+      oradores en mayúsculas y la fuente al pie. Es la opción más práctica para
+      pegar en un documento de trabajo.</li>
+    <li><b>Abrir en kremlin.ru.</b> La página original, por si querés mandar el
+      enlace en vez del archivo.</li>
+  </ul>
+
+  <div class="nota">
+    <span class="rotulo">La fuente va siempre</span>
+    <p>
+      El PDF cita la fuente y el enlace original en cada página, y si el texto
+      está traducido aclara que es una traducción automática y con qué motor se
+      hizo. El texto que se copia al portapapeles también. Eso no es decoración:
+      es la condición con la que el Kremlin autoriza reproducir sus materiales
+      sin pedir permiso.
+    </p>
+  </div>
+</section>
+
+<!-- ===================================================== 8. CELULAR -->
+<section class="seccion" id="celular">
+  <h2><span class="n">8</span>Llevarlo al celular</h2>
+
+  <p class="entrada">
+    El archivo vive en tu computadora, pero se puede llevar al teléfono como una
+    aplicación de verdad: ícono en la pantalla de inicio, sin barra de
+    navegador, con el archivo entero adentro. El camino es publicar una copia en
+    GitHub Pages, que es gratis y da una dirección con candado —condición que el
+    teléfono exige para dejar instalar una app así—.
+  </p>
+
+  <h3>Antes de empezar, dos cosas</h3>
+  <ul class="sin">
+    <li><b>Conviene hacerlo con el archivo ya traducido</b>, para no publicar una
+      copia en inglés y tener que rehacerla. No es obligatorio: se puede volver a
+      publicar todas las veces que quieras y cada vez se actualiza.</li>
+    <li><b>El repositorio queda público.</b> Con una cuenta gratuita de GitHub,
+      Pages solo funciona desde repositorios públicos. Es decir: cualquiera que
+      encuentre la dirección va a poder leer el archivo. Eso es legal y está
+      previsto —el Kremlin autoriza republicar sus materiales con la única
+      condición de citar la fuente, y la app la cita en cada discurso y en cada
+      PDF—, pero es una decisión que conviene tomar a conciencia. Si no la querés
+      tomar, saltá esta sección: el programa funciona igual en la computadora.</li>
+  </ul>
+
+  <h3>Paso a paso</h3>
+  <ol class="pasos">
+    <li>
+      <b>Instalá git, si no lo tenés.</b>
+      Es el programa que sube los archivos a GitHub. Se baja de
+      <code>git-scm.com/download/win</code> y se instala apretando Siguiente en
+      todo. Si no lo tenés, el <code>.bat</code> te lo va a decir y te va a dar
+      esa misma dirección.
+    </li>
+    <li>
+      <b>Creá la cuenta de GitHub, si no la tenés.</b>
+      En <code>github.com</code>, gratis. El programa viene preparado para la
+      cuenta <code>mauroarlando-afk</code> y para un repositorio llamado
+      <code>verbostroika</code>.
+    </li>
+    <li>
+      <b>Doble clic en <code>PUBLICAR_PARA_EL_CELULAR.bat</code>.</b>
+      Lo primero que hace es mostrarte el nombre del repositorio, la dirección
+      que va a quedar y la advertencia de que será público. Si estás de acuerdo,
+      apretá una tecla; si no, cerrá la ventana.
+    </li>
+    <li>
+      <b>Esperá a que arme la copia.</b>
+      En <i>[1/3]</i> escribe un índice con los datos de todos los discursos y un
+      archivo por discurso con el texto completo, en la carpeta
+      <code>sitio</code>. Te va mostrando cuántos lleva. Al final te dice cuántos
+      discursos, cuántos en español y cuántos megas ocupó.
+    </li>
+    <li>
+      <b>Dejá que prepare y suba el repositorio.</b>
+      En <i>[2/3]</i> y <i>[3/3]</i> prepara la carpeta y la sube. Si tenés
+      instalada la herramienta <code>gh</code> de GitHub y el repositorio no
+      existe, lo crea solo. Si algo falla —lo más común es que el repositorio no
+      exista o que git no tenga tu usuario cargado— la consola te dice
+      exactamente qué hacer.
+    </li>
+    <li>
+      <b>Encendé GitHub Pages. Esto se hace una sola vez.</b>
+      Entrá a
+      <code>github.com/mauroarlando-afk/verbostroika/settings/pages</code>.
+      En <b>Source</b> elegí <b>Deploy from a branch</b>. En
+      <b>Branch</b> elegí <code>main</code> y, al lado, la carpeta
+      <code>/ (root)</code>. Apretá <b>Save</b>. Esperá un minuto: arriba va a
+      aparecer un cartel verde con la dirección del sitio.
+    </li>
+    <li>
+      <b>Abrilo en el celular.</b>
+      La dirección es
+      <code>https://mauroarlando-afk.github.io/verbostroika/</code>. La primera
+      vez tarda un poco, porque baja el índice con todos los discursos.
+    </li>
+    <li>
+      <b>Instalalo en la pantalla de inicio.</b>
+      En <b>Chrome (Android)</b>: tocá los tres puntos arriba a la derecha y
+      elegí <b>Agregar a la pantalla de inicio</b> o <b>Instalar aplicación</b>.
+      En <b>Safari (iPhone)</b>: tocá el botón de compartir —el cuadrado con la
+      flecha hacia arriba, abajo en el medio— y bajá hasta
+      <b>Agregar a inicio</b>. Te va a quedar el sello rojo como ícono y, al
+      abrirlo, se ve a pantalla completa, sin barra de direcciones.
+    </li>
+  </ol>
+
+  <h3>Qué podés hacer en el teléfono, y qué no</h3>
+  <ul class="sin">
+    <li><b>Sí:</b> recorrer el archivo entero, filtrar por tema, año y tipo, abrir
+      cualquier discurso, leerlo en español y en inglés, armar el PDF y
+      compartirlo —en el teléfono la hoja de compartir del sistema funciona bien,
+      porque la dirección tiene candado—.</li>
+    <li><b>No:</b> buscar dentro del texto de los discursos. En el teléfono la
+      búsqueda es por <b>título, copete, lugar y orador</b>, no por el texto
+      completo: el índice de texto completo pesa demasiado para un teléfono. Para
+      buscar una frase adentro de los discursos, la computadora.</li>
+    <li><b>No:</b> bajar discursos nuevos, traducir ni recibir alertas. La copia
+      del teléfono es una foto del archivo al momento en que la publicaste.</li>
+  </ul>
+
+  <h3>Actualizarla</h3>
+  <p>
+    Cada vez que traduzcas una tanda o aparezcan discursos nuevos, volvé a hacer
+    doble clic en <code>PUBLICAR_PARA_EL_CELULAR.bat</code>. Rehace la copia y la
+    vuelve a subir; en el teléfono se actualiza sola la próxima vez que la abras
+    con internet.
+  </p>
+
+  <div class="nota">
+    <span class="rotulo">Los límites de GitHub, para que no te agarren de sorpresa</span>
+    <p>
+      GitHub Pages pide que el sitio publicado no pase de <b>1 GB</b> y tiene un
+      tope blando de <b>100 GB de tráfico por mes</b>. Para que tengas una idea
+      del tamaño real: medido con el archivo completo y los cuerpos todavía en
+      inglés, la copia son <b>9.106 discursos y 107 MB</b>, con un índice de
+      <b>6 MB</b> que el teléfono baja al abrir la app. Cuando los cuerpos estén
+      traducidos, cada discurso va a llevar el inglés y el español, así que la
+      copia se va a ir al orden de los doscientos megas: entra sin problema, pero
+      conviene saber que el margen no es infinito.
+    </p>
+  </div>
+</section>
+
+<!-- ===================================================== 9. ALERTAS -->
+<section class="seccion" id="alertas">
+  <h2><span class="n">9</span>Las alertas</h2>
+
+  <p class="entrada">
+    Esta es la parte que trabaja sin que estés. Una tarea programada de Windows
+    revisa el feed del Kremlin cada dos horas, guarda lo que encuentre y te avisa.
+    Funciona con la app cerrada y con la ventana negra cerrada: lo único que hace
+    falta es que la computadora esté prendida.
+  </p>
+
+  <h3>Activarlas</h3>
+  <ol class="pasos">
+    <li>
+      <b>Doble clic en <code>PROGRAMAR_ALERTAS.bat</code>.</b>
+      La consola te explica qué va a hacer y espera una tecla.
+    </li>
+    <li>
+      <b>Apretá una tecla y leé el resultado.</b>
+      Si salió bien dice <i>Tarea creada: revisa si hay discursos nuevos cada
+      2 h</i>. Si Windows no lo dejó, te propone abrir la consola como
+      administrador y repetir, y te muestra la acción exacta para crear la tarea
+      a mano desde el Programador de tareas de Windows.
+    </li>
+    <li>
+      <b>Probá que el aviso funcione.</b>
+      Abrí la app, <b>Ajustes</b>, y hacé clic en <b>Probar el aviso</b>. Te tiene
+      que aparecer una notificación de Windows. Si no aparece, revisá que las
+      notificaciones del sistema no estén silenciadas y que no tengas activada la
+      asistencia de concentración.
+    </li>
+  </ol>
+
+  <h3>Cada cuánto revisan y qué hacen</h3>
+  <ul class="sin">
+    <li><b>Cada dos horas</b>, a partir de las 08:05. Si querés otra frecuencia,
+      desde la consola:
+      <code>py -3 -m verbostroika programar-alertas --cada-horas 6</code>.</li>
+    <li>Revisa <b>hasta seis páginas</b> del feed, de las más nuevas a las más
+      viejas, y se detiene en cuanto llega a una página donde ya conoce todo. En
+      la práctica, un solo pedido alcanza casi siempre.</li>
+    <li>Lo que encuentra lo guarda, lo clasifica por tema, le pide al sitio el
+      lugar y las etiquetas oficiales, y <b>lo traduce solo</b> si el discurso no
+      pasa las doce mil palabras. Para eso usa el <b>traductor de los discursos
+      nuevos</b> —DeepL, si lo dejaste como viene—; si ese no está configurado,
+      lo traduce con el del archivo antes que dejarlo en inglés.</li>
+    <li>Después avisa por todos los canales que tengas puestos: la notificación
+      de Windows, el mensaje de Telegram y el archivo
+      <code>datos\NOVEDADES.txt</code>, que se reescribe en cada aviso.</li>
+    <li>Cada discurso avisado va con <b>dos enlaces</b>: uno que lo abre en la
+      app, que es donde está en español, y otro al original en kremlin.ru, que
+      sirve para chequear contra la fuente. El de Telegram los trae los dos
+      escritos; la notificación de Windows es clickeable y te abre el discurso
+      en la app.</li>
+    <li>Si el cuerpo todavía está en inglés, el aviso lo dice:
+      <b>(todavía sin traducir)</b>. Lo normal es que un discurso nuevo entre ya
+      traducido; eso pasa cuando el discurso se pasa del tope de palabras o
+      cuando no hay ningún traductor configurado.</li>
+    <li>En la app, los discursos sin leer llevan un <b>punto rojo</b> y
+      arriba sale un botón <b>Sin leer: N</b> que los filtra. Se marcan como
+      leídos cuando los abrís.</li>
+  </ul>
+
+  <h3>Lo que queda a medio se completa solo</h3>
+  <p>
+    Vale la pena entender esto, porque explica una cosa que pasaba y ya no pasa.
+    Una actualización hace tres cosas con cada discurso: lo guarda, le busca el
+    lugar y las etiquetas en su propia página, y lo traduce. Lo primero se guarda
+    enseguida; las otras dos vienen después.
+  </p>
+  <p>
+    Si la corrida se cortaba en el medio —la máquina se suspende, se cierra la
+    ventana, se cae la conexión con kremlin.ru—, el discurso ya estaba guardado y
+    las dos cosas que faltaban <b>no se hacían nunca más</b>: la actualización
+    siguiente arranca preguntando qué identificadores ya tiene, veía ese discurso
+    entre los conocidos y lo salteaba. Quedaba en inglés y sin lugar para
+    siempre, y nadie se enteraba. Así se juntaron <b>15 discursos en inglés</b>
+    entre el 20 de noviembre y el 1 de diciembre de 2026, en un archivo que por
+    lo demás estaba traducido, sin un solo renglón que lo explicara.
+  </p>
+  <p>
+    Desde el 2 de diciembre, cada actualización, antes de terminar, vuelve sobre
+    los <b>últimos 45 días</b> y completa lo que falte: hasta <b>10
+    traducciones</b> y <b>8 lugares</b> por corrida. Los topes están para que una
+    actualización no se alargue ni le vuelva a pedir al Kremlin las páginas del
+    archivo viejo: si quedó más de eso pendiente, lo levanta la corrida
+    siguiente. Por eso el resumen de una actualización ahora puede decir, por
+    ejemplo, <i>3 nuevos, 3 traducidos, repescados 10 traducciones y 8
+    lugares</i>.
+  </p>
+  <p>
+    Un detalle del mismo arreglo: el discurso que se pasa del tope de palabras no
+    se saltea más en silencio. Queda anotado en el registro como
+    <code>traduccion_pendiente</code>, con la cantidad de palabras que tiene y
+    cuál es el tope, así se sabe por qué está en inglés. Cómo leer esas
+    anotaciones está en la sección 15.
+  </p>
+
+  <h3>El rastro de las corridas automáticas</h3>
+  <p>
+    La tarea programada corre el programa con <code>pythonw.exe</code>, el Python
+    <b>sin ventana</b>, para no abrirte una consola negra cada dos horas. Eso
+    tiene una consecuencia que conviene conocer: sin consola, el programa no
+    tiene dónde escribir, y antes cualquier cosa que quisiera escribir —un aviso
+    del programa o de una biblioteca— mataba la corrida en el lugar donde
+    estuviera, sin dejar rastro.
+  </p>
+  <p>
+    Ahora, cuando no hay consola, toda la salida va a
+    <code>datos\CORRIDAS.txt</code>: cuándo arrancó, qué hizo y, si se corta, el
+    error completo con todo el detalle técnico. El archivo se recorta solo cuando
+    pasa <b>1 MB</b>, conservando el final, así que no crece para siempre.
+  </p>
+  <div class="nota">
+    <span class="rotulo">Si ese archivo no existe</span>
+    <p>
+      Entonces la tarea programada no llegó a arrancar nunca, porque una corrida
+      sin ventana lo escribe siempre. No significa que el programa esté roto:
+      significa que hay que mirar la tarea. Al 3 de diciembre de 2026 es lo que
+      está pasando en la computadora de Mauro, y está anotado en <i>Lo que
+      falta</i>. Mientras no se resuelva,
+      <code>ACTUALIZAR_AHORA.bat</code> hace el mismo trabajo cuando se te
+      ocurra.
+    </p>
+  </div>
+
+  <h3>Sacarlas</h3>
+  <p>
+    Hay dos maneras. Desde el Explorador: clic derecho sobre
+    <code>PROGRAMAR_ALERTAS.bat</code>, <b>Copiar como ruta de acceso</b>, abrí
+    una consola, pegá la ruta, escribí un espacio y la palabra
+    <code>borrar</code>, y apretá Enter. O directamente desde la consola, en la
+    carpeta del programa:
+  </p>
+<pre>py -3 -m verbostroika programar-alertas --borrar</pre>
+  <p>
+    También podés abrir el <b>Programador de tareas</b> de Windows (escribilo en
+    el buscador del menú Inicio), buscar la tarea
+    <i>VERBOSTROIKA - avisar discursos nuevos</i> y deshabilitarla o borrarla
+    desde ahí. Es la misma tarea.
+  </p>
+  <p>
+    Si no querés la tarea automática pero sí revisar cuando se te ocurra, doble
+    clic en <code>ACTUALIZAR_AHORA.bat</code>: hace lo mismo una sola vez y te
+    muestra en la consola qué encontró.
+  </p>
+
+  <h3>El aviso al celular por Telegram</h3>
+  <p>
+    La notificación de Windows solo te sirve si estás frente a la computadora.
+    Para que el aviso te llegue al teléfono, el programa usa un bot de Telegram.
+    Necesitás dos cosas: el <i>token</i> del bot y tu <i>chat id</i>. Se saca en
+    cinco minutos.
+  </p>
+
+  <ol class="pasos">
+    <li>
+      <b>Abrí Telegram y buscá a BotFather.</b>
+      En el buscador de Telegram escribí <code>BotFather</code>. Es el bot
+      oficial que crea bots; tiene una tilde azul de verificado al lado del
+      nombre. Abrí la conversación y apretá <b>Iniciar</b> o escribí
+      <code>/start</code>.
+    </li>
+    <li>
+      <b>Escribí <code>/newbot</code>.</b>
+      Te va a pedir dos nombres. Primero el nombre visible: poné lo que quieras,
+      por ejemplo <code>Verbostroika avisos</code>. Después el nombre de usuario,
+      que tiene que ser único en todo Telegram y <b>terminar en la palabra
+      bot</b>: probá algo como <code>verbostroika_mauro_bot</code>. Si está
+      ocupado te lo dice y probás otro.
+    </li>
+    <li>
+      <b>Copiá el token.</b>
+      Cuando el nombre es aceptado, BotFather te contesta con un mensaje de
+      felicitación y, en el medio, una línea larga con números y letras separados
+      por dos puntos: algo como <code>8012345678:AAE...</code>. Ese es el token.
+      Tocalo para copiarlo. <b>Es una contraseña</b>: quien la tenga puede mandar
+      mensajes como tu bot.
+    </li>
+    <li>
+      <b>Escribile algo a tu bot.</b>
+      Buscá en Telegram el nombre de usuario que acabás de crear, abrí la
+      conversación, apretá <b>Iniciar</b> y mandale cualquier mensaje —un «hola»
+      alcanza. Este paso no es opcional: Telegram no deja que un bot le escriba
+      primero a nadie, así que si no le escribís vos, el aviso nunca va a llegar.
+    </li>
+    <li>
+      <b>Buscá tu chat id.</b>
+      En el navegador, abrí esta dirección reemplazando <code>TU_TOKEN</code> por
+      el token que copiaste:
+      <br><code>https://api.telegram.org/botTU_TOKEN/getUpdates</code>
+      <br>Ojo con el detalle: después de <code>/bot</code> va el token pegado, sin
+      espacio y sin barra. La página devuelve un bloque de texto; buscá dentro de
+      él <code>"chat":{"id":</code> seguido de un número, por ejemplo
+      <code>"chat":{"id":123456789,</code>. Ese número es tu chat id. Copialo sin
+      la coma.
+    </li>
+    <li>
+      <b>Cargá las dos cosas en Ajustes.</b>
+      En la app, <b>Ajustes</b>. En <i>Aviso al celular por Telegram</i> hay dos
+      campos: arriba el <b>Token del bot</b>, abajo <b>Tu chat id</b>. Pegá cada
+      cosa en su lugar y apretá <b>Guardar los ajustes</b>.
+    </li>
+    <li>
+      <b>Probalo.</b>
+      En el mismo panel, <b>Probar el aviso</b>. Te tiene que llegar un mensaje
+      al Telegram del celular con el título y el enlace. Si no llega, lo más
+      común son tres cosas: el token mal copiado, el chat id con la coma pegada o
+      que te falte el paso 4.
+    </li>
+  </ol>
+
+  <p>Lo mismo desde la consola, si te resulta más cómodo:</p>
+<pre>py -3 -m verbostroika configurar --telegram-token TU_TOKEN --telegram-chat TU_CHAT_ID</pre>
+
+  <figure>
+    <svg viewBox="0 0 680 350" xmlns="http://www.w3.org/2000/svg">
+      <g font-family="'Oswald VB','Arial Narrow',Impact,sans-serif" font-size="11" fill="#6A665E">
+        <text x="1" y="12">CÓMO FUNCIONAN LAS ALERTAS</text>
+      </g>
+
+      <rect x="1" y="26" width="200" height="74" fill="none" stroke="#0E0E0E" stroke-width="3.2"/>
+      <rect x="1" y="26" width="200" height="8" fill="#D52B1E"/>
+      <g font-family="'Oswald VB','Arial Narrow',Impact,sans-serif" font-size="14" font-weight="700" fill="#0E0E0E">
+        <text x="12" y="54">TAREA DE WINDOWS</text>
+      </g>
+      <g font-family="Georgia,serif" font-size="12" fill="#0E0E0E">
+        <text x="12" y="74">Cada 2 horas, desde las 08:05.</text>
+        <text x="12" y="92">Anda con todo cerrado.</text>
+      </g>
+
+      <g stroke="#0E0E0E" stroke-width="2.4" fill="none"><path d="M201 63 h40"/></g>
+      <path d="M241 63 l-9 -5 v10 z" fill="#0E0E0E"/>
+
+      <rect x="242" y="26" width="196" height="74" fill="none" stroke="#0E0E0E" stroke-width="1.6"/>
+      <g font-family="'Oswald VB','Arial Narrow',Impact,sans-serif" font-size="14" font-weight="700" fill="#0E0E0E">
+        <text x="253" y="54">REVISA EL FEED</text>
+      </g>
+      <g font-family="Georgia,serif" font-size="12" fill="#0E0E0E">
+        <text x="253" y="74">Hasta 6 páginas; corta en</text>
+        <text x="253" y="92">cuanto ya conoce todo.</text>
+      </g>
+
+      <g stroke="#0E0E0E" stroke-width="2.4" fill="none"><path d="M438 63 h40"/></g>
+      <path d="M478 63 l-9 -5 v10 z" fill="#0E0E0E"/>
+
+      <rect x="479" y="26" width="199" height="74" fill="none" stroke="#0E0E0E" stroke-width="1.6"/>
+      <g font-family="'Oswald VB','Arial Narrow',Impact,sans-serif" font-size="14" font-weight="700" fill="#0E0E0E">
+        <text x="490" y="54">GUARDA Y TRADUCE</text>
+      </g>
+      <g font-family="Georgia,serif" font-size="12" fill="#0E0E0E">
+        <text x="490" y="74">Clasifica por tema y traduce</text>
+        <text x="490" y="92">con DeepL, que traduce mejor.</text>
+      </g>
+
+      <g stroke="#0E0E0E" stroke-width="2.4" fill="none">
+        <path d="M578 100 v34 H340 v26"/>
+      </g>
+      <path d="M340 160 l-5 -9 h10 z" fill="#0E0E0E"/>
+
+      <rect x="240" y="162" width="200" height="40" fill="none" stroke="#0E0E0E" stroke-width="3.2"/>
+      <g font-family="'Oswald VB','Arial Narrow',Impact,sans-serif" font-size="14" font-weight="700" fill="#0E0E0E">
+        <text x="340" y="188" text-anchor="middle">AVISA POR TRES CANALES</text>
+      </g>
+
+      <g stroke="#0E0E0E" stroke-width="2.4" fill="none">
+        <path d="M340 202 v18 H104 v22"/>
+        <path d="M340 202 v40"/>
+        <path d="M340 202 v18 H576 v22"/>
+      </g>
+      <g fill="#0E0E0E">
+        <path d="M104 242 l-5 -9 h10 z"/>
+        <path d="M340 242 l-5 -9 h10 z"/>
+        <path d="M576 242 l-5 -9 h10 z"/>
+      </g>
+
+      <rect x="1" y="244" width="205" height="96" fill="none" stroke="#0E0E0E" stroke-width="1.6"/>
+      <rect x="237" y="244" width="205" height="96" fill="none" stroke="#0E0E0E" stroke-width="1.6"/>
+      <rect x="473" y="244" width="205" height="96" fill="none" stroke="#0E0E0E" stroke-width="1.6"/>
+      <g font-family="'Oswald VB','Arial Narrow',Impact,sans-serif" font-size="13" font-weight="700" fill="#0E0E0E">
+        <text x="12" y="268">AVISO EN LA PANTALLA</text>
+        <text x="248" y="268">MENSAJE AL CELULAR</text>
+        <text x="484" y="268">ARCHIVO DE NOVEDADES</text>
+      </g>
+      <g font-family="Georgia,serif" font-size="12" fill="#0E0E0E">
+        <text x="12" y="290">Notificación de Windows.</text>
+        <text x="12" y="308">Haciendo clic se abre el</text>
+        <text x="12" y="326">discurso en la app.</text>
+
+        <text x="248" y="290">Por Telegram, con título y</text>
+        <text x="248" y="308">enlace. Hay que configurar</text>
+        <text x="248" y="326">el bot una sola vez.</text>
+
+        <text x="484" y="290">datos\NOVEDADES.txt, con</text>
+        <text x="484" y="308">la lista y la fuente. Se</text>
+        <text x="484" y="326">reescribe en cada aviso.</text>
+      </g>
+    </svg>
+    <figcaption>
+      <b>Las alertas.</b> El aviso en pantalla y el archivo de novedades salen
+      siempre; el mensaje al celular, solo si cargaste el bot de Telegram. Si un
+      canal falla, los otros dos siguen funcionando.
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ===================================================== 10. TEMAS -->
+<section class="seccion" id="temas">
+  <h2><span class="n">10</span>Los 18 temas</h2>
+
+  <p class="entrada">
+    Cada discurso recibe hasta cuatro temas, y el primero es el principal. Los
+    temas no se eligen a mano: los decide un léxico de 1.844 términos en inglés,
+    cada uno con un peso según cuánto define al tema. Un discurso entra en un
+    tema solo si el tema aparece de verdad —varios términos distintos, repetidos,
+    y con suficiente densidad para el largo del texto—, así que una mención al
+    pasar no alcanza.
+  </p>
+
+  <table class="temas">
+    <tr><th>Tema</th><th>Qué entra</th></tr>
+    <tr><td>Ucrania y la guerra</td><td>La operación militar especial, el Donbass, Crimea, Maidán, los acuerdos de Minsk y todo el conflicto con Ucrania desde 2004 hasta hoy.</td></tr>
+    <tr><td>La idea rusa</td><td>Civilización e identidad rusas, mundo ruso, valores tradicionales, soberanía espiritual, pueblo multiétnico, Estado-civilización y rusofobia.</td></tr>
+    <tr><td>Occidente, la OTAN y el orden mundial</td><td>La OTAN y su expansión, Estados Unidos y la Unión Europea, hegemonía unipolar, doble estándar, revoluciones de colores y contención de Rusia.</td></tr>
+    <tr><td>Multipolaridad: BRICS, China y el Sur Global</td><td>BRICS, OCS, mayoría mundial y Sur Global, China e India, Gran Eurasia, desdolarización y nuevos centros de poder.</td></tr>
+    <tr><td>Historia y memoria</td><td>Gran Guerra Patria, URSS e Imperio ruso, 9 de mayo y Victoria, revisionismo histórico, nazismo y glorificación de colaboracionistas.</td></tr>
+    <tr><td>Armas estratégicas y disuasión nuclear</td><td>Tríada nuclear, paridad y disuasión, tratados de control de armas (START, INF, ABM), misiles hipersónicos y nuevos sistemas.</td></tr>
+    <tr><td>Energía y recursos</td><td>Gas y petróleo, gasoductos y GNL, energía nuclear civil, carbón e hidroelectricidad, Ártico y recursos naturales.</td></tr>
+    <tr><td>Economía y sanciones</td><td>Macroeconomía rusa, presupuesto, rublo e inflación, sanciones y activos congelados, sustitución de importaciones y foros económicos.</td></tr>
+    <tr><td>Estado, política interna y elecciones</td><td>Duma y Consejo de la Federación, Constitución y poder vertical, partidos y elecciones, gobernadores, corrupción y administración pública.</td></tr>
+    <tr><td>Seguridad interna y terrorismo</td><td>Chechenia y el Cáucaso Norte, Beslán y Nord-Ost, FSB y servicios especiales, extremismo, crimen organizado y migración ilegal.</td></tr>
+    <tr><td>Demografía, familia y valores</td><td>Natalidad y mortalidad, capital de maternidad, familias numerosas, pensiones y apoyo social, y la defensa de la familia tradicional.</td></tr>
+    <tr><td>Religión e Iglesia</td><td>Iglesia ortodoxa rusa y el patriarcado, islam, judaísmo y budismo como confesiones tradicionales, cisma ucraniano y relación Iglesia-Estado.</td></tr>
+    <tr><td>Ciencia, tecnología e inteligencia artificial</td><td>Inteligencia artificial y economía digital, microelectrónica y cuántica, Academia de Ciencias, megaciencia, espacio y aviación.</td></tr>
+    <tr><td>Espacio postsoviético</td><td>CEI, UEEA y OTSC, Bielorrusia y el Estado de la Unión, Asia Central, Cáucaso Sur, Moldavia y Transnistria, Abjasia y Osetia del Sur.</td></tr>
+    <tr><td>Salud, educación y bienestar social</td><td>Sistema de salud y pandemia, medicina de atención primaria, escuelas y universidades, formación profesional, vivienda y servicios sociales.</td></tr>
+    <tr><td>Cultura, deporte y sociedad</td><td>Museos, teatros y música, literatura y cine, patrimonio y lengua rusa en el exterior, Juegos Olímpicos, dopaje, fútbol y voluntariado.</td></tr>
+    <tr><td>Medio Oriente, África y América Latina</td><td>Siria e Irán, Israel y Palestina, Turquía y el Golfo, Afganistán, el Sahel y África subsahariana, Venezuela, Cuba y América Latina.</td></tr>
+    <tr><td>Clima y medio ambiente</td><td>Cambio climático y Acuerdo de París, neutralidad carbónica, residuos y aire limpio, Baikal, bosques, especies protegidas y permafrost.</td></tr>
+  </table>
+
+  <p>
+    Un discurso que no supera las exigencias de ningún tema queda <b>sin
+    clasificar</b>, y eso es a propósito: es más útil que etiquetar de cualquier
+    manera una reunión de trabajo de diez líneas. En el panel izquierdo solo
+    aparecen los temas que tienen al menos un discurso, con la cantidad al lado.
+  </p>
+</section>
+
+<!-- ===================================================== 11. AFUERA -->
+<section class="seccion" id="afuera">
+  <h2><span class="n">11</span>Traducciones hechas afuera</h2>
+
+  <p class="entrada">
+    A veces querés una traducción mejor que cualquier automática: la hiciste vos,
+    la hizo un traductor, la pediste en un chat. El programa tiene dos comandos
+    para eso: uno te arma el paquete para traducir afuera y el otro lo vuelve a
+    meter en el archivo.
+  </p>
+
+  <h3>1. Pedir el paquete</h3>
+<pre>py -3 -m verbostroika pedido 81305</pre>
+  <p>
+    El número es el identificador del discurso: lo ves en la barra de direcciones
+    del navegador cuando lo tenés abierto, al final, después de
+    <code>#/d/</code>. El comando escribe un archivo en la carpeta
+    <code>salida</code> llamado <code>pedido_traduccion_81305.json</code> y te
+    dice cuántos párrafos tiene. Adentro están el título, la fecha, el enlace y
+    la lista de párrafos en inglés, uno por uno.
+  </p>
+
+  <h3>2. Traducirlo donde quieras</h3>
+  <p>
+    Mandás ese archivo o pegás su contenido donde vayas a traducir. La única
+    regla que importa es esta: <b>la traducción tiene que volver con la misma
+    cantidad de párrafos y en el mismo orden</b>. Ni uno más ni uno menos. Si
+    juntás dos párrafos en uno o salteás una línea, el programa lo rechaza —a
+    propósito, porque si no quedaría un texto desalineado de los oradores y no
+    sabrías dónde.
+  </p>
+  <p>El archivo que tenés que armar para volver es así de simple:</p>
+<pre>{
+  "id": 81305,
+  "titulo_es": "Conferencia de prensa tras la visita a China",
+  "parrafos": [
+    "Buenas noches.",
+    "Propongo saltear las palabras de apertura e ir directo a las preguntas.",
+    "…y así, un párrafo por cada párrafo del pedido"
+  ]
+}</pre>
+  <p>
+    Guardalo con cualquier nombre y extensión <code>.json</code>, en codificación
+    UTF-8. Si tenés varios discursos, podés mandarlos todos juntos poniéndolos en
+    una lista bajo la clave <code>items</code>.
+  </p>
+
+  <h3>3. Cargarlo</h3>
+<pre>py -3 -m verbostroika importar mi_traduccion.json</pre>
+  <p>
+    Te dice cuántas cargó y, si rechazó alguna, por qué: el motivo más frecuente
+    es justamente la cantidad de párrafos, y el mensaje te dice cuántos mandaste
+    y cuántos hacían falta. Una vez cargada, la traducción es igual a cualquier
+    otra: se ve en la app, entra en la búsqueda en español y sale en el PDF. En
+    el pie figura como traducción <i>importada</i>, no automática, así que no
+    lleva la advertencia de que no tuvo revisión humana.
+  </p>
+
+  <div class="nota">
+    <span class="rotulo">Cuándo usar esto y cuándo el botón Rehacer mejor</span>
+    <p>
+      El botón <b>Rehacer mejor</b> de la pantalla de lectura cubre el noventa
+      por ciento de los casos y es mucho más cómodo: dos clics y tenés el
+      discurso con DeepL o con Claude. Este camino, el de <code>pedido</code> e
+      <code>importar</code>, es para cuando la traducción la hace una persona
+      —vos o un traductor— y querés que esa versión quede guardada en el archivo
+      y no en un Word perdido.
+    </p>
+  </div>
+</section>
+
+<!-- ===================================================== 12. COMANDOS -->
+<section class="seccion" id="comandos">
+  <h2><span class="n">12</span>Todos los comandos</h2>
+
+  <p class="entrada">
+    Todo lo que hacen los <code>.bat</code> se puede hacer desde la consola, y
+    algunas cosas solo se pueden hacer así. Para usarla: abrí la carpeta del
+    programa en el Explorador, hacé clic en la barra de direcciones, escribí
+    <code>cmd</code> y apretá Enter. Se abre una consola ya ubicada en la carpeta
+    correcta. Todos los comandos empiezan con
+    <code>py -3 -m verbostroika</code> (si tu Windows no tiene <code>py</code>,
+    usá <code>python</code> en su lugar).
+  </p>
+
+  <table class="comandos">
+    <tr><th>Comando</th><th>Para qué sirve</th><th>Ejemplo</th></tr>
+    <tr>
+      <td class="cod">estado</td>
+      <td>Muestra qué hay en el archivo: cuántos discursos, cuántos traducidos,
+        cuántos sin leer, el período, las palabras, si la bajada quedó completa y
+        qué traductores están puestos, el del archivo y el de los nuevos.</td>
+      <td class="cod">estado</td>
+    </tr>
+    <tr>
+      <td class="cod">bajar</td>
+      <td>Baja el archivo completo del Kremlin. Se puede cortar con
+        <code>Ctrl+C</code> y retomar con el mismo comando. Con
+        <code>--tipos</code> además etiqueta el tipo de cada transcripción; con
+        <code>--hasta</code> baja solo las primeras páginas (las más recientes);
+        con <code>--reiniciar</code> empieza de cero; con <code>--hilos</code>
+        pide varias páginas a la vez, hasta seis, que ayuda con una conexión
+        lenta.</td>
+      <td class="cod">bajar --tipos<br>bajar --tipos --hilos 4</td>
+    </tr>
+    <tr>
+      <td class="cod">actualizar</td>
+      <td>Busca discursos nuevos y los incorpora. Con <code>--avisar</code> además
+        dispara la notificación. Es lo que hace la tarea programada.</td>
+      <td class="cod">actualizar --avisar</td>
+    </tr>
+    <tr>
+      <td class="cod">clasificar</td>
+      <td>Asigna los temas. Normalmente no hace falta porque se clasifica al
+        bajar; se usa con <code>--todo</code> para volver a pasar el léxico por el
+        archivo entero, por ejemplo después de ampliarlo.</td>
+      <td class="cod">clasificar --todo</td>
+    </tr>
+    <tr>
+      <td class="cod">traducir</td>
+      <td>Traduce al español. Con un número, ese discurso; con
+        <code>--lote N</code>, los N más recientes sin traducir; con
+        <code>--todo</code>, el archivo entero del más nuevo al más viejo. Con
+        <code>--horas</code> corta solo al cumplirse ese tiempo y con
+        <code>--desde-anio</code> arranca en el año que le digas.</td>
+      <td class="cod">traducir 81305<br>traducir --lote 10<br>traducir --todo --horas 9</td>
+    </tr>
+    <tr>
+      <td class="cod">enriquecer</td>
+      <td>Va a buscar a la página de cada discurso en kremlin.ru dos datos que el
+        feed no trae: el lugar donde se pronunció y las etiquetas oficiales
+        (temas, países, personas, regiones). Recorre lo ya bajado y retoma donde
+        quedó, así que se puede cortar y volver a correr. Es el comando que corre
+        el botón <code>TRAER_LUGARES_Y_ETIQUETAS.bat</code>. Con
+        <code>--horas</code> corta al cumplirse ese tiempo, con
+        <code>--rehacer</code> vuelve a pedir también los que ya tienen el dato,
+        y con <code>--hilos</code> se elige cuántas páginas pedir a la vez (de 1
+        a 24, por omisión 12).</td>
+      <td class="cod">enriquecer<br>enriquecer --horas 2<br>enriquecer --hilos 6</td>
+    </tr>
+    <tr>
+      <td class="cod">copetes</td>
+      <td>Atajo opcional: traduce solo los copetes, el resumen de arranque que se
+        ve en la lista y en los resultados de la búsqueda. Son menos de dos horas
+        para todo el archivo y deja la navegación entera en español antes de que
+        los cuerpos estén traducidos. No lo corre nadie por vos: el camino normal
+        es <code>traducir --todo</code>, que hace el discurso completo.</td>
+      <td class="cod">copetes</td>
+    </tr>
+    <tr>
+      <td class="cod">titulos</td>
+      <td>Traduce solo los títulos, con el traductor por reglas. Sin nada, los 60
+        más recientes; con <code>--todos</code>, todos los que falten; con
+        <code>--solo-reglas</code>, sin recurrir al traductor automático ni
+        siquiera para los dudosos. Con <code>--rehacer</code> vuelve a traducir
+        los que ya están, con las reglas nuevas, y si además le pasás
+        <code>--probar</code> solo muestra qué cambiaría sin tocar nada. Es lo
+        que hace <code>ARREGLAR_TITULOS.bat</code>.</td>
+      <td class="cod">titulos --todos<br>&nbsp;&nbsp;--solo-reglas<br>titulos --rehacer --probar</td>
+    </tr>
+    <tr>
+      <td class="cod">configurar</td>
+      <td>Sin nada, muestra la configuración actual y los motores disponibles. Con
+        opciones, cambia los motores, la clave, el bot de Telegram, el puerto o si
+        escucha en la red local. <code>--motor</code> es el traductor del
+        archivo; <code>--motor-nuevos</code>, el de los discursos nuevos y del
+        botón <i>Rehacer mejor</i>. La clave se guarda una vez y la usa el que la
+        necesite.</td>
+      <td class="cod">configurar<br>configurar --motor argos<br>configurar --motor-nuevos deepl<br>&nbsp;&nbsp;--clave ABC:fx</td>
+    </tr>
+    <tr>
+      <td class="cod">servir</td>
+      <td>Abre la app. Es lo que hace <code>VERBOSTROIKA.bat</code>. Con
+        <code>--puerto</code> usa otro puerto; con <code>--sin-abrir</code> no
+        abre el navegador; con <code>--red</code> también escucha en tu red
+        local.</td>
+      <td class="cod">servir<br>servir --puerto 8080</td>
+    </tr>
+    <tr>
+      <td class="cod">publicar</td>
+      <td>Arma la copia estática para el celular: un índice y un archivo por
+        discurso. Con <code>--destino</code> elegís dónde; sin nada, la carpeta
+        <code>sitio</code>. Con <code>--desde-anio</code> publica solo de ese año
+        en adelante, para que pese menos.</td>
+      <td class="cod">publicar<br>publicar --desde-anio 2012</td>
+    </tr>
+    <tr>
+      <td class="cod">exportar</td>
+      <td>Guarda un discurso como archivo de texto, con la fuente y el enlace al
+        pie. Por omisión en español; con <code>--idioma en</code>, el original.
+        Queda en la carpeta <code>salida</code>.</td>
+      <td class="cod">exportar 81305<br>exportar 81305 --idioma en</td>
+    </tr>
+    <tr>
+      <td class="cod">pedido</td>
+      <td>Arma el paquete de párrafos para traducir afuera.</td>
+      <td class="cod">pedido 81305</td>
+    </tr>
+    <tr>
+      <td class="cod">importar</td>
+      <td>Carga una traducción hecha afuera.</td>
+      <td class="cod">importar mi_traduccion.json</td>
+    </tr>
+    <tr>
+      <td class="cod">programar-alertas</td>
+      <td>Crea la tarea de Windows que revisa el feed. Con
+        <code>--cada-horas</code> cambia la frecuencia; con <code>--borrar</code>
+        la saca.</td>
+      <td class="cod">programar-alertas<br>programar-alertas --borrar</td>
+    </tr>
+    <tr>
+      <td class="cod">probar-alerta</td>
+      <td>Manda un aviso de prueba por todos los canales configurados y te muestra
+        el resultado de cada uno.</td>
+      <td class="cod">probar-alerta</td>
+    </tr>
+    <tr>
+      <td class="cod">diagnostico</td>
+      <td>Revisa las siete cosas que pueden fallar y las informa una por una. Es
+        lo que hace <code>DIAGNOSTICO.bat</code>.</td>
+      <td class="cod">diagnostico</td>
+    </tr>
+  </table>
+
+  <h3>Los botones</h3>
+  <p>
+    Son los archivos <code>.bat</code> de la raíz: doble clic y listo, sin tocar
+    la consola. Cada uno te explica qué va a hacer y espera que aprietes una
+    tecla antes de arrancar.
+  </p>
+  <table>
+    <tr><th>Archivo</th><th>Qué hace</th></tr>
+    <tr><td class="cod">INSTALAR.bat</td><td>La primera vez: revisa Python, prepara los datos y abre la app.</td></tr>
+    <tr><td class="cod">VERBOSTROIKA.bat</td><td>Abre la app. Es el de todos los días.</td></tr>
+    <tr><td class="cod">ACTUALIZAR_AHORA.bat</td><td>Busca discursos nuevos una vez, ahora, y avisa.</td></tr>
+    <tr><td class="cod">TRADUCIR_DE_NOCHE.bat</td><td>Traduce el archivo entero, el discurso completo, del más nuevo al más viejo. Corta solo a las 9 horas; con un número al lado, a las que vos digas.</td></tr>
+    <tr><td class="cod">SEGUIR_TRADUCIENDO.bat</td><td>Lo mismo pero sin corte: sigue hasta terminar el archivo. Retoma donde haya quedado y no rehace lo ya traducido.</td></tr>
+    <tr><td class="cod">TRAER_LUGARES_Y_ETIQUETAS.bat</td><td>Trae el lugar y las etiquetas oficiales de los discursos viejos, que están en la página de cada uno y no en el listado. Son unas 8 horas y se puede cortar y seguir.</td></tr>
+    <tr><td class="cod">ARREGLAR_TITULOS.bat</td><td>Rehace los títulos ya guardados con las reglas nuevas. Primero una pasada de prueba, después te pide que escribas <b>SI</b>.</td></tr>
+    <tr><td class="cod">PUBLICAR_PARA_EL_CELULAR.bat</td><td>Arma la copia, crea el repositorio si hace falta y lo sube a GitHub.</td></tr>
+    <tr><td class="cod">PROGRAMAR_ALERTAS.bat</td><td>Crea la tarea automática. Con la palabra <code>borrar</code> al final, la saca.</td></tr>
+    <tr><td class="cod">DIAGNOSTICO.bat</td><td>Revisa que todo funcione y muestra el informe.</td></tr>
+    <tr><td class="cod">QUE_PASO.bat</td><td>El informe completo: el registro interno antes, el diagnóstico, la actualización, el registro otra vez después, y la copia para el celular. Tarda minutos y sí actualiza. Ver la sección 15.</td></tr>
+    <tr><td class="cod">VER_EL_REGISTRO.bat</td><td>Escribe en un archivo de texto el registro interno y lo que quedó pendiente, sin bajar ni cambiar nada. Tarda segundos. Ver la sección 15.</td></tr>
+    <tr><td class="cod">INSTALAR_TRADUCTOR_SIN_INTERNET.bat</td><td>Instala Argos. Una sola vez, opcional.</td></tr>
+    <tr><td class="cod">APAGAR_LA_PANTALLA.bat</td><td>Mientras está enchufada: que la pantalla se apague a los 5 minutos y que la máquina no se suspenda nunca. Con la palabra <code>deshacer</code> al final, lo deja como estaba.</td></tr>
+  </table>
+</section>
+
+<!-- ===================================================== 13. PROBLEMAS -->
+<section class="seccion" id="problemas">
+  <h2><span class="n">13</span>Si algo no anda</h2>
+
+  <p class="entrada">
+    Lo primero, siempre: doble clic en <code>DIAGNOSTICO.bat</code>. Revisa siete
+    cosas en orden —la versión de Python, que estén las carpetas, que la base de
+    datos abra y esté sana, que kremlin.ru responda y el feed se lea bien, que el
+    léxico de temas esté cargado, que el traductor esté listo y si existe la
+    tarea programada— y marca cada una con <i>ok</i> o con dos signos de
+    admiración. Al final te dice cuántos problemas encontró.
+  </p>
+
+  <table class="problemas">
+    <tr><th>Qué pasa</th><th>Qué hacer</th></tr>
+
+    <tr>
+      <td>Windows muestra «Windows protegió su PC» al abrir un <code>.bat</code></td>
+      <td>Clic en <b>Más información</b> y después en <b>Ejecutar de todas
+        formas</b>. Para que no vuelva a preguntar: clic derecho en el archivo →
+        <b>Propiedades</b> → marcá <b>Desbloquear</b> → <b>Aceptar</b>.</td>
+    </tr>
+    <tr>
+      <td>La primera vez tarda mucho en abrir</td>
+      <td>Es normal y pasa una sola vez. Si en la ventana negra dice
+        <i>Descomprimiendo el archivo por primera vez</i>, está desarmando el
+        <code>.gz</code> del archivo; tarda alrededor de un minuto y después borra
+        el comprimido. Y si abrís una base guardada de una versión anterior del
+        programa, el índice de búsqueda se rehace solo: son unos segundos más,
+        también una sola vez.</td>
+    </tr>
+    <tr>
+      <td>La consola dice que no encuentra Python</td>
+      <td>Instalalo desde <code>python.org</code> y, en el instalador, marcá
+        <b>Add python.exe to PATH</b> antes de apretar <i>Install</i>. Después
+        volvé a ejecutar <code>INSTALAR.bat</code>.</td>
+    </tr>
+    <tr>
+      <td>El diagnóstico dice «sin acceso» a kremlin.ru</td>
+      <td>Puede ser tu conexión, un corte del sitio o un bloqueo de red. El
+        programa ya reintenta cuatro veces y prueba por HTTPS y por HTTP antes de
+        darse por vencido. Probá abrir <code>en.kremlin.ru</code> en el navegador:
+        si tampoco abre, no es el programa. Lo que ya está bajado se sigue leyendo
+        igual, sin internet.</td>
+    </tr>
+    <tr>
+      <td>El diagnóstico dice «el feed vino vacío» o «puede haber cambiado el
+        formato»</td>
+      <td>Eso es más serio: el sitio respondió pero no como el programa espera. Si
+        el Kremlin cambió la estructura del feed, hay que tocar el código. Guardá
+        la pantalla del diagnóstico: ahí está la pista de qué cambió.</td>
+    </tr>
+    <tr>
+      <td>La bajada se cortó a la mitad</td>
+      <td>No perdiste nada. El programa anota por qué página iba: volvé a apretar
+        <b>Bajar el archivo</b> o corré <code>bajar</code> otra vez y sigue desde
+        ahí. Con <code>estado</code> ves en qué página quedó. Si fallan ocho
+        páginas seguidas, el programa se detiene solo en vez de seguir golpeando
+        el servidor.</td>
+    </tr>
+    <tr>
+      <td>La traducción de noche no arrancó o cortó enseguida</td>
+      <td>Casi siempre es que el <b>Traductor del archivo</b> no es Argos o que
+        Argos no está instalado: la consola te lo dice en la primera línea. Corré
+        <code>INSTALAR_TRADUCTOR_SIN_INTERNET.bat</code>, que lo instala y lo
+        deja elegido. Si cortó diciendo «demasiados errores seguidos», son cinco
+        discursos que no pudo traducir: quedan marcados, el programa no los
+        vuelve a intentar y la próxima tanda sigue con los demás.</td>
+    </tr>
+    <tr>
+      <td>«Se agotó la cuota mensual de DeepL»</td>
+      <td>Usaste los 500.000 caracteres del mes. Tres salidas: esperar al mes que
+        viene, pasar a Claude o volver a Argos, que no tiene límite. Lo que ya
+        tradujiste queda guardado y no se vuelve a gastar. Si se te agotó rápido,
+        fijate que no hayas puesto DeepL como <b>Traductor del archivo</b> y
+        dejado <code>traducir --todo</code> corriendo.</td>
+    </tr>
+    <tr>
+      <td>«DeepL rechazó la clave» o «Anthropic rechazó la clave»</td>
+      <td>La clave está mal copiada. En DeepL, fijate que termine en
+        <code>:fx</code> si es del plan gratuito y que no se haya cortado el
+        final. Volvé a copiarla completa y pegala de nuevo en Ajustes.</td>
+    </tr>
+    <tr>
+      <td>No aparece el botón «Rehacer mejor»</td>
+      <td>Aparece solo cuando el discurso ya está traducido con un motor distinto
+        del que tenés en <b>Traductor de los discursos nuevos</b>, y ese motor
+        está configurado. Si ahí tenés Argos, o si tenés DeepL sin la clave
+        cargada, no hay con qué mejorar: poné DeepL o Claude y pegá la clave, y
+        el botón aparece.</td>
+    </tr>
+    <tr>
+      <td>El puerto está ocupado: la consola muestra un error al abrir la app</td>
+      <td>Casi siempre es que el programa ya está corriendo en otra ventana:
+        buscá la ventana negra abierta, o probá entrar directo a
+        <code>http://127.0.0.1:7717/</code>. Si es otro programa el que ocupa el
+        puerto, cambiá el tuyo: <code>servir --puerto 8080</code> para probar, o
+        <code>configurar --puerto 8080</code> para dejarlo fijo.</td>
+    </tr>
+    <tr>
+      <td>La app dice «No encuentro el programa local ni un archivo de datos»</td>
+      <td>Se cerró la ventana negra. Doble clic en <code>VERBOSTROIKA.bat</code> y
+        recargá la página del navegador.</td>
+    </tr>
+    <tr>
+      <td>La entrada no suena</td>
+      <td>Es a propósito: <b>VERBOSTROIKA no hace ningún ruido</b>. Antes
+        sonaba La Internacional en la entrada; se sacó, junto con el botón de
+        encenderla. El programa no reproduce ni genera ningún sonido.</td>
+    </tr>
+    <tr>
+      <td>El diagnóstico dice que la búsqueda avanzada está en «no»</td>
+      <td>Tu Python trae un SQLite sin el índice de texto completo. El programa no
+        se rompe: usa una búsqueda simple, que encuentra palabras pero no resalta
+        el fragmento. Se arregla instalando Python desde <code>python.org</code>
+        en vez de usar el que viniera con otra cosa.</td>
+    </tr>
+    <tr>
+      <td>El aviso de Windows no aparece</td>
+      <td>Probalo desde <b>Ajustes → Probar el aviso</b>, que te dice qué pasó.
+        Revisá que las notificaciones del sistema estén habilitadas y que no
+        tengas la asistencia de concentración prendida. Aunque la notificación
+        falle, el aviso igual queda escrito en
+        <code>datos\NOVEDADES.txt</code>.</td>
+    </tr>
+    <tr>
+      <td>No sé si la tarea automática está corriendo</td>
+      <td>Mirá si existe <code>datos\CORRIDAS.txt</code>. Una corrida sin
+        ventana lo escribe siempre que arranca, así que si el archivo no está, la
+        tarea no arrancó nunca; y si está, adentro dice qué hizo cada corrida y
+        con qué error se cortó, si se cortó. El diagnóstico, por su lado, te dice
+        si la tarea <i>existe</i>, que no es lo mismo que si corre.</td>
+    </tr>
+    <tr>
+      <td>Entró un discurso nuevo y está en inglés</td>
+      <td>Pasa cuando el discurso se pasa del tope de palabras o cuando no hay
+        traductor configurado, y el aviso te lo dice con un
+        <i>(todavía sin traducir)</i>. No hace falta hacer nada: la próxima
+        actualización lo repesca sola, porque vuelve sobre los últimos 45 días y
+        completa lo que haya quedado a medio. Si querés el motivo exacto, doble
+        clic en <code>VER_EL_REGISTRO.bat</code>: ahí está anotado, con las
+        palabras que tiene el discurso y cuál es el tope.</td>
+    </tr>
+    <tr>
+      <td>El mensaje de Telegram no llega</td>
+      <td>Tres causas, por orden de frecuencia: no le escribiste nunca a tu bot
+        (Telegram no deja que el bot escriba primero), el chat id quedó con la
+        coma pegada, o el token está incompleto.</td>
+    </tr>
+    <tr>
+      <td>Al publicar, «no se pudo subir»</td>
+      <td>Dos motivos casi siempre. Que el repositorio no exista: crealo en
+        <code>github.com/new</code>, público y sin README, con el nombre
+        <code>verbostroika</code>. O que git no sepa quién sos: corré
+        <code>git config --global user.name "Tu Nombre"</code> y
+        <code>git config --global user.email tu@correo</code>, y después
+        <code>gh auth login</code>.</td>
+    </tr>
+    <tr>
+      <td>La dirección de GitHub Pages da «404»</td>
+      <td>Falta encender Pages, o todavía no terminó de publicar. Entrá a
+        <i>Settings → Pages</i> del repositorio y revisá que diga <b>Deploy from a
+        branch</b>, rama <code>main</code>, carpeta <code>/ (root)</code>. Después
+        esperá un minuto y recargá.</td>
+    </tr>
+    <tr>
+      <td>En el celular no encuentro una frase que sé que está</td>
+      <td>En el teléfono la búsqueda es por título, copete, lugar y orador, no por
+        el texto completo de los discursos. Para buscar una frase adentro del
+        texto, la computadora.</td>
+    </tr>
+    <tr>
+      <td>El PDF sale en inglés</td>
+      <td>Porque estabas leyendo el original. El PDF sale en el idioma que tenés
+        en pantalla: apretá <b>Ver en español</b> primero y después armalo.</td>
+    </tr>
+    <tr>
+      <td>Al compartir no se abre la hoja de Windows</td>
+      <td>Tu navegador no permite mandar archivos. No es una falla: el programa te
+        abre su propio panel para guardar el PDF y adjuntarlo a mano. Con Edge o
+        Chrome al día en Windows 11 suele funcionar directo.</td>
+    </tr>
+    <tr>
+      <td>No encuentro un discurso que sé que existe</td>
+      <td>Tres cosas para revisar. Que no te haya quedado un filtro puesto: la
+        marca de arriba a la izquierda limpia todo. Que la bajada esté completa:
+        <code>estado</code> te lo dice. Y que entre en el alcance del archivo, que
+        es solo lo que dijo Putin como presidente: entre el 7 de mayo de 2008 y el
+        7 de mayo de 2012 el presidente fue Medvédev, así que ese período no está,
+        y los discursos de Medvédev tampoco.</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ===================================================== 14. CARPETAS -->
+<section class="seccion" id="carpetas">
+  <h2><span class="n">14</span>Dónde está cada cosa</h2>
+
+  <p class="entrada">
+    El programa no escribe nada fuera de su propia carpeta. Si querés
+    respaldarlo, copiás la carpeta entera y listo; si querés mudarlo a otra
+    computadora, lo mismo —con Python instalado del otro lado, funciona.
+  </p>
+
+  <h3>En la raíz</h3>
+  <table class="carpetas">
+    <tr><th>Archivo</th><th>Qué es</th></tr>
+    <tr><td>VERBOSTROIKA.bat</td><td>Abre la app. El de todos los días.</td></tr>
+    <tr><td>INSTALAR.bat</td><td>La instalación de la primera vez.</td></tr>
+    <tr><td>ACTUALIZAR_AHORA.bat</td><td>Busca novedades una vez, ahora.</td></tr>
+    <tr><td>TRADUCIR_DE_NOCHE.bat</td><td>Traduce el archivo entero mientras dormís.</td></tr>
+    <tr><td>SEGUIR_TRADUCIENDO.bat</td><td>Lo mismo, sin corte de horas: sigue hasta terminar.</td></tr>
+    <tr><td>TRAER_LUGARES_Y_ETIQUETAS.bat</td><td>Trae el lugar y las etiquetas oficiales de los discursos viejos.</td></tr>
+    <tr><td>ARREGLAR_TITULOS.bat</td><td>Rehace los títulos ya guardados con las reglas nuevas, después de mostrarte qué cambiaría.</td></tr>
+    <tr><td>PUBLICAR_PARA_EL_CELULAR.bat</td><td>Arma y sube la copia para el teléfono.</td></tr>
+    <tr><td>PROGRAMAR_ALERTAS.bat</td><td>Crea o borra la tarea automática.</td></tr>
+    <tr><td>DIAGNOSTICO.bat</td><td>Revisa que todo funcione.</td></tr>
+    <tr><td>QUE_PASO.bat</td><td>El informe completo de qué está pasando, en <code>datos\QUE_PASO.txt</code>.</td></tr>
+    <tr><td>VER_EL_REGISTRO.bat</td><td>El registro interno y lo que quedó pendiente, en <code>datos\REGISTRO.txt</code>. Solo lee.</td></tr>
+    <tr><td>INSTALAR_TRADUCTOR_SIN_INTERNET.bat</td><td>Instala Argos.</td></tr>
+    <tr><td>APAGAR_LA_PANTALLA.bat</td><td>Que la pantalla se apague sola y la máquina no se suspenda, estando enchufada.</td></tr>
+    <tr><td>LEEME.md</td><td>Un resumen de una página, para arrancar sin leer el manual.</td></tr>
+    <tr><td>LICENCIA.txt</td><td>La licencia del programa: MIT, es decir, podés hacer lo que quieras con él.</td></tr>
+    <tr><td>AVISOS_DE_TERCEROS.txt</td><td>Lo importante para publicar o vender: de dónde salen los textos y con qué autorización, las licencias de las tipografías, qué sale de tu computadora y el aviso sobre los símbolos comunistas en otros países.</td></tr>
+    <tr><td>requirements.txt<br>pyproject.toml</td><td>La ficha técnica del programa para Python. Dicen, entre otras cosas, que no tiene ninguna dependencia obligatoria.</td></tr>
+  </table>
+
+  <h3>Las carpetas</h3>
+  <table class="carpetas">
+    <tr><th>Carpeta</th><th>Qué guarda</th></tr>
+    <tr>
+      <td>datos\</td>
+      <td><b>Lo tuyo. Es la que hay que respaldar.</b>
+        <code>verbostroika.db</code> es el archivo completo: los 9.124
+        discursos, las traducciones, los temas y el índice de búsqueda, todo en
+        un solo archivo de 233 MB. Si en vez de eso ves un
+        <code>verbostroika.db.gz</code>, es que todavía no abriste el
+        programa: la primera vez lo descomprime solo y borra el comprimido.
+        <code>configuracion.json</code> guarda los dos motores elegidos, las
+        claves y el bot de Telegram. <code>NOVEDADES.txt</code> es el último aviso.
+        <code>CORRIDAS.txt</code> es el rastro de las corridas automáticas, y
+        <code>QUE_PASO.txt</code> y <code>REGISTRO.txt</code> los dos informes
+        que escriben los botones del mismo nombre: los tres son de texto, se
+        abren con el Bloc de notas y se pueden borrar.
+        <code>prueba.db</code> la crean las pruebas automáticas y se puede
+        borrar.</td>
+    </tr>
+    <tr>
+      <td>web\</td>
+      <td>La app: <code>index.html</code>, <code>estilo.css</code>,
+        <code>app.js</code> (la pantalla), <code>intro.js</code> (la entrada y la
+        la entrada), <code>pdf.js</code> (el generador de PDF, escrito a mano, sin
+        bibliotecas), <code>sw.js</code> (para que la app abra sin internet), más
+        <code>iconos\</code> —donde está <code>sello.svg</code>, el emblema— y
+        <code>tipografias\</code> con Oswald, Russo One y Stalinist One
+        incluidas, cada una con su licencia.</td>
+    </tr>
+    <tr>
+      <td>verbostroika\</td>
+      <td>El código. <code>cli.py</code> son los comandos;
+        <code>servidor.py</code> el servidor local y la API; <code>db.py</code> la
+        base y la búsqueda; <code>archivo.py</code> las operaciones grandes
+        (bajar, clasificar, traducir, actualizar); <code>publicar.py</code> la
+        copia para el celular; <code>alertas.py</code> los avisos;
+        <code>config.py</code> la configuración; <code>texto.py</code> el manejo
+        de párrafos. En <code>fuentes\kremlin.py</code> está el lector del feed;
+        en <code>temas\</code> el léxico y el clasificador; en
+        <code>traduccion\</code> los tres motores, el glosario político y
+        <code>titulos.py</code>, el traductor de títulos por reglas.</td>
+    </tr>
+    <tr>
+      <td>sitio\</td>
+      <td>La copia para el celular, con el repositorio de git adentro. La crea
+        <code>PUBLICAR_PARA_EL_CELULAR.bat</code> la primera vez.</td>
+    </tr>
+    <tr>
+      <td>salida\</td>
+      <td>Lo que generás con <code>exportar</code> y con <code>pedido</code>. Se
+        puede vaciar sin problema.</td>
+    </tr>
+    <tr>
+      <td>pruebas\</td>
+      <td>Las nueve pruebas automáticas y las muestras reales contra las que
+        corren. No hacen falta para usar el programa, pero sirven para verificar
+        que una modificación no rompió nada.</td>
+    </tr>
+    <tr>
+      <td>documentacion\</td>
+      <td>Este manual, <i>Lo que falta</i> y <i>Lo que tiene</i>, en HTML y en
+        PDF, más el guion que los convierte.</td>
+    </tr>
+    <tr>
+      <td>herramientas\</td>
+      <td><code>armar_muestra.py</code>, que regenera la copia chica de
+        <code>web\datos\muestra.json</code>; <code>mirar_registro.py</code>, que
+        lee el registro interno y lo que quedó pendiente —es lo que usan
+        <code>VER_EL_REGISTRO.bat</code> y <code>QUE_PASO.bat</code>—; y
+        <code>cola_de_archivo.py</code>, que muestra el final de un archivo de
+        texto. Los tres solo leen.</td>
+    </tr>
+  </table>
+
+  <div class="nota">
+    <span class="rotulo">El respaldo mínimo</span>
+    <p>
+      Copiá la carpeta <code>datos</code>. Ahí está todo lo que no se puede
+      volver a conseguir rápido: el archivo bajado y las noches de traducción. El
+      resto del programa se vuelve a copiar en un segundo. Si la carpeta
+      <code>datos</code> va a una nube compartida, acordate de que la clave del
+      traductor está en texto plano dentro de <code>configuracion.json</code>.
+    </p>
+  </div>
+
+  <div class="nota">
+    <span class="rotulo">Los archivos de texto que aparecen en <code>datos</code></span>
+    <p>
+      Ninguno de los cuatro —<code>NOVEDADES.txt</code>,
+      <code>CORRIDAS.txt</code>, <code>QUE_PASO.txt</code> y
+      <code>REGISTRO.txt</code>— hace falta para que el programa funcione. Son
+      para leerlos vos. Qué dice cada uno está en la sección que sigue.
+    </p>
+  </div>
+</section>
+
+<!-- ===================================================== 15. REGISTRO -->
+<section class="seccion" id="registro">
+  <h2><span class="n">15</span>Ver qué pasó por dentro</h2>
+
+  <p class="entrada">
+    El programa anota lo que le pasa: las páginas que fallaron al bajar, las
+    traducciones que no salieron, los discursos que se saltearon y por qué. Eso
+    estaba desde el principio, pero vivía en una tabla adentro de la base de
+    datos y no había forma de leerlo. Ahora hay dos botones que lo sacan a un
+    archivo de texto. Uno <b>solo lee</b> y tarda segundos; el otro, además de
+    leer, actualiza y publica, y tarda minutos. Conviene saber cuál es cuál antes
+    de apretar.
+  </p>
+
+  <h3>VER_EL_REGISTRO.bat, el rápido</h3>
+  <p>
+    Doble clic y en unos segundos queda escrito
+    <code>datos\REGISTRO.txt</code>. Es el que conviene usar cuando hay una
+    pregunta concreta: por qué este discurso está en inglés, qué pasó anoche,
+    cuánto falta. Adentro hay seis cosas, en este orden:
+  </p>
+  <ul class="sin">
+    <li><b>Los ajustes de traducción.</b> Si la traducción automática está
+      prendida, qué motor está puesto para el archivo y qué motor para los
+      discursos nuevos, y cuál es el tope de palabras. De las claves dice
+      únicamente si están <i>puestas</i> o <i>vacías</i>: la clave en sí no se
+      escribe nunca en el informe.</li>
+    <li><b>Las últimas 40 anotaciones del registro</b>, de la más nueva a la más
+      vieja, cada una con la fecha y la hora. Acá aparecen las
+      <code>traduccion_pendiente</code> de los discursos que se pasaron del tope,
+      y los errores del traductor y de las páginas del Kremlin.</li>
+    <li><b>Los discursos sin traducir</b>, con la fecha, las palabras y el
+      título. Los que no son de Putin van marcados
+      <i>[no es de Putin]</i>: esos no se traducen a propósito, así que ver esa
+      marca es ver que el programa está haciendo lo que tiene que hacer.</li>
+    <li><b>Cuántos títulos quedan sin traducir.</b> Un número, nada más.</li>
+    <li><b>Los recientes a los que les falta el lugar y el tipo</b>, que es la
+      marca de una actualización que se cortó antes de leer la página de ese
+      discurso.</li>
+    <li><b>El final de <code>CORRIDAS.txt</code></b>, si ese archivo existe: las
+      últimas corridas automáticas, con lo que hicieron o el error que las
+      cortó.</li>
+  </ul>
+
+  <h3>QUE_PASO.bat, el completo</h3>
+  <p>
+    Este hace bastante más, y por eso tarda bastante más: minutos, no segundos.
+    En orden, escribe todo en <code>datos\QUE_PASO.txt</code>: la versión de
+    Python, el registro interno <b>antes</b> de tocar nada, el diagnóstico de
+    siete puntos —el que prueba en vivo hasta el feed del Kremlin—, la
+    actualización, el registro interno otra vez <b>después</b> de actualizar, y
+    por último la copia para el celular.
+  </p>
+  <p>
+    Los dos registros, el de antes y el de después, son el punto. Puestos uno al
+    lado del otro muestran qué cambió esa actualización: cuántos discursos
+    entraron, cuántos tradujo, qué repescó de los días anteriores y qué quedó
+    pendiente. A diferencia del otro, <b>este sí actualiza y publica</b>, así que
+    no es para mirar y nada más.
+  </p>
+  <p>
+    Igual que el otro, <b>no escribe las claves</b> en el informe: dice si están
+    cargadas y nada más. Eso importa porque este es el archivo que se manda
+    cuando hay que pedir ayuda: se puede pasar completo sin entregar la clave de
+    DeepL ni la de Claude ni el token de Telegram.
+  </p>
+
+  <h3>Cuál usar</h3>
+  <table>
+    <tr><th>Si lo que querés es</th><th>Entonces</th></tr>
+    <tr>
+      <td>Saber por qué un discurso está en inglés o sin lugar</td>
+      <td><code>VER_EL_REGISTRO.bat</code>. La respuesta está en las anotaciones
+        y en la lista de sin traducir.</td>
+    </tr>
+    <tr>
+      <td>Saber si la tarea automática corrió</td>
+      <td><code>VER_EL_REGISTRO.bat</code>, y mirar el final de
+        <code>CORRIDAS.txt</code> que copia al pie. Si no copia nada, ese archivo
+        no existe y la tarea no arrancó nunca.</td>
+    </tr>
+    <tr>
+      <td>Revisar que todo funcione, conexión incluida</td>
+      <td><code>DIAGNOSTICO.bat</code>, que lo muestra en pantalla, o
+        <code>QUE_PASO.bat</code>, que además lo deja escrito.</td>
+    </tr>
+    <tr>
+      <td>Mandarle a alguien todo lo que necesita para ayudarte</td>
+      <td><code>QUE_PASO.bat</code> y pasar <code>datos\QUE_PASO.txt</code>. No
+        hace falta copiar nada a mano ni sacar fotos de la pantalla.</td>
+    </tr>
+  </table>
+
+  <div class="nota">
+    <span class="rotulo">Qué quiere decir cada clase de anotación</span>
+    <p>
+      <code>actualizar</code>: una actualización terminada, con cuántos
+      discursos nuevos entraron, cuántos se tradujeron y cuántos se repescaron.
+      <code>traduccion_pendiente</code>: un discurso que se pasó del tope de
+      palabras y quedó para traducir aparte; dice cuántas palabras tiene y cuál
+      es el tope. <code>traduccion_error</code>: el traductor falló con ese
+      discurso. <code>enriquecer_error</code>: no se pudo leer la página de ese
+      discurso en kremlin.ru, así que quedó sin lugar ni etiquetas.
+      <code>ingesta</code>: una bajada del archivo, con las altas y los fallos.
+      <code>tipos</code> y <code>titulos_rehechos</code>: las pasadas que
+      etiquetan el tipo y que rehacen los títulos.
+    </p>
+  </div>
+
+  <p class="pie-doc">
+    VERBOSTROIKA 1.0 · Manual de uso · 3 de diciembre de 2026<br>
+    Los textos de los discursos son del Sitio oficial del Presidente de Rusia
+    (kremlin.ru) y se reproducen citando la fuente, como esa autorización lo
+    exige.
+  </p>
+</section>
+
+</body>
+</html>

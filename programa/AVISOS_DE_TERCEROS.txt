@@ -1,0 +1,228 @@
+VERBOSTROIKA — avisos de terceros
+=================================
+Revisado el 24 de noviembre de 2026.
+
+1. CÓDIGO DE TERCEROS
+---------------------
+El programa no usa ninguna biblioteca de terceros: corre solo con la
+biblioteca estándar de Python 3.10 o más nuevo, y la app web está escrita
+sin frameworks ni bibliotecas externas (el generador de PDF es propio).
+
+Resultado del análisis de vulnerabilidades (OSV.dev, 19/11/2026):
+  0 paquetes, 0 vulnerabilidades conocidas.
+Resultado del análisis de licencias:
+  no hay paquetes instalados que analizar.
+
+
+2. TIPOGRAFÍAS INCLUIDAS
+------------------------
+Las tres están en web/tipografias/, las tres tienen licencia SIL Open Font
+License 1.1 y las tres se incluyen con su texto de licencia, como la OFL
+exige. La OFL permite incluirlas y redistribuirlas junto con el programa,
+incluso comercialmente, siempre que no se vendan por separado (no se hace).
+En el CSS se las llama "Oswald VB", "Russo VB" y "Stalinist VB": la OFL pide
+no usar el nombre reservado para versiones modificadas y, aunque acá los
+archivos no se modificaron, el nombre propio evita cualquier confusión.
+
+Russo One — la letra de toda la interfaz
+  Copyright (c) 2011-2012, Jovanny Lemonad, con nombre reservado "Russo"
+  Licencia: web/tipografias/LICENCIA-RUSSO-ONE-OFL.txt
+
+Stalinist One — solo el logotipo de la pantalla de entrada
+  Copyright (c) 2009-2011, Alexey Maslov y Jovanny Lemonad,
+  con nombre reservado "Stalinist"
+  Licencia: web/tipografias/LICENCIA-STALINIST-ONE-OFL.txt
+
+Oswald — los titulares
+  Copyright 2016 The Oswald Project Authors
+  https://github.com/googlefonts/OswaldFont
+  Licencia: web/tipografias/LICENCIA-OSWALD-OFL.txt
+
+Las demás tipografías (Constantia, Cambria, Georgia, Times New Roman,
+Arial) no se incluyen: se usan solo si ya están instaladas en la
+computadora. El PDF usa las catorce tipografías estándar del formato PDF,
+que no se incrustan ni requieren licencia.
+
+
+3. EL SONIDO: NO HAY
+--------------------
+La pantalla de entrada dura tres segundos y es MUDA. El programa no
+incluye, no reproduce y no genera ningún sonido, y no tiene botón de
+sonido.
+
+Antes tocaba los primeros compases de La Internacional, sintetizados en el
+momento con el generador de sonido del navegador. Nunca hubo una grabación
+ajena y la melodía está en dominio público, así que no era un problema de
+derechos: se sacó por dos razones distintas. Un programa que arranca
+haciendo ruido es un problema en una oficina. Y esa melodía es un símbolo
+político que no tiene nada que ver con lo que el programa guarda, que son
+discursos del presidente ruso actual.
+
+Con la música se fueron también el botón de encenderla y el interruptor de
+Ajustes. La entrada entera se puede apagar desde Ajustes.
+
+
+4. TRADUCTOR SIN INTERNET (OPCIONAL)
+------------------------------------
+Solo si ejecutás INSTALAR_TRADUCTOR_SIN_INTERNET.bat se instala:
+  argostranslate   MIT (el archivo LICENSE del paquete; en PyPI figura
+                   como UNKNOWN)
+  ctranslate2      MIT
+  sacremoses       MIT
+  spacy            MIT
+  sentencepiece    Apache 2.0
+  stanza           Apache 2.0
+  minisbd          AGPL-3.0   <-- copyleft fuerte, ver abajo
+y las dependencias de esos paquetes (numpy, torch y otras), permisivas.
+Licencias verificadas sobre los paquetes instalados el 24/11/2026, no
+solo sobre los metadatos de PyPI.
+
+ATENCIÓN, CAMBIO RESPECTO DE LA REVISIÓN DEL 19/11/2026: aquella decía
+que ninguna dependencia del traductor era copyleft fuerte. Ya no es
+cierto. argostranslate 1.11.0 exige minisbd, y minisbd 0.9.5 es
+AGPL-3.0 (se leyó el archivo LICENSE del paquete, no la ficha de PyPI).
+
+Qué significa en la práctica, hoy:
+  - minisbd NO se distribuye con el programa. Lo instala cada quien en
+    su computadora con ese .bat.
+  - VERBOSTROIKA no lo modifica ni lo incluye en el repositorio.
+  - Lo que se publica en GitHub Pages es HTML y JSON estáticos: ahí no
+    va Python ni traductor.
+  - El servidor local escucha en 127.0.0.1, no en la red.
+La cláusula de red de la AGPL apunta a ofrecer por red un servicio
+modificado. Hasta dónde llega esa obligación es una PREGUNTA LEGAL y la
+decide un abogado, no este archivo. Si alguna vez se empaqueta el
+traductor junto al programa para distribuirlo, hay que preguntar antes.
+
+Vulnerabilidad conocida, anotada el 24/11/2026: stanza 1.10.1 tiene
+CVE-2026-54499 (alta), ejecución de código al cargar un modelo
+manipulado. Se arregla en stanza 1.12.2, pero argostranslate 1.11.0
+clava la versión 1.10.1, así que no se puede subir sin romper la
+instalación. Para que pase hace falta que el índice oficial de Argos
+esté comprometido o que la descarga sea interceptada. Se revisa de
+nuevo cuando argostranslate afloje esa dependencia:
+  pip install --upgrade argostranslate
+
+Revisado de nuevo el 02/12/2026: argostranslate sigue en 1.11.0 y sigue
+pidiendo stanza==1.10.1, así que todo lo de arriba queda igual. El análisis
+de vulnerabilidades del programa en sí volvió a dar 0 paquetes y 0
+vulnerabilidades (sigue sin dependencias: biblioteca estándar y nada más).
+
+
+5. CONTENIDO: LOS DISCURSOS
+---------------------------
+Los textos son del sitio oficial del Presidente de Rusia (kremlin.ru).
+La página de condiciones de uso del sitio
+(http://en.kremlin.ru/about/copyrights) dice que todos los materiales
+pueden reproducirse en cualquier medio, en internet o en cualquier otro
+soporte, sin límite de cantidad ni de plazo, y que la única condición es
+citar la fuente original, sin necesidad de pedir autorización previa.
+
+Por eso el programa:
+  - cita la fuente en cada PDF, en cada página del PDF, en el pie de cada
+    discurso en pantalla y en el texto que se copia al portapapeles;
+  - incluye siempre el enlace a la página original;
+  - aclara cuándo el texto en español es una traducción automática.
+
+El programa respeta robots.txt del sitio (el feed y las transcripciones no
+están excluidos; /search sí lo está y no se usa) y espera entre pedido y
+pedido para no sobrecargar el servidor.
+
+Las traducciones al español que genera el programa son obra derivada de
+esos textos: la misma autorización las cubre, con la misma condición de
+citar la fuente.
+
+
+6. LOS SÍMBOLOS: QUÉ HAY Y QUÉ SE SACÓ
+---------------------------------------
+El programa NO usa ningún emblema soviético. Lo que había se sacó:
+
+  - la hoz y el martillo, que estaba en el ícono, en el sello y en la tapa
+    de los PDF;
+  - las dos estrellas rojas del anillo del sello;
+  - el abanico de rayos girando del fondo de la entrada, que es el recurso
+    más repetido del cartel soviético;
+  - las rayas diagonales de la cabecera;
+  - La Internacional (ver el punto 3).
+
+No hay caras, nombres ni retratos de ninguna persona histórica.
+
+Lo que hay ahora es dibujo propio, hecho para este programa:
+
+  - El ícono son las tres franjas de la bandera rusa (blanco, azul y rojo)
+    con las comillas angulares encima. En ruso las comillas se escriben
+    « », igual que en castellano: dicen lo único que hace el programa,
+    que es citar lo que se dijo.
+  - El sello es un libro abierto entre comillas, con el nombre en los dos
+    arcos. Sin emblema de ningún Estado ni de ningún partido.
+  - Los colores de toda la aplicación son los tres de la bandera rusa.
+
+Una bandera nacional no es una marca registrada y no tiene dueño: usar sus
+colores no requiere permiso de nadie.
+
+Queda un punto a la vista, para que lo decidas vos: una de las tres
+tipografías se llama "Stalinist One". Es solo el nombre del archivo y de
+la licencia, no se muestra en ninguna pantalla, y la letra en sí no tiene
+nada de soviético (es una display geométrica de la familia constructivista
+rusa). Se usa únicamente en el logotipo. Si querés que el nombre tampoco
+esté, se reemplaza por Russo One, que ya viene incluida, y el logotipo
+cambia un poco de forma.
+
+
+7. DATOS PERSONALES
+-------------------
+El programa no recolecta datos de nadie. Todo queda en tu computadora, en
+la carpeta datos/. No hay analítica, ni telemetría, ni envío de
+estadísticas.
+
+Lo único que sale de tu computadora es:
+  - los pedidos al sitio del Kremlin para bajar las transcripciones;
+  - el texto que se manda al traductor que vos elijas (DeepL o Claude), y
+    solo si elegiste uno de esos dos. Con Argos no sale nada;
+  - el aviso a Telegram, solo si lo configurás.
+
+Las claves de los traductores se guardan en datos/configuracion.json, en
+texto plano, en tu computadora. Si compartís o respaldás esa carpeta,
+acordate de que ahí están. También se pueden poner como variables de
+entorno (DEEPL_API_KEY, ANTHROPIC_API_KEY) para que no queden en disco.
+
+Los discursos son declaraciones públicas de funcionarios en ejercicio: no
+hay datos personales de particulares en el archivo.
+
+
+8. PUBLICAR LA COPIA DEL CELULAR
+--------------------------------
+PUBLICAR_PARA_EL_CELULAR.bat sube una copia del archivo a GitHub Pages, que
+con cuenta gratuita solo publica desde repositorios públicos. Es decir: lo
+que subas queda a la vista de cualquiera.
+
+Eso está permitido por la licencia del Kremlin, que autoriza reproducir sus
+materiales sin límite de cantidad ni de plazo citando la fuente, y la copia
+publicada la cita en cada discurso y en cada PDF. Las traducciones al español
+son obra derivada de esos textos y quedan cubiertas por la misma
+autorización, con la misma condición.
+
+Dos cosas para tener presentes:
+  - El sitio publicado no puede pasar de 1 GB, el límite de GitHub Pages.
+    El archivo completo en español ronda los 100 MB, así que entra holgado.
+  - El ícono de la hoz y el martillo queda público: vale lo dicho en el
+    punto 6 sobre los países que restringen los símbolos comunistas.
+
+
+9. SEGURIDAD
+------------
+El servidor local escucha solo en 127.0.0.1 (tu propia computadora) y
+rechaza los pedidos que llegan con otro nombre de equipo, que es la
+defensa contra el ataque de "reenlace de DNS". No sirve archivos fuera de
+la carpeta web/. Ambas cosas están cubiertas por pruebas automáticas
+(pruebas/prueba_servidor.py).
+
+Si activás "escuchar en la red local" para abrir la app desde el celular,
+cualquiera conectado a tu red wifi puede entrar y leer el archivo. No hay
+contraseña. Es para una red propia, no para una red compartida.
+
+Este programa es de uso personal, así que la revisión fue la breve que
+acordamos: análisis de dependencias y de licencias, revisión del servidor
+local y de lo que sale de la computadora. Si alguna vez lo vas a vender o
+publicar, corresponde la revisión completa, con el análisis de código de
+Claude Security.

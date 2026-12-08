@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"
+     role="img" aria-label="Sello de VERBOSTROIKA: una matrioska">
+  <defs>
+    <path id="sl-arriba" d="M 100 100 m -70 0 a 70 70 0 0 1 140 0" fill="none"/>
+    <path id="sl-abajo" d="M 100 100 m -82 0 a 82 82 0 0 0 164 0" fill="none"/>
+  </defs>
+
+  <circle cx="100" cy="100" r="98" fill="#0039A6"/>
+  <circle cx="100" cy="100" r="92" fill="none" stroke="#F2F2F2" stroke-width="2.5"/>
+  <circle cx="100" cy="100" r="62" fill="#F2F2F2"/>
+  <circle cx="100" cy="100" r="62" fill="none" stroke="#D52B1E" stroke-width="2"/>
+
+  <!-- los rombos que separan los dos arcos del anillo -->
+  <g fill="#D52B1E">
+    <path d="M20 94 L26 100 L20 106 L14 100 Z"/>
+    <path d="M180 94 L186 100 L180 106 L174 100 Z"/>
+  </g>
+
+  <g transform="translate(100 100) scale(1.0) translate(-50 -50)">
+    <path d="M50 14 C57 14 62 20 62 28 C62 32 60 36 58 38 C71 44 78 57 78 69 C78 80 65 87 50 87 C35 87 22 80 22 69 C22 57 29 44 42 38 C40 36 38 32 38 28 C38 20 43 14 50 14 Z" fill="#0039A6"/>
+  <g transform="translate(50 58) scale(0.62) translate(-50 -58)">
+    <path d="M50 14 C57 14 62 20 62 28 C62 32 60 36 58 38 C71 44 78 57 78 69 C78 80 65 87 50 87 C35 87 22 80 22 69 C22 57 29 44 42 38 C40 36 38 32 38 28 C38 20 43 14 50 14 Z" fill="#F2F2F2"/>
+    <rect x="31" y="59" width="38" height="9" fill="#D52B1E"/>
+  </g>
+  </g>
+
+  <g fill="#F2F2F2" font-family="Oswald VB, Arial Narrow, Impact, sans-serif"
+     font-size="15" font-weight="500" letter-spacing="3.2">
+    <text><textPath href="#sl-arriba" startOffset="50%" text-anchor="middle">
+      ВЕРБОСТРОЙКА</textPath></text>
+    <text font-size="11" letter-spacing="2.2"><textPath href="#sl-abajo"
+      startOffset="50%" text-anchor="middle">ARCHIVO DE DISCURSOS</textPath></text>
+  </g>
+</svg>

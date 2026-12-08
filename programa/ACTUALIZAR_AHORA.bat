@@ -1,0 +1,9 @@
+@echo off
+chcp 65001 >nul
+title VERBOSTROIKA - Buscar discursos nuevos
+cd /d "%~dp0"
+set "PY=py -3"
+where py >nul 2>&1 || set "PY=python"
+%PY% -m verbostroika actualizar --avisar
+echo.
+pause

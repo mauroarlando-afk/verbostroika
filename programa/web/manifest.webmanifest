@@ -1,0 +1,19 @@
+{
+  "name": "VERBOSTROIKA — Discursos de Putin en español",
+  "short_name": "Verbostroika",
+  "description": "Archivo de los discursos, entrevistas y artículos de Vladímir Putin, traducidos al español y ordenados por temática.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1020",
+  "theme_color": "#0B1020",
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "iconos/sello.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "iconos/marca.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

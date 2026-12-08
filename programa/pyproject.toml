@@ -1,0 +1,17 @@
+[project]
+name = "verbostroika"
+version = "1.0"
+description = "Archivo de los discursos de Vladímir Putin, traducidos al español y ordenados por temática."
+requires-python = ">=3.10"
+dependencies = []
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+sin-internet = ["argostranslate>=1.9"]
+
+[project.scripts]
+verbostroika = "verbostroika.cli:principal"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

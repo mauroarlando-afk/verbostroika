@@ -1,0 +1,12 @@
+# La base de datos nunca va al repositorio: pesa 500 MB y se rearma sola
+# desde la copia publicada (programa/herramientas/base_desde_publicado.py).
+programa/datos/
+programa/salida/
+programa/sitio/
+*.db
+*.db-wal
+*.db-shm
+*.db.gz
+__pycache__/
+*.pyc
+.pytest_cache/

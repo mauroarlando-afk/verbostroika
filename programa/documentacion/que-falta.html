@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>VERBOSTROIKA — Lo que falta</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+
+@font-face {
+  font-family: "Oswald VB";
+  src: url("../web/tipografias/oswald-latin-500-normal.woff2") format("woff2");
+  font-weight: 500; font-style: normal;
+}
+@font-face {
+  font-family: "Oswald VB";
+  src: url("../web/tipografias/oswald-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal;
+}
+
+:root { --tinta: #0E0E0E; --rojo: #D52B1E; --gris: #6A665E; --linea: #C9C4BA; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  margin: 0; background: #fff; color: var(--tinta);
+  font-family: Constantia, Cambria, Georgia, serif;
+  font-size: 11pt; line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  font-weight: 700; text-transform: uppercase; line-height: 1.04;
+  letter-spacing: 0.012em; margin: 0;
+}
+
+p { margin: 0 0 9pt; }
+
+.portada { height: 245mm; display: flex; flex-direction: column; }
+.portada-marca { display: flex; align-items: flex-end; gap: 10mm; }
+.portada-marca svg { width: 30mm; height: 30mm; }
+.portada-sello {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  font-weight: 500; text-transform: uppercase; font-size: 10pt;
+  letter-spacing: 0.22em; color: var(--gris);
+}
+.barra-roja { height: 11mm; background: var(--rojo); margin: 9mm 0 0; }
+.barra-negra { height: 2.6mm; background: var(--tinta); }
+.portada h1 { font-size: 46pt; margin: 14mm 0 0; }
+.portada-bajada { font-size: 15pt; line-height: 1.35; margin: 7mm 0 0; max-width: 135mm; }
+.portada-pie { margin-top: auto; border-top: 2.6mm solid var(--tinta); padding-top: 4mm; }
+.portada-pie .dato {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase; font-size: 10.5pt; letter-spacing: 0.08em;
+}
+.portada-pie .dato span { color: var(--gris); }
+
+.bloque { break-before: page; }
+.bloque > h2 {
+  font-size: 21pt; border-top: 2.6mm solid var(--tinta);
+  padding-top: 3.5mm; margin-bottom: 5mm;
+}
+.bloque > h2 .n { color: var(--rojo); margin-right: 3mm; }
+.entrada { font-size: 12.5pt; line-height: 1.45; margin-bottom: 7mm; }
+
+.item { break-inside: avoid; margin-bottom: 8mm; }
+.item h3 {
+  font-size: 13.5pt; border-top: 0.6mm solid var(--tinta);
+  padding-top: 2.2mm; margin-bottom: 3mm;
+}
+.item p { margin: 0 0 4mm; }
+.item p:last-child { margin-bottom: 0; }
+.rot {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase; font-weight: 700; font-size: 9.5pt;
+  letter-spacing: 0.08em; color: var(--rojo); margin-right: 2.5mm;
+}
+.rot-g { color: var(--gris); }
+
+code {
+  font-family: Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 9.5pt; background: #F2F0EB; padding: 0.4mm 1.2mm;
+}
+
+.nota {
+  border-top: 1.2mm solid var(--tinta); border-bottom: 0.3mm solid var(--linea);
+  padding: 3mm 0; margin: 0 0 9pt; break-inside: avoid;
+}
+.nota .rotulo {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase; font-weight: 700; font-size: 9.5pt;
+  letter-spacing: 0.08em; color: var(--rojo); display: block; margin-bottom: 1.4mm;
+}
+.nota p:last-child { margin-bottom: 0; }
+
+ul.sin { list-style: none; margin: 0 0 9pt; padding: 0; }
+ul.sin li { padding-left: 6mm; position: relative; margin-bottom: 2mm; }
+ul.sin li::before {
+  content: ""; position: absolute; left: 0; top: 2.2mm;
+  width: 3mm; height: 0.9mm; background: var(--rojo);
+}
+
+.indice ol { list-style: none; margin: 6mm 0 0; padding: 0; }
+.indice li { border-bottom: 0.3mm solid var(--linea); padding: 2.4mm 0; display: flex; gap: 5mm; }
+.indice .n {
+  font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  font-weight: 700; color: var(--rojo); min-width: 10mm;
+}
+.indice .t { flex: 1; }
+.indice .c { color: var(--gris); font-size: 9.5pt; }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 9pt; font-size: 10pt; }
+th {
+  text-align: left; font-family: "Oswald VB", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase; font-weight: 700; font-size: 9.5pt;
+  letter-spacing: 0.05em; border-bottom: 1.2mm solid var(--tinta);
+  padding: 2mm 3mm 1.6mm 0;
+}
+td { padding: 2.2mm 3mm 2.2mm 0; border-bottom: 0.3mm solid var(--linea); vertical-align: top; }
+td:last-child, th:last-child { padding-right: 0; }
+tr { break-inside: avoid; }
+
+.pie-doc {
+  margin-top: 10mm; border-top: 2.6mm solid var(--tinta); padding-top: 3mm;
+  font-size: 9.5pt; color: var(--gris);
+}
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div class="portada-marca">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"
+     role="img" aria-label="Sello de VERBOSTROIKA: una matrioska">
+  <defs>
+    <path id="pf1-arriba" d="M 100 100 m -70 0 a 70 70 0 0 1 140 0" fill="none"/>
+    <path id="pf1-abajo" d="M 100 100 m -70 0 a 70 70 0 0 0 140 0" fill="none"/>
+  </defs>
+
+  <circle cx="100" cy="100" r="98" fill="#0039A6"/>
+  <circle cx="100" cy="100" r="92" fill="none" stroke="#F2F2F2" stroke-width="2.5"/>
+  <circle cx="100" cy="100" r="62" fill="#F2F2F2"/>
+  <circle cx="100" cy="100" r="62" fill="none" stroke="#D52B1E" stroke-width="2"/>
+
+  <!-- los rombos que separan los dos arcos del anillo -->
+  <g fill="#D52B1E">
+    <path d="M20 94 L26 100 L20 106 L14 100 Z"/>
+    <path d="M180 94 L186 100 L180 106 L174 100 Z"/>
+  </g>
+
+  <g transform="translate(100 100) scale(1.0) translate(-50 -50)">
+    <path d="M50 14 C57 14 62 20 62 28 C62 32 60 36 58 38 C71 44 78 57 78 69 C78 80 65 87 50 87 C35 87 22 80 22 69 C22 57 29 44 42 38 C40 36 38 32 38 28 C38 20 43 14 50 14 Z" fill="#0039A6"/>
+  <g transform="translate(50 58) scale(0.62) translate(-50 -58)">
+    <path d="M50 14 C57 14 62 20 62 28 C62 32 60 36 58 38 C71 44 78 57 78 69 C78 80 65 87 50 87 C35 87 22 80 22 69 C22 57 29 44 42 38 C40 36 38 32 38 28 C38 20 43 14 50 14 Z" fill="#F2F2F2"/>
+    <rect x="31" y="59" width="38" height="9" fill="#D52B1E"/>
+  </g>
+  </g>
+
+  <g fill="#F2F2F2" font-family="Oswald VB, Arial Narrow, Impact, sans-serif"
+     font-size="15" font-weight="500" letter-spacing="3.2">
+    <text><textPath href="#pf1-arriba" startOffset="50%" text-anchor="middle">
+      ВЕРБОСТРОЙКА</textPath></text>
+    <text font-size="11" letter-spacing="2.2"><textPath href="#pf1-abajo"
+      startOffset="50%" text-anchor="middle">ARCHIVO DE DISCURSOS</textPath></text>
+  </g>
+</svg>
+    <div class="portada-sello">Límites y pendientes · Versión 1.0</div>
+  </div>
+
+  <div class="barra-roja"></div>
+  <div class="barra-negra"></div>
+
+  <h1>Lo que falta</h1>
+  <p class="portada-bajada">
+    Lo que VERBOSTROIKA todavía no hace, por qué no lo hace y qué haría falta
+    para que lo hiciera. Sin adornos.
+  </p>
+
+  <div class="portada-pie">
+    <p class="dato">3 de diciembre de 2026 &nbsp;·&nbsp; <span>21 pendientes en 7 grupos</span></p>
+  </div>
+</section>
+
+<!-- ============================================ INTRO E ÍNDICE -->
+<section class="bloque indice">
+  <h2>Para qué sirve este documento</h2>
+
+  <p class="entrada">
+    Un programa terminado no es un programa completo. Esta es la lista de lo que
+    falta: límites de diseño que se eligieron a propósito, decisiones que se
+    tomaron por costo, y dos cosas que directamente hay que arreglar. Está acá
+    para que sepas qué podés decir del archivo y qué no, y para que cuando le
+    pidas algo al programa sepas de antemano si lo tiene.
+  </p>
+
+  <p>
+    Cada punto dice tres cosas: <b>qué falta</b>, <b>por qué</b> y <b>qué haría
+    falta para resolverlo</b>. Los del grupo 7 no son límites: son defectos.
+  </p>
+
+  <ol>
+    <li><span class="n">1</span><span class="t">El alcance del archivo</span><span class="c">5 puntos</span></li>
+    <li><span class="n">2</span><span class="t">La traducción</span><span class="c">3 puntos</span></li>
+    <li><span class="n">3</span><span class="t">Los datos de cada discurso</span><span class="c">3 puntos</span></li>
+    <li><span class="n">4</span><span class="t">La clasificación por temas</span><span class="c">3 puntos</span></li>
+    <li><span class="n">5</span><span class="t">El análisis del corpus</span><span class="c">2 puntos</span></li>
+    <li><span class="n">6</span><span class="t">La copia del celular</span><span class="c">3 puntos</span></li>
+    <li><span class="n">7</span><span class="t">Dos cosas que hay que arreglar</span><span class="c">2 puntos</span></li>
+  </ol>
+
+  <h3 style="font-size:13.5pt;border-top:0.6mm solid #0E0E0E;padding-top:2.2mm;margin-top:9mm">
+    Lo que estaba en esta lista y ya no está</h3>
+  <p>
+    Diez cosas que figuraban como pendientes en versiones anteriores de este
+    documento se resolvieron y salieron de acá: volver a leer una página del feed
+    ya no borra el título en español, el tipo, el lugar ni las etiquetas; una
+    búsqueda que solo excluye ahora devuelve todo menos eso; el archivo entero se
+    puede traducir de una vez con <code>traducir --todo</code>, y un discurso que
+    falla ya no traba la noche entera; la pantalla tiene los controles de orden y
+    «solo en español»; la copia para el celular existe, se
+    publica y se instala; los títulos están todos en español; el índice de
+    búsqueda viejo, que rompía al guardar una traducción, se migra solo al abrir
+    la base; los avisos de terceros ya nombran las tres tipografías y
+    la publicación en GitHub; la app guardada en el navegador se renueva sola
+    con la versión nueva; y el registro interno, que estaba y no se podía leer,
+    ahora se lee con <code>VER_EL_REGISTRO.bat</code> y con
+    <code>QUE_PASO.bat</code>, que lo escriben en un archivo de texto junto con
+    lo que haya quedado sin traducir.
+  </p>
+
+  <div class="nota" style="margin-top:9mm">
+    <span class="rotulo">Lo que sí hay</span>
+    <p>
+      Este documento es solo la cara de los faltantes. La lista de lo que el
+      programa hace está en el otro archivo, <i>Lo que tiene</i>, con los números
+      verificables al final.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================ 1. ALCANCE -->
+<section class="bloque">
+  <h2><span class="n">1</span>El alcance del archivo</h2>
+
+  <p class="entrada">
+    El programa baja una sola fuente: la sección de transcripciones del sitio
+    oficial del Presidente de Rusia, en su versión en inglés. Eso define por sí
+    solo casi todo lo que falta acá.
+  </p>
+
+  <div class="item">
+    <h3>1.1 · El Putin primer ministro (2008-2012): decidido que no va</h3>
+    <p>
+      <span class="rot">Qué no está</span>
+      Entre el 7 de mayo de 2008 y el 7 de mayo de 2012 el presidente fue Dmitri
+      Medvédev. Lo que Putin dijo en esos cuatro años, como primer ministro, se
+      publicó en otro sitio —el archivo del gobierno ruso,
+      <code>archive.government.ru</code>— y el programa no lo lee. Tampoco se
+      archivan los discursos de Medvédev.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque Mauro lo decidió así: el archivo es de lo que dijo Putin como
+      presidente. Ni Medvédev ni los cuatro años de Putin primer ministro entran.
+      No es una limitación técnica pendiente de resolver: es el alcance que
+      tiene que tener el programa.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué significa en la práctica</span>
+      Si buscás algo entre mayo de 2008 y mayo de 2012 y no aparece, no es un
+      error del programa: ese período no está y no va a estar. Las
+      transcripciones de Medvédev que se habían bajado en su momento se borraron
+      del archivo, y con ellas se fue el botón que las traía a la lista: no hay
+      nada que mostrar ni que activar.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>1.2 · La cancillería rusa (mid.ru) no está integrada</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      Las declaraciones, conferencias de prensa y comunicados del Ministerio de
+      Relaciones Exteriores no entran al archivo.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Por dos razones, y la primera es de criterio: eso es Lavrov y es el
+      ministerio, no Putin. Meterlo adentro de un archivo que se llama «los
+      discursos de Putin» sería hacerle decir al presidente cosas que dijo su
+      canciller, que es exactamente el error que un archivo así tiene que evitar.
+      La segunda razón es técnica: el sitio tiene protección contra robots, así
+      que no alcanza con leer un feed —habría que resolver el acceso, y hacerlo
+      respetando lo que ese sitio permite y lo que no.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Tratarlo como lo que es: una fuente aparte, con su propia etiqueta de
+      orador y de organismo, visible por separado y nunca mezclada en las cuentas
+      de Putin. Antes de escribir una línea de código, revisar los términos de
+      uso y el <code>robots.txt</code> de mid.ru, porque el criterio del programa
+      hasta ahora fue no pedir nada que la fuente no autorice. Si eso no da, el
+      camino honesto es no integrarlo.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>1.3 · El original está en inglés, no en ruso</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      El programa lee el sitio en inglés del Kremlin. Eso significa que lo que
+      guarda como «original» ya es una traducción: la traducción oficial que hace
+      el propio Kremlin. Y el español que produce el programa es, entonces, una
+      traducción de una traducción.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque el inglés oficial es el texto que el Kremlin eligió publicar para
+      afuera, y porque todo el resto del programa —el léxico de 1.844 términos
+      que clasifica los temas, el glosario político, la detección de los
+      oradores— está construido sobre el inglés. Pasar al ruso no es cambiar una
+      dirección: es rehacer la mitad del programa.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Bajar también la versión rusa (el mismo sitio la tiene), guardarla como
+      tercer texto junto al inglés y al español, y usar el ruso como origen de la
+      traducción. Para clasificar habría que armar un léxico en ruso o traducir
+      el que existe, y ahí aparece un problema nuevo: en ruso las palabras se
+      declinan, así que buscar un término ya no es buscar una cadena de letras.
+      <b>Mientras tanto</b>, lo correcto es decirlo cuando se cita: la cita viene
+      de la versión en inglés publicada por el Kremlin.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>1.4 · No hay audio ni video: solo texto</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      El archivo es de texto. No guarda el audio ni el video del discurso, y por
+      lo tanto no hay forma de escuchar el tono, de verificar una pausa ni de
+      sacar un recorte para radio o para redes. Lo único visual que guarda es la
+      dirección de la foto que el Kremlin publica con cada transcripción.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque el peso y la licencia son otro mundo. Once mil videos son terabytes,
+      y la autorización del Kremlin para reproducir materiales es la que es: para
+      el texto está clara, para el video habría que mirarla con más cuidado.
+      Además, un archivo buscable de texto se resuelve con una base de datos de
+      unos pocos cientos de megabytes; uno de video, no.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Lo razonable no es guardar el video sino guardar el enlace al video y el
+      minuto donde empieza cada párrafo, para poder saltar al momento exacto de
+      una cita. Eso exige que la fuente publique esa correspondencia, que hoy no
+      publica, o sincronizarla con reconocimiento de voz, que es un proyecto
+      propio y bastante más grande que este programa.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>1.5 · Si el Kremlin edita una transcripción, la versión anterior se pierde</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      El programa guarda la fecha de última modificación que le informa el feed,
+      pero no guarda historial. Si el Kremlin corrige, recorta o amplía un texto
+      ya publicado y el programa vuelve a leer esa página, el texto nuevo
+      reemplaza al viejo y no queda rastro de qué cambió.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque la base guarda un texto por discurso, que es la forma simple y la
+      que hace que todo lo demás sea simple. Guardar versiones es una decisión de
+      diseño distinta, que se toma al principio o se paga después.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Una tabla de versiones: antes de sobrescribir, comparar el texto nuevo con
+      el guardado y, si difieren, archivar el viejo con su fecha. Para un
+      periodista esto no es un detalle técnico —es la diferencia entre sospechar
+      que un discurso fue editado y poder demostrarlo—, así que de todos los
+      pendientes de este grupo probablemente sea el más valioso.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================ 2. TRADUCCIÓN -->
+<section class="bloque">
+  <h2><span class="n">2</span>La traducción</h2>
+
+  <p class="entrada">
+    El archivo entero se puede traducir, y esa era la falta principal de la
+    versión anterior. Lo que queda es la consecuencia: con qué calidad queda
+    traducido y qué pasa cuando esa calidad no alcanza.
+  </p>
+
+  <div class="item">
+    <h3>2.1 · Los cuerpos quedan en una traducción tosca</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      Los títulos están resueltos: los traduce un módulo propio, por reglas, con
+      una confianza promedio de 0,982 sobre los 8.413 títulos distintos del
+      archivo. Los cuerpos son otra historia. La única traducción que se puede
+      correr sobre los textos completos de las 9.106 transcripciones sin pagar
+      una fortuna es la de Argos, y Argos es tosco: en las pruebas tradujo
+      <i>statehood</i> como «estadidad» y <i>shaky foundation</i> como «base muy
+      sombría». No te hace entender lo contrario, pero no es español publicable.
+      El archivo viejo en español sirve para <b>encontrar</b>; para <b>citar</b>
+      hay que rehacer cada discurso con DeepL o con Claude, de a uno.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Por plata y por tiempo. Los cuerpos completos son 79.377.360 caracteres.
+      Con DeepL, que regala 500.000 caracteres por mes, serían más de trece años
+      de cuotas gratuitas. Con Claude se paga por palabra y el número es grande.
+      Argos es el único que puede con todo —424 caracteres por segundo medidos en
+      una máquina de escritorio: unas 52 horas, seis noches de nueve, para el
+      archivo completo, y menos de dos horas si se usa el atajo que traduce solo
+      los resúmenes— y su calidad es la que es.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Plata, en una de dos formas: pagar la traducción masiva con un motor bueno,
+      o pagar una suscripción de DeepL sin el tope de los 500.000. No hay una
+      solución técnica a esto: es una decisión de presupuesto, y lo que falta es
+      el presupuesto, no la decisión de qué motor usar. Esa ya está tomada y
+      viene configurada de fábrica: <b>Argos para el fondo de archivo, DeepL para
+      los discursos nuevos y para el botón «Rehacer mejor»</b>. Con cero pesos,
+      ese reparto es lo mejor que se puede hacer, y está explicado en el manual.
+      Alcanza el límite solo en un lugar: los 9.106 discursos viejos, que quedan
+      en la calidad de Argos hasta que alguien los rehaga.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>2.2 · No hay forma de corregir un párrafo desde la pantalla</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      Si la traducción erró una frase, no se puede arreglar ahí mismo. Hay dos
+      caminos y los dos son de discurso entero: el botón <b>Rehacer mejor</b>,
+      que lo vuelve a traducir con el motor de los discursos nuevos, o los
+      comandos <code>pedido</code> e
+      <code>importar</code>, que lo sacan a un archivo y lo vuelven a meter. Una
+      palabra mal traducida obliga a rehacer el documento completo.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque se priorizó que la traducción fuera consistente y que no se pudiera
+      guardar a medias. Editar párrafo por párrafo abre la puerta a un texto
+      mitad revisado y mitad automático sin ninguna marca que lo diga, y eso en
+      un archivo de citas es peor que una mala traducción.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Permitir editar un párrafo en la pantalla y, al guardarlo, marcarlo como
+      <i>revisado a mano</i>, de modo que la nota al pie pueda decir con precisión
+      qué partes tuvieron ojo humano y cuáles no. La base ya guarda de qué motor
+      salió cada traducción, así que el lugar donde anotarlo existe. Con el
+      archivo entero traducido por Argos, este es el pendiente que más se va a
+      extrañar.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>2.3 · «Rehacer mejor» es de a un discurso</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      No se puede decir «rehacé con DeepL los veinte discursos de este tema» ni
+      «los de este año». Hay que entrar a cada uno y apretar el botón.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque rehacer cuesta —cuota de DeepL o plata de Claude— y un botón que
+      rehaga un lote entero es un botón que vacía la cuota del mes con un clic
+      mal dado. Que sea de a uno es, en parte, una protección.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Un comando que acepte los mismos filtros que la pantalla —tema, año, tipo—
+      y rehaga ese conjunto, pero mostrando antes cuántos caracteres va a
+      consumir y pidiendo confirmación. Sin ese cálculo previo, mejor que siga
+      siendo de a uno.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================ 3. DATOS -->
+<section class="bloque">
+  <h2><span class="n">3</span>Los datos de cada discurso</h2>
+
+  <div class="item">
+    <h3>3.1 · Siete de cada cien discursos siguen sin lugar</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      El feed del Kremlin trae el texto completo pero no dice dónde se pronunció
+      el discurso ni qué etiquetas oficiales le puso el sitio (temas, países,
+      personas, regiones). Eso está en la página HTML de cada transcripción, y
+      hay que ir a buscarla una por una. Esa pasada ya se hizo sobre el archivo
+      entero: al 1 de diciembre de 2026, <b>8.457 de los 9.121</b> discursos
+      tienen el lugar cargado. Quedan unos 660 que siguen diciendo «No
+      indicado».
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Por dos motivos distintos, y no se puede saber cuál es cada uno sin abrir
+      la página: puede que el Kremlin no publique el lugar de ese discurso, o
+      puede que la página no se haya podido leer el día que se hizo la pasada.
+      El programa anota los fallos como <code>enriquecer_error</code>, así que
+      los del segundo grupo se pueden ver con <code>VER_EL_REGISTRO.bat</code>.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Nada nuevo para volver a intentarlo: el botón
+      <code>TRAER_LUGARES_Y_ETIQUETAS.bat</code> corre el comando
+      <code>enriquecer</code>, que recorre lo ya bajado, completa lugar y
+      etiquetas y retoma donde quedó. Lo que falta es que distinga los dos casos:
+      hoy vuelve a pedirle al Kremlin las páginas de los discursos que
+      simplemente no tienen lugar publicado, y eso son cientos de pedidos que no
+      van a dar nada. Con una marca de «esta página ya se leyó y no traía lugar»
+      alcanzaría.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>3.2 · Las etiquetas oficiales se guardan y no se usan para nada</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      De los discursos nuevos, el programa sí baja las etiquetas que el Kremlin
+      le pone a cada transcripción y las guarda en la base. Pero no se muestran
+      en la pantalla, no salen en el PDF, no viajan al celular y no se puede
+      filtrar por ellas. Hoy son un dato que entra y no sale.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque la clasificación por temas propia —los dieciocho temas— cumple esa
+      función y es la que está pensada para un lector en español. Las etiquetas
+      oficiales están en inglés, son muchísimas y dicen tanto del criterio del
+      Kremlin como del contenido del discurso.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Mostrarlas en la ficha del discurso, en un renglón aparte y claramente
+      rotuladas como <i>etiquetas del Kremlin</i>, para que no se confundan con
+      los temas propios. Dicho eso, son interesantes justamente por lo que
+      revelan del criterio oficial: qué país aparece asociado a qué discurso es,
+      en sí mismo, información.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>3.3 · Cuatro de cada diez transcripciones no tienen tipo</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      La pasada de tipos corrió y funcionó: <b>5.567</b> de las 9.106
+      transcripciones quedaron etiquetadas —reuniones de trabajo, discursos,
+      encuentros con la gente, declaraciones, conferencias de prensa, entrevistas,
+      artículos de autor y mensajes a la Asamblea Federal—. Las otras
+      <b>3.539</b> quedaron sin tipo, y eso no se puede arreglar desde acá: el
+      tipo no viene en el feed, se saca de las ocho subsecciones del sitio, y esas
+      3.539 no están en ninguna de las ocho. El Kremlin las publica en la sección
+      general y nada más.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque la clasificación por tipo es del sitio, no del programa, y el sitio
+      no clasifica todo. Inventarles un tipo sería peor que dejarlas sin él.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Para las que sí tienen tipo, nada: está hecho. Para las otras, habría que
+      deducirlo del propio texto —un título que empieza con «Interview to…» es
+      una entrevista, aunque el sitio no la liste ahí—, lo que es otro
+      clasificador por reglas, parecido al de los títulos. Mientras tanto,
+      conviene saber que filtrar por tipo esconde esas 3.539: para buscar sobre
+      todo el archivo, el filtro de tipo va vacío.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================ 4. CLASIFICACIÓN -->
+<section class="bloque">
+  <h2><span class="n">4</span>La clasificación por temas</h2>
+
+  <div class="item">
+    <h3>4.1 · Clasifica por léxico, no porque lea</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      Los temas no los decide nada que entienda el discurso. El programa pasa una
+      lista de 1.844 términos en inglés, cada uno con un peso del 1 al 10, cuenta
+      las coincidencias, las normaliza según el largo del texto y exige que el
+      tema aparezca varias veces, con términos distintos y con densidad
+      suficiente. Es un recuento de palabras, muy afinado, pero un recuento.
+    </p>
+    <p>
+      <span class="rot">Qué implica, concretamente</span>
+      Comete dos tipos de error, y son opuestos. <b>Error por palabra ausente</b>:
+      un discurso que habla todo el tiempo de un asunto con palabras que no están
+      en la lista queda sin tema, o con el tema equivocado. Si Putin dedica veinte
+      minutos a un conflicto usando solo circunloquios —«la situación en esa
+      región», «nuestros socios»—, el programa no lo ve. <b>Error por palabra
+      presente</b>: un término que figura en la lista aparece repetido en un
+      contexto que no es el tema. Un discurso sobre inversiones en el que se
+      nombra cuatro veces a Crimea puede llevarse el tema Ucrania, aunque no esté
+      hablando de la guerra.
+      <br>
+      Lo que no hace es entender ironía, negación ni contexto. Para el programa,
+      «no vamos a hablar de Ucrania» es un discurso que menciona Ucrania.
+    </p>
+    <p>
+      <span class="rot">Por qué está hecho así</span>
+      Por tres razones buenas. Es <b>explicable</b>: el programa guarda qué
+      términos dispararon cada tema, así que siempre se puede responder por qué
+      un discurso quedó donde quedó. Es <b>gratis y reproducible</b>: clasifica
+      las nueve mil transcripciones en segundos, sin mandar nada a ningún servicio
+      y dando siempre el mismo resultado. Y es <b>corregible por vos</b>: si un
+      tema le queda chico, se le agregan palabras.
+    </p>
+    <p>
+      <span class="rot rot-g">Cómo se corrige</span>
+      Abrís <code>verbostroika\temas\taxonomia.py</code> con cualquier editor de
+      texto, buscás el tema por su nombre y agregás los términos que faltan en la
+      lista, cada uno con su peso: 9 o 10 para un término que por sí solo define
+      el tema, 5 o 6 para uno que ayuda, 2 o 3 para uno débil. Después corrés
+      <code>py -3 -m verbostroika clasificar --todo</code>, que vuelve a pasar el
+      léxico nuevo por el archivo completo —tarda segundos— y deja todos los
+      discursos reclasificados. Dos reglas que conviene respetar: los términos
+      van en minúsculas y en inglés, y cada tema admite entre 60 y 130 términos.
+      Si te pasás, la prueba automática de la taxonomía te lo avisa; correla con
+      <code>py -3 pruebas\prueba_taxonomia.py</code> antes de reclasificar.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>4.2 · Los umbrales no están calibrados con el corpus completo</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      Las exigencias que un tema tiene que superar para asignarse —el puntaje
+      mínimo por cada mil palabras, el piso absoluto, cuántos términos distintos
+      hacen falta, cuántas veces tiene que repetirse uno— son números fijos,
+      elegidos a mano, uno por tema. Nadie midió cómo se distribuyen los puntajes
+      en las nueve mil transcripciones reales para decidir dónde conviene cortar.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque para calibrar hace falta el archivo bajado, y el archivo se baja
+      recién cuando el programa funciona. Los valores actuales se ajustaron contra
+      fragmentos reales de discursos, elegidos por posición y no por tema para que
+      la prueba no se autoconfirmara, y resuelven bien el problema que se veía a
+      ojo: que un discurso largo con una mención al pasar se llevara el tema.
+      Pero están ajustados contra un puñado de textos, no contra el corpus.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Ahora ya se puede, porque el archivo está completo. Calcular, tema por
+      tema, la distribución de puntajes sobre las 9.106 transcripciones; leer a
+      mano una muestra de los casos de borde —los que quedaron justo arriba y
+      justo abajo del corte— y mover cada umbral en consecuencia. Es media
+      jornada de trabajo y mejoraría bastante la precisión de los filtros. El
+      dato para empezar: <b>1.600</b> de los 9.106 discursos quedaron sin
+      clasificar, el <b>17,6%</b>. Es la proporción que hay que mirar en los dos
+      sentidos: puede que esos mil seiscientos no tengan de verdad ningún tema
+      dominante —muchos son reuniones de trámite de diez líneas— o puede que
+      algún umbral esté demasiado alto y esté dejando afuera discursos que sí
+      hablan de algo.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>4.3 · No se puede corregir el tema de un discurso suelto</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      Si ves que a un discurso le quedó un tema que no corresponde, no hay forma
+      de sacárselo ni de agregarle el correcto. Solo se puede cambiar el léxico,
+      que afecta a todos.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Para que la clasificación sea reproducible: hoy, con el mismo léxico, el
+      mismo texto da siempre el mismo resultado, y eso se puede verificar. Las
+      correcciones a mano romperían esa propiedad si no se guardaran aparte.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Guardar las correcciones manuales en una lista separada, aplicarlas
+      <i>después</i> de la clasificación automática y no borrarlas cuando se
+      vuelve a clasificar todo. Así se conservan las dos cosas: el resultado
+      reproducible del léxico y tu criterio encima.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================ 5. ANÁLISIS -->
+<section class="bloque">
+  <h2><span class="n">5</span>El análisis del corpus</h2>
+
+  <div class="item">
+    <h3>5.1 · No hay estadísticas ni gráficos</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      El programa sabe cuántos discursos hay por año y por tema, y usa esos
+      números para armar los botones de los filtros y las barras de <i>El
+      plan</i>, pero no los muestra nunca como una serie. No hay ningún gráfico
+      que responda «cuánto habló de la OTAN cada año» o «en qué año empezó a
+      hablar de multipolaridad», que es justamente el tipo de pregunta que un
+      archivo así permite contestar.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque el programa se pensó para encontrar y leer un discurso, no para
+      analizar el corpus. Son dos herramientas distintas que comparten los datos.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Una vista nueva con la serie de un tema o de una búsqueda a lo largo de los
+      años. Los datos están todos en la base y el cálculo es una consulta: el
+      trabajo es de diseño, no de cómputo. Dos advertencias para cuando se haga:
+      el número de transcripciones publicadas por año cambia por razones que no
+      tienen nada que ver con los temas, así que conviene mostrar proporciones y
+      no cantidades; y cualquier serie que salga de la clasificación hereda los
+      errores del punto 4.1, así que un gráfico así no se publica sin revisar los
+      casos a mano.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>5.2 · No se puede exportar el archivo en conjunto</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      Se exporta un discurso a la vez, como texto o como PDF. No hay forma de
+      sacar los resultados de una búsqueda en una planilla, ni de bajar los
+      metadatos de todo el archivo para trabajarlos aparte.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque no apareció la necesidad mientras se construía, y porque el archivo
+      entero ya está disponible en un solo lugar:
+      <code>datos\verbostroika.db</code> es una base SQLite, que cualquier
+      herramienta de datos abre. El índice que arma <code>publicar</code> es otra
+      puerta: es un JSON con los datos de todos los discursos.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Un botón que exporte lo que hay en pantalla —con los filtros puestos— a una
+      planilla: fecha, título, orador, tipo, lugar, temas, palabras y enlace. Es
+      poco trabajo y es lo que convierte el archivo en material de análisis.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================ 6. CELULAR -->
+<section class="bloque">
+  <h2><span class="n">6</span>La copia del celular</h2>
+
+  <p class="entrada">
+    El celular era, en la versión anterior, el agujero más grande: no había forma
+    de llevar el archivo. Ahora la hay. Lo que sigue son los tres límites que esa
+    solución trae puestos.
+  </p>
+
+  <div class="item">
+    <h3>6.1 · En el teléfono no se busca dentro del texto</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      En la computadora, la búsqueda entra en el cuerpo de los nueve mil
+      discursos. En el teléfono no: busca por <b>título, copete, lugar y
+      orador</b>. Si la frase que buscás está en el minuto veinte de un discurso
+      y no en su título, el teléfono no la encuentra.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque el índice de texto completo no entra en un teléfono. La copia
+      publicada está hecha para pesar poco y cargar rápido: un índice liviano con
+      los datos de todos los discursos y un archivo aparte por discurso, que se
+      baja solo cuando abrís ese. Un índice de texto completo de todo el archivo
+      sería varias veces más grande que todo lo demás junto, y habría que bajarlo
+      entero antes de la primera búsqueda.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Un índice de búsqueda partido en pedazos, que el teléfono baje de a trozos
+      según lo que escribís, o un índice reducido —solo las palabras más
+      distintivas de cada discurso, no el texto entero—. Las dos cosas son
+      posibles y las dos son trabajo serio. <b>Mientras tanto</b>, el reparto
+      natural es: buscar en la computadora, leer en el teléfono.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>6.2 · La copia publicada es pública, y es una foto</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      Dos cosas en una. Primero: con una cuenta gratuita de GitHub, Pages solo
+      publica desde repositorios públicos, así que el archivo queda a la vista de
+      cualquiera que tenga la dirección. Segundo: lo que se publica es una copia
+      congelada. En el teléfono no entran discursos nuevos, no se traduce nada y
+      no llegan alertas hasta que volvés a publicar desde la computadora.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque GitHub Pages es gratis y da dirección con candado, que es lo que el
+      teléfono exige para instalar la app; y porque una copia estática no tiene
+      programa corriendo detrás: es un montón de archivos quietos. Que sea
+      pública no es un problema legal —el Kremlin autoriza republicar citando la
+      fuente, y la copia la cita— pero es una decisión que conviene tomar a
+      conciencia.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Para lo privado: una cuenta paga de GitHub, u otro alojamiento con
+      contraseña. Para lo congelado: que la publicación se haga sola después de
+      cada tanda de traducción o de cada discurso nuevo, con la tarea programada
+      de Windows haciendo también ese paso. Lo segundo es fácil y vale la pena.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>6.3 · La copia va a crecer, y hay un techo</h3>
+    <p>
+      <span class="rot">Qué falta</span>
+      Nadie controla cuánto pesa lo que se publica. Medido con el archivo
+      completo y los cuerpos todavía en inglés, la copia son <b>9.106 discursos
+      y 107 MB</b>, con un índice de <b>6 MB</b> que el teléfono baja al abrir.
+      Cuando los cuerpos estén traducidos va a estar en el orden de los
+      doscientos megas, porque cada discurso va a llevar el inglés y el español.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Porque cada traducción duplica el texto de ese discurso —queda el inglés y
+      el español— y porque la copia se lleva todo.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Saber el techo y avisar antes de llegar: GitHub pide que el sitio publicado
+      no pase de 1 GB y tiene un tope blando de 100 GB de tráfico por mes. El
+      comando ya acepta <code>--desde-anio</code> para publicar solo de un año en
+      adelante, que es la válvula de escape; lo que falta es que avise cuando la
+      copia se está poniendo grande, y que el teléfono no tenga que bajar el
+      índice entero cada vez.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================ 7. ARREGLAR -->
+<section class="bloque">
+  <h2><span class="n">7</span>Dos cosas que hay que arreglar</h2>
+
+  <p class="entrada">
+    Lo anterior son límites: cosas que el programa no hace porque se decidió que
+    no las hiciera. Estas dos son distintas. Son defectos, están acá para
+    corregirlos: el primero no molesta hoy pero va a molestar algún día, y el
+    segundo está molestando ahora.
+  </p>
+
+  <div class="item">
+    <h3>7.1 · Hay código y un ajuste que no hacen nada</h3>
+    <p>
+      <span class="rot">Qué pasa</span>
+      Dos restos. La configuración tiene una opción llamada «traducir títulos al
+      listar» que se puede guardar y que ninguna parte del programa lee: está ahí
+      y no cambia nada. Y en el código hay una función para partir textos largos
+      en trozos que no la usa nadie.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      La primera era la idea de traducir los títulos solos a medida que los vas
+      viendo en la lista; el traductor por reglas la dejó sin sentido —ahora los
+      títulos se traducen todos de una, en segundos— y el ajuste quedó. La
+      segunda es código que se escribió por las dudas.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Sacar las dos cosas. Un ajuste que no hace nada es peor que no tenerlo,
+      porque el día que lo activás esperás un efecto que no va a pasar; y una
+      función que no usa nadie es una función que nadie prueba.
+    </p>
+  </div>
+
+  <div class="item">
+    <h3>7.2 · Las tareas programadas no están corriendo</h3>
+    <p>
+      <span class="rot">Qué pasa</span>
+      En la computadora de Mauro, la revisión automática del feed cada dos horas
+      no está funcionando. Hay dos cosas que lo muestran. La primera: el archivo
+      <code>datos\CORRIDAS.txt</code>, que una corrida sin ventana escribe
+      siempre que arranca, no existe; nunca se escribió. La segunda: en el
+      registro interno de la base no hay ninguna actualización automática
+      terminada, solo las que se hicieron a mano.
+    </p>
+    <p>
+      <span class="rot">Por qué</span>
+      Todavía no se sabe, y conviene decirlo así. Las dos explicaciones posibles
+      son que la tarea no exista en el Programador de tareas de Windows, o que
+      exista y no llegue a arrancar el programa. Las dos dejan el mismo rastro,
+      que es ninguno. Lo que sí quedó descartado es lo que pasaba antes: que la
+      corrida arrancara y se muriera muda al primer <code>print</code>, porque
+      eso ya está arreglado y ahora deja el error anotado.
+    </p>
+    <p>
+      <span class="rot rot-g">Qué haría falta</span>
+      Correr <code>PROGRAMAR_ALERTAS.bat</code> otra vez y esperar dos horas. Si
+      después de eso aparece <code>datos\CORRIDAS.txt</code>, la tarea arranca y
+      ahí adentro está escrito qué hizo o con qué error se cortó. Si no aparece,
+      el problema es la tarea en sí y hay que mirarla en el Programador de tareas
+      de Windows. Mientras tanto no se pierde ningún discurso:
+      <code>ACTUALIZAR_AHORA.bat</code> hace lo mismo de a una vez y funciona
+      bien, y desde el 2 de diciembre cada actualización además completa lo que
+      una corrida anterior hubiera dejado a medio.
+    </p>
+  </div>
+
+  <p class="pie-doc">
+    VERBOSTROIKA 1.0 · Lo que falta · 3 de diciembre de 2026<br>
+    Cada punto de este documento se verificó contra el código del programa. Los
+    del grupo 7 son defectos comprobados, no suposiciones: del 7.2 está
+    comprobado el síntoma, y lo que falta por averiguar está dicho ahí.
+  </p>
+</section>
+
+</body>
+</html>

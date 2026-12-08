@@ -1,0 +1,6 @@
+# VERBOSTROIKA no necesita ninguna dependencia: todo lo hace con la
+# biblioteca estándar de Python 3.10 o más nuevo.
+#
+# Opcional, solo si querés traducir sin internet
+# (lo instala INSTALAR_TRADUCTOR_SIN_INTERNET.bat):
+#   argostranslate>=1.9
