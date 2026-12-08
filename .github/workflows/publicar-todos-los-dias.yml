@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       mandar_prueba:
-        description: 'Mandar un aviso de prueba por mail con el último discurso'
+        description: 'Mandar un aviso de prueba, con el último discurso'
         type: boolean
         default: false
   push:
@@ -182,7 +182,7 @@ jobs:
           git push
           echo "Listo: $CUANTOS_NUEVOS discursos nuevos."
 
-      - name: Avisar por mail
+      - name: Avisar por mail y por Telegram
         # Corre siempre: si no hubo discursos nuevos no manda nada, y si el
         # mail no esta configurado lo dice y sigue. Nunca hace fallar la
         # publicacion, que ya quedo hecha en el paso anterior.
@@ -191,11 +191,15 @@ jobs:
           MAIL_USUARIO: ${{ secrets.MAIL_USUARIO }}
           MAIL_CLAVE: ${{ secrets.MAIL_CLAVE }}
           MAIL_PARA: ${{ secrets.MAIL_PARA }}
+          MAIL_SERVIDOR: ${{ secrets.MAIL_SERVIDOR }}
+          MAIL_PUERTO: ${{ secrets.MAIL_PUERTO }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
         run: |
           if [ "${{ inputs.mandar_prueba }}" = "true" ]; then
-            python programa/herramientas/avisar_por_mail.py \
+            python programa/herramientas/avisar.py \
               --datos ./datos --el-ultimo
           else
-            python programa/herramientas/avisar_por_mail.py \
+            python programa/herramientas/avisar.py \
               --datos ./datos --ids $IDS_NUEVOS
           fi
