@@ -96,9 +96,27 @@ jobs:
       - name: Armar la base con lo que ya está publicado
         env:
           VERBOSTROIKA_DATOS: ${{ runner.temp }}/datos
+        env:
+          TIENE_CLAUDE: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+          TIENE_DEEPL: ${{ secrets.DEEPL_API_KEY != '' }}
         run: |
           mkdir -p "$VERBOSTROIKA_DATOS"
-          echo '{"motor_traduccion":"argos"}' > "$VERBOSTROIKA_DATOS/configuracion.json"
+          # Dos motores, a propósito: Argos para el fondo de archivo (nueve
+          # mil discursos, hace falta uno gratis y sin límite) y el bueno
+          # para los discursos nuevos, que son pocos por día y donde la
+          # diferencia se nota. El bueno se elige según qué clave esté
+          # cargada como secreto; si no hay ninguna, los nuevos salen con
+          # Argos, que es mejor que dejarlos en inglés.
+          if [ "$TIENE_CLAUDE" = "true" ]; then
+            BUENO=claude
+          elif [ "$TIENE_DEEPL" = "true" ]; then
+            BUENO=deepl
+          else
+            BUENO=argos
+          fi
+          echo "Motor del fondo de archivo: argos. Motor de los nuevos: $BUENO"
+          printf '{"motor_traduccion":"argos","motor_nuevos":"%s"}\n' "$BUENO" \
+            > "$VERBOSTROIKA_DATOS/configuracion.json"
           cd programa
           python herramientas/base_desde_publicado.py ../datos \
             --base "$VERBOSTROIKA_DATOS/verbostroika.db"
@@ -106,9 +124,29 @@ jobs:
       - name: Buscar y traducir los discursos nuevos
         env:
           VERBOSTROIKA_DATOS: ${{ runner.temp }}/datos
+          # Las claves del motor bueno. Se pasan las dos: el programa usa
+          # la que corresponda al motor elegido en el paso anterior. Sin
+          # ninguna, el discurso NO queda en inglés: sale con Argos, que es
+          # la red de seguridad.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
         run: |
           cd programa
           python -m verbostroika actualizar | tail -30
+
+      - name: Rehacer con el motor bueno lo que haya salido con Argos
+        # Si la clave faltó, venció, se terminó la cuota o el servicio
+        # estuvo caído, el discurso quedó con Argos. Esto lo rehace en la
+        # corrida siguiente, con topes para que un error de configuración
+        # no se coma la cuota del mes.
+        env:
+          VERBOSTROIKA_DATOS: ${{ runner.temp }}/datos
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: |
+          cd programa
+          python herramientas/rehacer_con_el_bueno.py \
+            --dias 12 --maximo 10 | tail -20
 
       - name: Arreglar lo que el traductor dejó en inglés
         env:
